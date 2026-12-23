@@ -1,0 +1,11 @@
+table ip filtering_policies {
+    chain allow-vpn-nonprivate {
+        tcp dport 443 ct state new accept
+    }
+    chain root0 {
+        type filter hook forward priority NaN; policy drop;
+        ct state established,related accept
+        jump allow-vpn-nonprivate
+    }
+}
+

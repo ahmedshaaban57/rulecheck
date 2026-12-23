@@ -1,0 +1,25 @@
+{
+  "format": "rulecheck-v1",
+  "name": "office-edge with NAT (proposed)",
+  "comment": "Change ticket: 'tidy the web rule to name the public address, and move staff to the new outbound address'.",
+  "zones": {
+    "staff": ["10.10.0.0/24"],
+    "dmz-web": ["10.30.0.10/32"],
+    "internal": ["10.0.0.0/8"]
+  },
+  "families": ["ipv4"],
+  "nat": {
+    "dnat": [
+      {"id": "publish-web", "dst": "203.0.113.10/32", "protocol": "tcp", "ports": [443],
+       "to": "10.30.0.10", "to_port": 8443}
+    ],
+    "snat": [
+      {"id": "staff-out", "src": "staff", "dst_except": "internal", "to": "203.0.113.3"}
+    ]
+  },
+  "rules": [
+    {"id": "allow-web-published", "action": "allow", "src": "any", "dst": "203.0.113.10/32", "protocol": "tcp", "ports": [443]},
+    {"id": "deny-internal", "action": "deny", "src": "any", "dst": "internal", "protocol": "any", "ports": "any"},
+    {"id": "allow-staff-web", "action": "allow", "src": "staff", "dst": "any", "protocol": "tcp", "ports": [80, 443]}
+  ]
+}

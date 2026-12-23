@@ -1,0 +1,9 @@
+{
+  "format": "rulecheck-interfaces-v1",
+  "comment": "Routing of the datacenter edge: which addresses are reached via which interface (longest prefix wins).",
+  "interfaces": {
+    "eth0": ["10.50.0.0/16"],
+    "eth9": ["10.50.8.0/24"],
+    "eth1": ["0.0.0.0/0"]
+  }
+}

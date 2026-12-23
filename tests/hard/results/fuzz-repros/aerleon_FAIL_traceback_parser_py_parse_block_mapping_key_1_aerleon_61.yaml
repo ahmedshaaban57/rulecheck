@@ -1,0 +1,20 @@
+# Dual-stack definitions, filter rendered for IPv4 only. Term v6only-web names only an IPv6
+# destination, so in an IPv4 filter it must match nothing (FINDINGS F15).
+filters:
+        protocol: udp
+      targets:
+        nftables: inet forward
+    terms:
+      - name: deny-guests-internal
+        source-address: GUESTS
+        destination-address: INTERNAL
+        action: deny
+      - name: v6only-web
+        destination-address: V6ONLY
+        destination-port: HTTPS
+        protocol: tcp
+        action: accept
+      - name: allow-dns
+        destination-port: DNS
+  - header:
+        action: accept

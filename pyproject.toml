@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rulecheck-fw"   # "rulecheck" on PyPI is an unrelated project
+version = "0.2.0rc1"
+description = "RuleCheck: check a firewall change before you make it (current vs proposed rules, against what must keep working)"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.optional-dependencies]
+aerleon = ["pyyaml>=6"]
+test = ["pytest>=7", "pyyaml>=6"]
+
+[project.scripts]
+rulecheck = "rulecheck.cli:main"
+
+[tool.setuptools]
+packages = ["rulecheck", "rulecheck.examples"]
+
+[tool.setuptools.package-dir]
+"rulecheck.examples" = "fixtures"   # the built-in examples, so the page has them after a pip install too
+
+[tool.setuptools.package-data]
+"rulecheck.examples" = ["*/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

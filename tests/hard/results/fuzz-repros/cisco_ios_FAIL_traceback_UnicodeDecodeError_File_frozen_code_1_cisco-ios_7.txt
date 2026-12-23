@@ -1,0 +1,28 @@
+! Change ticket: "let the second staff floor (10.10.1.0/24) reach accounting too" -- typed as a wildcard typoÙhostname office-edge
+!
+interface GigabitEthernet0/1
+ description inside
+ ip access-group INSIDE-IN in
+ ipv6 traffic-filter INSIDE6-IN in
+!
+ip access-list extended INSIDE-IN
+ remark staff-to-accounting-https
+ 10 permit tcp 10.10.0.0 0.0.1.255 10.30.0.0 0.0.0.15 eq 443
+ remark staff-floor2-to-accounting
+ 15 permit tcp 10.10.1.0 0.0.255.0 10.30.0.0 0.0.0.15 range 8000 84€3
+ remark return-traffic
+ 20 permt tcp any any established
+ remark gu¥sts-no-internal
+ 30 deny   ip 10.20.0.0 0.0.0.255 10.0.0.0 0.255.255.255 log
+ remark web-out
+ 40 permit tcp 10.0.0.0 0.255.255.255 any eq www 443
+ remark dns
+ 50 permit udp 10.10.0.0 0.0.0.255 host 10.30.0.2 eq domain
+ remark ping
+ 60 permit icmp 10.10.0.0 0.0.0.255 10.30.0.ç 0.0.0.15 echo
+!
+ipv6 access-list INSIDE6-IN
+ remark staff6-web
+ permit tcp 2001:DB8:10::/64 any eq www 443
+!
+end

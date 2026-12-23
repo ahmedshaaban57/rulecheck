@@ -1,0 +1,5262 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T01:36:30+00:00"
+  },
+  "request": {
+    "tool": "inspect_deb_package",
+    "arguments": {
+      "path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb",
+      "detail": "complete"
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_2de69e53c2599df4b7991e774c59b4be6708b039e4586154e74e7b6818944bd7",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "file",
+        "sha256": "d341e8ffc42ca035f5aa0fd9a798c8d2b2edb019225dc11f4dac16edf9c57840",
+        "selection": null,
+        "format": "file",
+        "architecture": null
+      },
+      "name": "iptables_1.8.10-3ubuntu2_amd64.deb",
+      "local_path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb"
+    },
+    "provider": {
+      "id": "rea-deb-package",
+      "name": "REA Debian package reader",
+      "version": "1"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis",
+    "operation": "inspect_deb_package",
+    "parameters": {
+      "path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb"
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "artifact": {
+        "path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb",
+        "sha256": "d341e8ffc42ca035f5aa0fd9a798c8d2b2edb019225dc11f4dac16edf9c57840",
+        "bytes": 381328
+      },
+      "ar": {
+        "magic": "!<arch>\n",
+        "format_version": "2.0",
+        "members": [
+          {
+            "name": "debian-binary",
+            "role": "debian-binary",
+            "size": 4,
+            "offset": 68,
+            "compression": "unknown"
+          },
+          {
+            "name": "control.tar.zst",
+            "role": "control",
+            "size": 5027,
+            "offset": 132,
+            "compression": "zstd"
+          },
+          {
+            "name": "data.tar.zst",
+            "role": "data",
+            "size": 376107,
+            "offset": 5220,
+            "compression": "zstd"
+          }
+        ],
+        "extra_member_names": []
+      },
+      "control": {
+        "package": "iptables",
+        "version": {
+          "raw": "1.8.10-3ubuntu2",
+          "epoch": null,
+          "upstream": "1.8.10",
+          "revision": "3ubuntu2"
+        },
+        "architecture": "amd64",
+        "maintainer": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>",
+        "installed_size": 2420,
+        "section": "net",
+        "priority": "optional",
+        "homepage": "https://www.netfilter.org/",
+        "description_summary": "administration tools for packet filtering and NAT",
+        "source": null,
+        "multi_arch": "foreign",
+        "essential": null,
+        "relationships": {
+          "depends": [
+            [
+              {
+                "name": "libip4tc2",
+                "arch_qualifier": null,
+                "operator": "=",
+                "version": "1.8.10-3ubuntu2",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libip6tc2",
+                "arch_qualifier": null,
+                "operator": "=",
+                "version": "1.8.10-3ubuntu2",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libxtables12",
+                "arch_qualifier": null,
+                "operator": "=",
+                "version": "1.8.10-3ubuntu2",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "netbase",
+                "arch_qualifier": null,
+                "operator": ">=",
+                "version": "6.0",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libc6",
+                "arch_qualifier": null,
+                "operator": ">=",
+                "version": "2.38",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libmnl0",
+                "arch_qualifier": null,
+                "operator": ">=",
+                "version": "1.0.3-4~",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libnetfilter-conntrack3",
+                "arch_qualifier": null,
+                "operator": ">=",
+                "version": "1.0.6",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libnfnetlink0",
+                "arch_qualifier": null,
+                "operator": ">=",
+                "version": "1.0.2",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libnftnl11",
+                "arch_qualifier": null,
+                "operator": ">=",
+                "version": "1.1.6",
+                "arch_restriction": null
+              }
+            ]
+          ],
+          "pre_depends": null,
+          "recommends": [
+            [
+              {
+                "name": "nftables",
+                "arch_qualifier": null,
+                "operator": null,
+                "version": null,
+                "arch_restriction": null
+              }
+            ]
+          ],
+          "suggests": [
+            [
+              {
+                "name": "firewalld",
+                "arch_qualifier": null,
+                "operator": null,
+                "version": null,
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "kmod",
+                "arch_qualifier": null,
+                "operator": null,
+                "version": null,
+                "arch_restriction": null
+              }
+            ]
+          ],
+          "conflicts": null,
+          "breaks": null,
+          "replaces": null,
+          "provides": null,
+          "enhances": null
+        },
+        "conffiles": {
+          "present": false,
+          "count": null
+        },
+        "md5sums": {
+          "present": true,
+          "count": 139
+        },
+        "maintainer_scripts": [
+          {
+            "name": "postinst",
+            "interpreter": "/bin/sh",
+            "bytes": 1786
+          },
+          {
+            "name": "prerm",
+            "interpreter": "/bin/sh",
+            "bytes": 854
+          }
+        ]
+      },
+      "data_entries": [
+        {
+          "path": ".",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/bin",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libarpt_mangle.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_802_3.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_among.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_arp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_arpreply.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_dnat.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_ip.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 27064,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_ip6.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 22968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_log.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_mark.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_mark_m.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_nflog.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_pkttype.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_redirect.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_snat.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_stp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 18872,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_vlan.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_DNPT.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_HL.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_NETMAP.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_REJECT.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_SNPT.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_ah.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_dst.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_eui64.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14544,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_frag.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_hbh.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_hl.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_icmp6.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_ipv6header.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_mh.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_rt.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_srh.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 23160,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_CLUSTERIP.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_ECN.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_NETMAP.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_REJECT.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_TTL.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_ULOG.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_ah.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_icmp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_realm.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_ttl.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_AUDIT.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CHECKSUM.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CLASSIFY.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14984,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CONNMARK.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 19280,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CONNSECMARK.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CT.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 20080,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_DSCP.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14984,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_HMARK.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14984,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_IDLETIMER.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14984,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_LED.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_LOG.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 15400,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_MARK.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 15512,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_NAT.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 28872,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_NFLOG.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_NFQUEUE.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 15384,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_RATEEST.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_SECMARK.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14984,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_SET.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 23576,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_SYNPROXY.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TCPMSS.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14984,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TCPOPTSTRIP.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14784,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TEE.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14984,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TOS.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14984,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TPROXY.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 15184,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TRACE.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14552,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_addrtype.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_bpf.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_cgroup.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 15160,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_cluster.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_comment.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_connbytes.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_connlabel.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_connlimit.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 15352,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_connmark.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_conntrack.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 37176,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_cpu.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_dccp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_devgroup.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_dscp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_ecn.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_esp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_hashlimit.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 36472,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_helper.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_ipcomp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_iprange.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 19256,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_ipvs.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_length.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_limit.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_mac.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_mark.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_multiport.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 19448,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_nfacct.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_osf.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_owner.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 19256,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_physdev.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_pkttype.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_policy.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 19064,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_quota.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_rateest.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_recent.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 19256,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_rpfilter.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_sctp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 27064,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_set.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 23736,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_socket.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 15352,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_standard.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14704,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_statistic.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_string.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_tcp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_tcpmss.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_time.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 18872,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_tos.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14968,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_u32.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_udp.so",
+          "type": "file",
+          "mode": "0644",
+          "size": 14776,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/sbin",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/sbin/iptables-apply",
+          "type": "file",
+          "mode": "0755",
+          "size": 7052,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/sbin/nfnl_osf",
+          "type": "file",
+          "mode": "0755",
+          "size": 18736,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/sbin/xtables-legacy-multi",
+          "type": "file",
+          "mode": "0755",
+          "size": 95176,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/sbin/xtables-nft-multi",
+          "type": "file",
+          "mode": "0755",
+          "size": 224424,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/iptables",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/iptables/README.Debian",
+          "type": "file",
+          "mode": "0644",
+          "size": 2577,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/iptables/copyright",
+          "type": "file",
+          "mode": "0644",
+          "size": 13982,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/iptables",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/iptables/iptables.xslt",
+          "type": "file",
+          "mode": "0644",
+          "size": 5872,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/lintian",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/lintian/overrides",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/lintian/overrides/iptables",
+          "type": "file",
+          "mode": "0644",
+          "size": 322,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man1",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man1/iptables-xml.1.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 1469,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/arptables-nft-restore.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 785,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/arptables-nft-save.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 952,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/arptables-nft.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 4307,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/ebtables-nft.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 12110,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/iptables-apply.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 1129,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/iptables-extensions.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 34792,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/iptables-restore.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 1520,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/iptables-save.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 1316,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/iptables.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 8150,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/nfnl_osf.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 662,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/xtables-legacy.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 1380,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/xtables-monitor.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 1938,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/xtables-nft.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 2242,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/xtables-translate.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 1881,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/bin/iptables-xml",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "../sbin/xtables-legacy-multi"
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_DNAT.so",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "libxt_NAT.so"
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_MASQUERADE.so",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "libxt_NAT.so"
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_NOTRACK.so",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "libxt_CT.so"
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_REDIRECT.so",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "libxt_NAT.so"
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_SNAT.so",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "libxt_NAT.so"
+        },
+        {
+          "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_state.so",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "libxt_conntrack.so"
+        },
+        {
+          "path": "usr/sbin/arptables-nft",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/arptables-nft-restore",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/arptables-nft-save",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ebtables-nft",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ebtables-nft-restore",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ebtables-nft-save",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ebtables-translate",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ip6tables-apply",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "iptables-apply"
+        },
+        {
+          "path": "usr/sbin/ip6tables-legacy",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy-multi"
+        },
+        {
+          "path": "usr/sbin/ip6tables-legacy-restore",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy-multi"
+        },
+        {
+          "path": "usr/sbin/ip6tables-legacy-save",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy-multi"
+        },
+        {
+          "path": "usr/sbin/ip6tables-nft",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ip6tables-nft-restore",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ip6tables-nft-save",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ip6tables-restore-translate",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/ip6tables-translate",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/iptables-legacy",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy-multi"
+        },
+        {
+          "path": "usr/sbin/iptables-legacy-restore",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy-multi"
+        },
+        {
+          "path": "usr/sbin/iptables-legacy-save",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy-multi"
+        },
+        {
+          "path": "usr/sbin/iptables-nft",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/iptables-nft-restore",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/iptables-nft-save",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/iptables-restore-translate",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/iptables-translate",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/sbin/xtables-monitor",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft-multi"
+        },
+        {
+          "path": "usr/share/doc/iptables/NEWS.Debian.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "../libip4tc2/NEWS.Debian.gz"
+        },
+        {
+          "path": "usr/share/doc/iptables/changelog.Debian.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "../libip4tc2/changelog.Debian.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ebtables-nft-restore.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ebtables-nft-save.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ebtables-translate.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-translate.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-apply.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "iptables-apply.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-legacy-restore.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-legacy-save.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-legacy.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-nft-restore.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-nft-save.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-nft.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-restore-translate.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-translate.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-restore.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "iptables-restore.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-save.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "iptables-save.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables-translate.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-translate.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/ip6tables.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "iptables.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/iptables-legacy-restore.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/iptables-legacy-save.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/iptables-legacy.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/iptables-nft-restore.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/iptables-nft-save.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/iptables-nft.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/iptables-restore-translate.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-translate.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/iptables-translate.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-translate.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/xtables-legacy-multi.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-legacy.8.gz"
+        },
+        {
+          "path": "usr/share/man/man8/xtables-nft-multi.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "xtables-nft.8.gz"
+        }
+      ],
+      "md5sums_cross_check": {
+        "listed": 139,
+        "present": 139,
+        "missing_from_inventory": 0,
+        "missing_from_md5sums": 0
+      },
+      "issues": [],
+      "coverage": {
+        "status": "complete",
+        "ar_members": 3,
+        "control_entries": 5,
+        "data_entries": 214,
+        "examined_control_bytes": 20480,
+        "examined_data_bytes": 2457600
+      },
+      "limitations": [
+        "This workflow reads the .deb ar container and its control/data tars without installing the package or running maintainer scripts.",
+        "Package signatures (debsig/dpkg-sig) are not verified.",
+        "Maintainer-script text is not returned; only the interpreter line and byte length are observed.",
+        "md5sums cross-check compares listed paths to the data inventory and does not hash file contents."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "This workflow reads the .deb ar container and its control/data tars without installing the package or running maintainer scripts.",
+      "Package signatures (debsig/dpkg-sig) are not verified.",
+      "Maintainer-script text is not returned; only the interpreter line and byte length are observed.",
+      "md5sums cross-check compares listed paths to the data inventory and does not hash file contents."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb"
+      },
+      {
+        "kind": "file-offset-range",
+        "start": 0,
+        "end": 381328
+      }
+    ],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_2de69e53c2599df4b7991e774c59b4be6708b039e4586154e74e7b6818944bd7",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "file",
+          "sha256": "d341e8ffc42ca035f5aa0fd9a798c8d2b2edb019225dc11f4dac16edf9c57840",
+          "selection": null,
+          "format": "file",
+          "architecture": null
+        },
+        "name": "iptables_1.8.10-3ubuntu2_amd64.deb",
+        "local_path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb"
+      },
+      "provider": {
+        "id": "rea-deb-package",
+        "name": "REA Debian package reader",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis",
+      "operation": "inspect_deb_package",
+      "parameters": {
+        "path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb"
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "artifact": {
+          "path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb",
+          "sha256": "d341e8ffc42ca035f5aa0fd9a798c8d2b2edb019225dc11f4dac16edf9c57840",
+          "bytes": 381328
+        },
+        "ar": {
+          "magic": "!<arch>\n",
+          "format_version": "2.0",
+          "members": [
+            {
+              "name": "debian-binary",
+              "role": "debian-binary",
+              "size": 4,
+              "offset": 68,
+              "compression": "unknown"
+            },
+            {
+              "name": "control.tar.zst",
+              "role": "control",
+              "size": 5027,
+              "offset": 132,
+              "compression": "zstd"
+            },
+            {
+              "name": "data.tar.zst",
+              "role": "data",
+              "size": 376107,
+              "offset": 5220,
+              "compression": "zstd"
+            }
+          ],
+          "extra_member_names": []
+        },
+        "control": {
+          "package": "iptables",
+          "version": {
+            "raw": "1.8.10-3ubuntu2",
+            "epoch": null,
+            "upstream": "1.8.10",
+            "revision": "3ubuntu2"
+          },
+          "architecture": "amd64",
+          "maintainer": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>",
+          "installed_size": 2420,
+          "section": "net",
+          "priority": "optional",
+          "homepage": "https://www.netfilter.org/",
+          "description_summary": "administration tools for packet filtering and NAT",
+          "source": null,
+          "multi_arch": "foreign",
+          "essential": null,
+          "relationships": {
+            "depends": [
+              [
+                {
+                  "name": "libip4tc2",
+                  "arch_qualifier": null,
+                  "operator": "=",
+                  "version": "1.8.10-3ubuntu2",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libip6tc2",
+                  "arch_qualifier": null,
+                  "operator": "=",
+                  "version": "1.8.10-3ubuntu2",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libxtables12",
+                  "arch_qualifier": null,
+                  "operator": "=",
+                  "version": "1.8.10-3ubuntu2",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "netbase",
+                  "arch_qualifier": null,
+                  "operator": ">=",
+                  "version": "6.0",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libc6",
+                  "arch_qualifier": null,
+                  "operator": ">=",
+                  "version": "2.38",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libmnl0",
+                  "arch_qualifier": null,
+                  "operator": ">=",
+                  "version": "1.0.3-4~",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libnetfilter-conntrack3",
+                  "arch_qualifier": null,
+                  "operator": ">=",
+                  "version": "1.0.6",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libnfnetlink0",
+                  "arch_qualifier": null,
+                  "operator": ">=",
+                  "version": "1.0.2",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libnftnl11",
+                  "arch_qualifier": null,
+                  "operator": ">=",
+                  "version": "1.1.6",
+                  "arch_restriction": null
+                }
+              ]
+            ],
+            "pre_depends": null,
+            "recommends": [
+              [
+                {
+                  "name": "nftables",
+                  "arch_qualifier": null,
+                  "operator": null,
+                  "version": null,
+                  "arch_restriction": null
+                }
+              ]
+            ],
+            "suggests": [
+              [
+                {
+                  "name": "firewalld",
+                  "arch_qualifier": null,
+                  "operator": null,
+                  "version": null,
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "kmod",
+                  "arch_qualifier": null,
+                  "operator": null,
+                  "version": null,
+                  "arch_restriction": null
+                }
+              ]
+            ],
+            "conflicts": null,
+            "breaks": null,
+            "replaces": null,
+            "provides": null,
+            "enhances": null
+          },
+          "conffiles": {
+            "present": false,
+            "count": null
+          },
+          "md5sums": {
+            "present": true,
+            "count": 139
+          },
+          "maintainer_scripts": [
+            {
+              "name": "postinst",
+              "interpreter": "/bin/sh",
+              "bytes": 1786
+            },
+            {
+              "name": "prerm",
+              "interpreter": "/bin/sh",
+              "bytes": 854
+            }
+          ]
+        },
+        "data_entries": [
+          {
+            "path": ".",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/bin",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libarpt_mangle.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_802_3.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_among.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_arp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_arpreply.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_dnat.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_ip.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 27064,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_ip6.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 22968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_log.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_mark.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_mark_m.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_nflog.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_pkttype.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_redirect.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_snat.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_stp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 18872,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libebt_vlan.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_DNPT.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_HL.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_NETMAP.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_REJECT.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_SNPT.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_ah.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_dst.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_eui64.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14544,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_frag.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_hbh.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_hl.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_icmp6.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_ipv6header.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_mh.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_rt.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libip6t_srh.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 23160,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_CLUSTERIP.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_ECN.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_NETMAP.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_REJECT.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_TTL.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_ULOG.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_ah.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_icmp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_realm.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libipt_ttl.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_AUDIT.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CHECKSUM.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CLASSIFY.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14984,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CONNMARK.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 19280,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CONNSECMARK.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_CT.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 20080,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_DSCP.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14984,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_HMARK.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14984,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_IDLETIMER.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14984,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_LED.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_LOG.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 15400,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_MARK.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 15512,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_NAT.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 28872,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_NFLOG.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_NFQUEUE.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 15384,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_RATEEST.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_SECMARK.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14984,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_SET.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 23576,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_SYNPROXY.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TCPMSS.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14984,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TCPOPTSTRIP.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14784,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TEE.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14984,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TOS.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14984,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TPROXY.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 15184,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_TRACE.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14552,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_addrtype.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_bpf.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_cgroup.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 15160,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_cluster.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_comment.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_connbytes.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_connlabel.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_connlimit.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 15352,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_connmark.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_conntrack.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 37176,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_cpu.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_dccp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_devgroup.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_dscp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_ecn.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_esp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_hashlimit.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 36472,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_helper.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_ipcomp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_iprange.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 19256,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_ipvs.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_length.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_limit.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_mac.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_mark.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_multiport.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 19448,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_nfacct.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_osf.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_owner.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 19256,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_physdev.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_pkttype.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_policy.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 19064,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_quota.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_rateest.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_recent.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 19256,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_rpfilter.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_sctp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 27064,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_set.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 23736,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_socket.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 15352,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_standard.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14704,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_statistic.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_string.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_tcp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_tcpmss.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_time.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 18872,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_tos.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14968,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_u32.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_udp.so",
+            "type": "file",
+            "mode": "0644",
+            "size": 14776,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/sbin",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/sbin/iptables-apply",
+            "type": "file",
+            "mode": "0755",
+            "size": 7052,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/sbin/nfnl_osf",
+            "type": "file",
+            "mode": "0755",
+            "size": 18736,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/sbin/xtables-legacy-multi",
+            "type": "file",
+            "mode": "0755",
+            "size": 95176,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/sbin/xtables-nft-multi",
+            "type": "file",
+            "mode": "0755",
+            "size": 224424,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/iptables",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/iptables/README.Debian",
+            "type": "file",
+            "mode": "0644",
+            "size": 2577,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/iptables/copyright",
+            "type": "file",
+            "mode": "0644",
+            "size": 13982,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/iptables",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/iptables/iptables.xslt",
+            "type": "file",
+            "mode": "0644",
+            "size": 5872,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/lintian",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/lintian/overrides",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/lintian/overrides/iptables",
+            "type": "file",
+            "mode": "0644",
+            "size": 322,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man1",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man1/iptables-xml.1.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 1469,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/arptables-nft-restore.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 785,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/arptables-nft-save.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 952,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/arptables-nft.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 4307,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/ebtables-nft.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 12110,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/iptables-apply.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 1129,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/iptables-extensions.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 34792,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/iptables-restore.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 1520,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/iptables-save.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 1316,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/iptables.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 8150,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/nfnl_osf.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 662,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/xtables-legacy.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 1380,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/xtables-monitor.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 1938,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/xtables-nft.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 2242,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/xtables-translate.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 1881,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/bin/iptables-xml",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "../sbin/xtables-legacy-multi"
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_DNAT.so",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "libxt_NAT.so"
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_MASQUERADE.so",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "libxt_NAT.so"
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_NOTRACK.so",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "libxt_CT.so"
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_REDIRECT.so",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "libxt_NAT.so"
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_SNAT.so",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "libxt_NAT.so"
+          },
+          {
+            "path": "usr/lib/x86_64-linux-gnu/xtables/libxt_state.so",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "libxt_conntrack.so"
+          },
+          {
+            "path": "usr/sbin/arptables-nft",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/arptables-nft-restore",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/arptables-nft-save",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ebtables-nft",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ebtables-nft-restore",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ebtables-nft-save",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ebtables-translate",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ip6tables-apply",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "iptables-apply"
+          },
+          {
+            "path": "usr/sbin/ip6tables-legacy",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy-multi"
+          },
+          {
+            "path": "usr/sbin/ip6tables-legacy-restore",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy-multi"
+          },
+          {
+            "path": "usr/sbin/ip6tables-legacy-save",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy-multi"
+          },
+          {
+            "path": "usr/sbin/ip6tables-nft",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ip6tables-nft-restore",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ip6tables-nft-save",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ip6tables-restore-translate",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/ip6tables-translate",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/iptables-legacy",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy-multi"
+          },
+          {
+            "path": "usr/sbin/iptables-legacy-restore",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy-multi"
+          },
+          {
+            "path": "usr/sbin/iptables-legacy-save",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy-multi"
+          },
+          {
+            "path": "usr/sbin/iptables-nft",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/iptables-nft-restore",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/iptables-nft-save",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/iptables-restore-translate",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/iptables-translate",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/sbin/xtables-monitor",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft-multi"
+          },
+          {
+            "path": "usr/share/doc/iptables/NEWS.Debian.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "../libip4tc2/NEWS.Debian.gz"
+          },
+          {
+            "path": "usr/share/doc/iptables/changelog.Debian.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "../libip4tc2/changelog.Debian.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ebtables-nft-restore.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ebtables-nft-save.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ebtables-translate.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-translate.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-apply.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "iptables-apply.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-legacy-restore.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-legacy-save.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-legacy.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-nft-restore.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-nft-save.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-nft.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-restore-translate.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-translate.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-restore.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "iptables-restore.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-save.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "iptables-save.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables-translate.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-translate.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/ip6tables.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "iptables.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/iptables-legacy-restore.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/iptables-legacy-save.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/iptables-legacy.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/iptables-nft-restore.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/iptables-nft-save.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/iptables-nft.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/iptables-restore-translate.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-translate.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/iptables-translate.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-translate.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/xtables-legacy-multi.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-legacy.8.gz"
+          },
+          {
+            "path": "usr/share/man/man8/xtables-nft-multi.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "xtables-nft.8.gz"
+          }
+        ],
+        "md5sums_cross_check": {
+          "listed": 139,
+          "present": 139,
+          "missing_from_inventory": 0,
+          "missing_from_md5sums": 0
+        },
+        "issues": [],
+        "coverage": {
+          "status": "complete",
+          "ar_members": 3,
+          "control_entries": 5,
+          "data_entries": 214,
+          "examined_control_bytes": 20480,
+          "examined_data_bytes": 2457600
+        },
+        "limitations": [
+          "This workflow reads the .deb ar container and its control/data tars without installing the package or running maintainer scripts.",
+          "Package signatures (debsig/dpkg-sig) are not verified.",
+          "Maintainer-script text is not returned; only the interpreter line and byte length are observed.",
+          "md5sums cross-check compares listed paths to the data inventory and does not hash file contents."
+        ]
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "This workflow reads the .deb ar container and its control/data tars without installing the package or running maintainer scripts.",
+        "Package signatures (debsig/dpkg-sig) are not verified.",
+        "Maintainer-script text is not returned; only the interpreter line and byte length are observed.",
+        "md5sums cross-check compares listed paths to the data inventory and does not hash file contents."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/home/user/upstream/artifacts/iptables_1.8.10-3ubuntu2_amd64.deb"
+        },
+        {
+          "kind": "file-offset-range",
+          "start": 0,
+          "end": 381328
+        }
+      ],
+      "evidence_links": []
+    }
+  ]
+}

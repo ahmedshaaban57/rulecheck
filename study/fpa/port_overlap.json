@@ -1,0 +1,29 @@
+{
+ "format": "netsim-v1",
+ "name": "port_overlap",
+ "comment": "same rules as port_overlap.csv (firewall_policy_analyzer format); rule-N = CSV row N",
+ "rules": [
+  {
+   "id": "rule-0",
+   "action": "allow",
+   "src": "140.192.37.0/24",
+   "dst": "0.0.0.0/0",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    443
+   ]
+  },
+  {
+   "id": "rule-1",
+   "action": "deny",
+   "src": "140.192.37.0/24",
+   "dst": "161.120.33.40/32",
+   "protocol": "tcp",
+   "ports": [
+    80,
+    53
+   ]
+  }
+ ]
+}

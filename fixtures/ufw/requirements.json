@@ -1,0 +1,11 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "staff-https-accounting", "description": "Staff reach the accounting server over HTTPS",
+     "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "guest-https-accounting", "description": "Guests must not reach the accounting server",
+     "src": "10.20.0.40", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "deny"},
+    {"id": "guest-ping-accounting", "description": "Guests must not even ping the accounting server (ufw's before.rules allow echo requests ahead of every route rule)",
+     "src": "10.20.0.40", "dst": "10.30.0.10", "protocol": "icmp", "icmp_type": 8, "expect": "deny"}
+  ]
+}

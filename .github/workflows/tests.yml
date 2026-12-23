@@ -1,0 +1,44 @@
+name: tests
+# Automatic runs are off (the project owner's choice, 2026-12-22). Start it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      # Small hard-test run. The Batfish, kernel and root-only parts skip with a reason when unavailable.
+      RULECHECK_HARD_N: "20"
+      RULECHECK_HARD_SCALE_N: "1000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest pyyaml
+      - name: Normal tests
+        run: python -m pytest -q --ignore=tests/hard
+      - name: Hard tests, small N (skip reasons are printed)
+        run: python -m pytest -q tests/hard -rs
+      - name: START_RULECHECK.bat finds Python (--check starts no server)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: START_RULECHECK.bat --check
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: review
+        uses: ./
+        continue-on-error: true
+        with:
+          current: fixtures/office/current.json
+          proposed: fixtures/office/proposed.json
+          requirements: fixtures/office/requirements.json
+      - name: the office change must fail the review (exit 1)
+        shell: bash
+        run: test "${{ steps.review.outputs.exit-code }}" = "1"

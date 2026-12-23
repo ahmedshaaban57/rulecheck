@@ -1,0 +1,14 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "comment": "firewalld forward-port (REA capture 34). current = rich-rule forward-port for 10.10.0.128/25 only (scenario C); proposed = forward-port for the whole public zone plus a policy drop of tcp/443 to the server (scenario B).",
+  "requirements": [
+    {"id": "client-portforward", "description": "A client reaches the server through the firewall's forwarded port 8443",
+     "src": "10.10.0.25", "dst": "10.10.0.1", "protocol": "tcp", "port": 8443, "expect": "allow"},
+    {"id": "client-direct-https", "description": "Clients do not reach the server's HTTPS port directly",
+     "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "deny"},
+    {"id": "client-transit-8443", "description": "Traffic to other hosts on port 8443 is not redirected to the server",
+     "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 8443, "expect": "deny"},
+    {"id": "upper-half-portforward", "description": "Clients in 10.10.0.128/25 keep the forwarded port",
+     "src": "10.10.0.200", "dst": "10.10.0.1", "protocol": "tcp", "port": 8443, "expect": "allow"}
+  ]
+}

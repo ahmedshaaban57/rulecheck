@@ -1,0 +1,16 @@
+# Variant with explicit return-traffic terms (Aerleon's iptables target adds none; F7). The udp one is needed for DNS replies (F12).
+# Same intent as netsim fixtures/office/proposed.json, written in Aerleon's policy format.
+filters:
+  - header:
+      targets:
+        iptables: FORWARD DROP
+        nftables: inet forward
+    terms:
+      - name: allow-return
+        protocol: tcp
+        option: tcp-established
+        action: accept
+      - name: deny-any-acct
+        destination-address: ACCOUNTING
+        protocol: tcp
+  

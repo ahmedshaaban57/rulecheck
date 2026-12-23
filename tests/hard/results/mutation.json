@@ -1,0 +1,2084 @@
+{
+ "suite": "mutation",
+ "seed": 1,
+ "cases": 100,
+ "pass": 100,
+ "fail": 0,
+ "not_run": 0,
+ "pass_exact": 91,
+ "pass_diff_only": 9,
+ "equivalent": 37,
+ "tries": 160,
+ "by_op": {
+  "delete": {
+   "DIFF-ONLY": 1,
+   "PASS": 16
+  },
+  "swap": {
+   "DIFF-ONLY": 2,
+   "PASS": 8
+  },
+  "flip": {
+   "PASS": 10,
+   "DIFF-ONLY": 2
+  },
+  "widen": {
+   "PASS": 9
+  },
+  "move-deny": {
+   "PASS": 12,
+   "DIFF-ONLY": 2
+  },
+  "port": {
+   "PASS": 10,
+   "DIFF-ONLY": 1
+  },
+  "proto": {
+   "PASS": 9
+  },
+  "wildcard": {
+   "PASS": 9,
+   "DIFF-ONLY": 1
+  },
+  "narrow": {
+   "PASS": 8
+  }
+ },
+ "by_base": {
+  "datacenter-proposed": 20,
+  "juniper": 8,
+  "asa-proposed": 8,
+  "datacenter": 15,
+  "panos-proposed": 5,
+  "panos": 2,
+  "cisco-proposed": 6,
+  "nat": 2,
+  "juniper-proposed": 7,
+  "office-proposed": 2,
+  "asa": 7,
+  "nat-proposed": 1,
+  "dualstack-proposed": 4,
+  "cisco": 6,
+  "dualstack": 4,
+  "office": 3
+ },
+ "wall_s": 14.0,
+ "failures": [],
+ "equivalent_examples": [
+  {
+   "id": "m002",
+   "seed": 1,
+   "level": "model",
+   "base": "panos-proposed",
+   "op": "swap",
+   "desc": "swap rules guest-browse and intrazone-default (staff)",
+   "mutated_ids": [
+    "intrazone-default (staff)",
+    "guest-browse"
+   ],
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m013",
+   "seed": 1,
+   "level": "model",
+   "base": "panos",
+   "op": "wildcard",
+   "desc": "wildcard: staff-out src 10.10.0.0/24 -> 10.10.0.0/16",
+   "mutated_ids": [
+    "staff-out"
+   ],
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m017",
+   "seed": 1,
+   "level": "text",
+   "base": "cisco-proposed",
+   "op": "wildcard",
+   "desc": "mask/wildcard typo line 11: 10 permit tcp 10.10.0.0 0.0.1.255 10.30.0.0 0.0.0.15 eq 443 -> 10 permit tcp 10.10.0.0 0.0.1.255 10.30.0.0 0.0.255.255 eq 443",
+   "mutated_ids": [
+    "staff-to-accounting-https"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m017.cfg",
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m018",
+   "seed": 1,
+   "level": "text",
+   "base": "cisco-proposed",
+   "op": "move-deny",
+   "desc": "move deny line 17 above line 13: 30 deny   ip 10.20.0.0 0.0.0.255 10.0.0.0 0.255.255.255 log",
+   "mutated_ids": [
+    "staff-floor2-to-accounting",
+    "guests-no-internal",
+    "staff-floor2-to-accounting#2"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m018.cfg",
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m020",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter-proposed",
+   "op": "swap",
+   "desc": "swap lines 9 and 10",
+   "mutated_ids": [
+    "app-to-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m020.rules",
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m030",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack-proposed",
+   "op": "move-deny",
+   "desc": "move deny deny-guests-internal from #2 above allow allow-staff-accounting-https (#1)",
+   "mutated_ids": [
+    "deny-guests-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m031",
+   "seed": 1,
+   "level": "model",
+   "base": "nat-proposed",
+   "op": "move-deny",
+   "desc": "move deny deny-internal from #2 above allow allow-web-published (#1)",
+   "mutated_ids": [
+    "deny-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m032",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack",
+   "op": "move-deny",
+   "desc": "move deny deny-guests-internal from #2 above allow allow-staff-accounting-https (#1)",
+   "mutated_ids": [
+    "deny-guests-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m033",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco",
+   "op": "move-deny",
+   "desc": "move deny guests-no-internal from #2 above allow staff-to-accounting-https (#1)",
+   "mutated_ids": [
+    "guests-no-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  },
+  {
+   "id": "m034",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco-proposed",
+   "op": "move-deny",
+   "desc": "move deny guests-no-internal from #3 above allow staff-to-accounting-https (#1)",
+   "mutated_ids": [
+    "guests-no-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 0,
+   "outcome": "EQUIVALENT",
+   "why": "no changed packet in the sampled candidates and diff reports no change"
+  }
+ ],
+ "cases_detail": [
+  {
+   "id": "m001",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "delete",
+   "desc": "delete rule app-to-db",
+   "mutated_ids": [
+    "app-to-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.50.1.1 -> 10.50.2.10 tcp/5432",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW DENIED: app-to-db -> protect-db"
+   ]
+  },
+  {
+   "id": "m003",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "swap",
+   "desc": "swap rules protect-db and oob-ssh",
+   "mutated_ids": [
+    "oob-ssh",
+    "protect-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.50.8.1 -> 10.50.2.1 tcp/22",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW ALLOWED: protect-db -> oob-ssh"
+   ]
+  },
+  {
+   "id": "m004",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper",
+   "op": "flip",
+   "desc": "flip dns.2 allow -> deny",
+   "mutated_ids": [
+    "dns.2"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.127 -> 10.30.0.2 tcp/53",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: dns.2 -> dns.2"
+  },
+  {
+   "id": "m005",
+   "seed": 1,
+   "level": "model",
+   "base": "asa-proposed",
+   "op": "widen",
+   "desc": "widen: guests-no-internal src 10.20.0.0/24 -> 10.20.0.0/23",
+   "mutated_ids": [
+    "guests-no-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.20.1.255 -> 10.0.0.1 tcp/80",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: web-out -> guests-no-internal"
+  },
+  {
+   "id": "m006",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter",
+   "op": "move-deny",
+   "desc": "move deny line 11 above line 9: -A FORWARD -d 10.50.2.0/24 -p tcp -m comment --comment protect-db -j REJECT --reject-with tcp-reset",
+   "mutated_ids": [
+    "monitoring-scrape",
+    "legacy-batch-db",
+    "protect-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m006.rules",
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.7.127 -> 10.50.2.1 tcp/5432",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: legacy-batch-db -> protect-db"
+  },
+  {
+   "id": "m007",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper",
+   "op": "port",
+   "desc": "port off-by-one: staff-web 443 -> 442",
+   "mutated_ids": [
+    "staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.11 -> 10.30.0.0 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff-web -> default-deny"
+  },
+  {
+   "id": "m008",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "proto",
+   "desc": "wrong protocol: egress-web tcp -> udp",
+   "mutated_ids": [
+    "egress-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.0.0 -> 10.50.3.0 udp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> egress-web"
+  },
+  {
+   "id": "m014",
+   "seed": 1,
+   "level": "model",
+   "base": "panos-proposed",
+   "op": "wildcard",
+   "desc": "wildcard: ssh-not-guests dst 10.30.0.20/30 -> 10.30.0.0/22",
+   "mutated_ids": [
+    "ssh-not-guests"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.127 -> 10.30.0.3 tcp/22",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> ssh-not-guests"
+  },
+  {
+   "id": "m015",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "move-deny",
+   "desc": "move deny protect-db from #4 above allow monitoring-scrape (#3)",
+   "mutated_ids": [
+    "protect-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.50.9.5 -> 10.50.2.1 tcp/9010",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW DENIED: monitoring-scrape -> protect-db"
+   ]
+  },
+  {
+   "id": "m021",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter-proposed",
+   "op": "delete",
+   "desc": "delete line 10: -A FORWARD -s 10.50.1.0/24 -d 10.50.2.10/32 -p tcp -m tcp --dport 5432 -m comment --comment app-to-db -j ACCEPT",
+   "mutated_ids": [
+    "app-to-db",
+    "web-to-app"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m021.rules",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.1.0 -> 10.50.2.10 tcp/5432",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: app-to-db -> protect-db"
+  },
+  {
+   "id": "m022",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper",
+   "op": "swap",
+   "desc": "swap rules dns.2 and default-deny",
+   "mutated_ids": [
+    "default-deny",
+    "dns.2"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.7 -> 10.30.0.2 tcp/53",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: dns.2 -> default-deny"
+  },
+  {
+   "id": "m023",
+   "seed": 1,
+   "level": "model",
+   "base": "panos",
+   "op": "flip",
+   "desc": "flip allow-dns allow -> deny",
+   "mutated_ids": [
+    "allow-dns"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.254 -> 10.30.0.2 tcp/53",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-dns -> allow-dns"
+  },
+  {
+   "id": "m024",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco-proposed",
+   "op": "widen",
+   "desc": "widen: staff-floor2-to-accounting dst 10.30.0.0/28 -> 10.30.0.0/27",
+   "mutated_ids": [
+    "staff-floor2-to-accounting"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.62.0 -> 10.30.0.31 tcp/8221",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> staff-floor2-to-accounting"
+  },
+  {
+   "id": "m025",
+   "seed": 1,
+   "level": "model",
+   "base": "panos-proposed",
+   "op": "narrow",
+   "desc": "narrow: allow-staff-web src 10.10.0.0/24 -> 10.10.0.0/25",
+   "mutated_ids": [
+    "allow-staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.128 -> 10.30.0.10 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-staff-web -> default deny"
+  },
+  {
+   "id": "m026",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter",
+   "op": "move-deny",
+   "desc": "move deny line 11 above line 9: -A FORWARD -d 10.50.2.0/24 -p tcp -m comment --comment protect-db -j REJECT --reject-with tcp-reset",
+   "mutated_ids": [
+    "monitoring-scrape",
+    "legacy-batch-db",
+    "protect-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m026.rules",
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.7.254 -> 10.50.2.10 tcp/22",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: legacy-batch-db -> protect-db"
+  },
+  {
+   "id": "m027",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco-proposed",
+   "op": "proto",
+   "desc": "wrong protocol: staff6-web tcp -> udp",
+   "mutated_ids": [
+    "staff6-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "2001:db8:10:: -> ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffe tcp/80",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff6-web -> default deny"
+  },
+  {
+   "id": "m029",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco-proposed",
+   "op": "wildcard",
+   "desc": "wildcard: dns src 10.10.0.0/24 -> 10.10.0.0/16",
+   "mutated_ids": [
+    "dns"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.202.1 -> 10.30.0.2 udp/53",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> dns"
+  },
+  {
+   "id": "m036",
+   "seed": 1,
+   "level": "model",
+   "base": "nat",
+   "op": "move-deny",
+   "desc": "move deny deny-internal from #2 above allow allow-web-published (#1)",
+   "mutated_ids": [
+    "deny-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.127 -> 10.30.0.10 tcp/8443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-web-published -> deny-internal"
+  },
+  {
+   "id": "m037",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper-proposed",
+   "op": "delete",
+   "desc": "delete rule monitoring",
+   "mutated_ids": [
+    "monitoring"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.40.0.5 -> 10.30.0.15 udp/161",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: monitoring -> default-deny"
+  },
+  {
+   "id": "m038",
+   "seed": 1,
+   "level": "text",
+   "base": "asa-proposed",
+   "op": "flip",
+   "desc": "flip line 46: access-list INSIDE-IN extended permit tcp 10.10.1.0 255.255.255.0 object ACCOUNTING eq https -> access-list INSIDE-IN extended deny tcp 10.10.1.0 255.255.255.0 object ACCOUNTING eq https",
+   "mutated_ids": [
+    "floor2-to-accounting-https"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m038.cfg",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.1.1 -> 10.30.0.14 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: floor2-to-accounting-https -> floor2-to-accounting-https"
+  },
+  {
+   "id": "m039",
+   "seed": 1,
+   "level": "model",
+   "base": "office-proposed",
+   "op": "flip",
+   "desc": "flip allow-staff-web allow -> deny",
+   "mutated_ids": [
+    "allow-staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.254 -> 10.127.255.255 tcp/80",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-staff-web -> allow-staff-web"
+  },
+  {
+   "id": "m040",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter",
+   "op": "widen",
+   "desc": "widen: egress-web src 10.50.0.0/16 -> 10.50.0.0/15",
+   "mutated_ids": [
+    "egress-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.51.255.254 -> 127.255.255.255 tcp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> egress-web"
+  },
+  {
+   "id": "m041",
+   "seed": 1,
+   "level": "model",
+   "base": "asa-proposed",
+   "op": "narrow",
+   "desc": "narrow: guests-no-internal src 10.20.0.0/24 -> 10.20.0.0/25",
+   "mutated_ids": [
+    "guests-no-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.20.0.255 -> 10.30.0.23 tcp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: guests-no-internal -> web-out"
+  },
+  {
+   "id": "m042",
+   "seed": 1,
+   "level": "model",
+   "base": "asa",
+   "op": "port",
+   "desc": "port off-by-one: staff6-web 443 -> 442",
+   "mutated_ids": [
+    "staff6-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "2001:db8:10:0:ffff:ffff:ffff:fffe -> ::1 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff6-web -> default deny"
+  },
+  {
+   "id": "m044",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter",
+   "op": "move-deny",
+   "desc": "move deny line 11 above line 8: -A FORWARD -d 10.50.2.0/24 -p tcp -m comment --comment protect-db -j REJECT --reject-with tcp-reset",
+   "mutated_ids": [
+    "web-to-app",
+    "monitoring-scrape",
+    "legacy-batch-db",
+    "protect-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m044.rules",
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.7.254 -> 10.50.2.10 tcp/9099",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: legacy-batch-db -> protect-db"
+  },
+  {
+   "id": "m046",
+   "seed": 1,
+   "level": "model",
+   "base": "asa",
+   "op": "wildcard",
+   "desc": "wildcard: ping src 10.10.0.0/24 -> 10.10.0.0/16",
+   "mutated_ids": [
+    "ping"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.255.255 -> 10.30.0.1 icmp/0",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> ping"
+  },
+  {
+   "id": "m050",
+   "seed": 1,
+   "level": "model",
+   "base": "nat",
+   "op": "move-deny",
+   "desc": "move deny deny-internal from #2 above allow allow-web-published (#1)",
+   "mutated_ids": [
+    "deny-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.255 -> 10.30.0.10 tcp/8443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-web-published -> deny-internal"
+  },
+  {
+   "id": "m051",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "delete",
+   "desc": "delete rule monitoring-scrape",
+   "mutated_ids": [
+    "monitoring-scrape"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.9.5 -> 255.255.255.254 tcp/9010",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: monitoring-scrape -> default deny"
+  },
+  {
+   "id": "m052",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper-proposed",
+   "op": "swap",
+   "desc": "swap rules dns.2 and default-deny",
+   "mutated_ids": [
+    "default-deny",
+    "dns.2"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "255.255.255.254 -> 10.30.0.2 tcp/53",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: dns.2 -> default-deny"
+  },
+  {
+   "id": "m053",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter",
+   "op": "delete",
+   "desc": "delete line 8: -A FORWARD -s 10.50.0.0/25 -d 10.50.1.0/24 -p tcp -m multiport --dports 8000:8080 -m comment --comment web-to-app -j ACCEPT",
+   "mutated_ids": [
+    "web-to-app",
+    "monitoring-scrape"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m053.rules",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.0.0 -> 10.50.1.255 tcp/8040",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: web-to-app -> default deny"
+  },
+  {
+   "id": "m054",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco-proposed",
+   "op": "widen",
+   "desc": "widen: guests-no-internal src 10.20.0.0/24 -> 10.20.0.0/23",
+   "mutated_ids": [
+    "guests-no-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.20.1.0 -> 10.30.0.1 tcp/80",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: web-out -> guests-no-internal"
+  },
+  {
+   "id": "m055",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper",
+   "op": "narrow",
+   "desc": "narrow: staff-web src 10.10.0.0/25 -> 10.10.0.0/26",
+   "mutated_ids": [
+    "staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.64 -> 10.30.0.15 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff-web -> default-deny"
+  },
+  {
+   "id": "m056",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "port",
+   "desc": "port off-by-one: web-to-app 8000-9000 -> 8000-8999",
+   "mutated_ids": [
+    "web-to-app"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.0.255 -> 10.50.1.255 tcp/9000",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: web-to-app -> default deny"
+  },
+  {
+   "id": "m057",
+   "seed": 1,
+   "level": "model",
+   "base": "nat-proposed",
+   "op": "proto",
+   "desc": "wrong protocol: allow-web-published tcp -> udp",
+   "mutated_ids": [
+    "allow-web-published"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.1.0 -> 203.0.113.10 udp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> allow-web-published"
+  },
+  {
+   "id": "m059",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter",
+   "op": "swap",
+   "desc": "swap lines 10 and 11",
+   "mutated_ids": [
+    "legacy-batch-db",
+    "protect-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m059.rules",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.7.0 -> 10.50.2.1 tcp/442",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: legacy-batch-db -> protect-db"
+  },
+  {
+   "id": "m064",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper-proposed",
+   "op": "move-deny",
+   "desc": "move deny default-deny from #9 above allow monitoring.2 (#5)",
+   "mutated_ids": [
+    "default-deny"
+   ],
+   "diff_error": null,
+   "diff_groups": 4,
+   "outcome": "PASS",
+   "packet": "10.10.0.255 -> 10.40.0.5 icmp/0",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: ping -> default-deny"
+  },
+  {
+   "id": "m065",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack-proposed",
+   "op": "delete",
+   "desc": "delete rule allow-staff-ping6",
+   "mutated_ids": [
+    "allow-staff-ping6"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "2001:db8:10:0:ffff:ffff:ffff:fffe -> 2001:db8:30:0:ffff:ffff:ffff:fffe icmpv6/32895",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-staff-ping6 -> default deny"
+  },
+  {
+   "id": "m066",
+   "seed": 1,
+   "level": "model",
+   "base": "asa-proposed",
+   "op": "swap",
+   "desc": "swap rules guests-no-internal and web-out",
+   "mutated_ids": [
+    "web-out",
+    "guests-no-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.20.0.1 -> 10.30.0.21 tcp/80",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: guests-no-internal -> web-out"
+  },
+  {
+   "id": "m067",
+   "seed": 1,
+   "level": "model",
+   "base": "office-proposed",
+   "op": "flip",
+   "desc": "flip deny-guests-internal deny -> allow",
+   "mutated_ids": [
+    "deny-guests-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.20.0.127 -> 10.0.0.0 tcp/444",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: deny-guests-internal -> deny-guests-internal"
+  },
+  {
+   "id": "m068",
+   "seed": 1,
+   "level": "text",
+   "base": "asa-proposed",
+   "op": "flip",
+   "desc": "flip line 64: access-list INSIDE-IN extended permit tcp 2001:db8:10::/64 any6 object-group WEB -> access-list INSIDE-IN extended deny tcp 2001:db8:10::/64 any6 object-group WEB",
+   "mutated_ids": [
+    "staff6-web"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m068.cfg",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "2001:db8:10:0:ffff:ffff:ffff:fffe -> ffff:ffff:ffff:ffff:ffff:ffff:ffff:fffe tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff6-web -> staff6-web"
+  },
+  {
+   "id": "m069",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco",
+   "op": "narrow",
+   "desc": "narrow: ping dst 10.30.0.0/28 -> 10.30.0.0/29",
+   "mutated_ids": [
+    "ping"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.255 -> 10.30.0.14 icmp/2048",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: ping -> default deny"
+  },
+  {
+   "id": "m070",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack",
+   "op": "port",
+   "desc": "port off-by-one: allow-staff-web 443 -> 442",
+   "mutated_ids": [
+    "allow-staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.0 -> 0.0.0.0 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-staff-web -> default deny"
+  },
+  {
+   "id": "m071",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco-proposed",
+   "op": "proto",
+   "desc": "wrong protocol: staff-to-accounting-https tcp -> udp",
+   "mutated_ids": [
+    "staff-to-accounting-https"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.1.254 -> 10.30.0.2 udp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> staff-to-accounting-https"
+  },
+  {
+   "id": "m075",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter",
+   "op": "wildcard",
+   "desc": "wildcard: legacy-batch-db src 10.50.7.0/24 -> 10.50.0.0/16",
+   "mutated_ids": [
+    "legacy-batch-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.1.255 -> 10.50.2.1 tcp/8081",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: protect-db -> legacy-batch-db"
+  },
+  {
+   "id": "m076",
+   "seed": 1,
+   "level": "text",
+   "base": "cisco",
+   "op": "delete",
+   "desc": "delete line 27: permit icmp any any packet-too-big",
+   "mutated_ids": [
+    "pmtu"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m076.cfg",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "2001:db8:f:ffff:ffff:ffff:ffff:ffff -> ::1 icmpv6/767",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: pmtu -> default deny"
+  },
+  {
+   "id": "m077",
+   "seed": 1,
+   "level": "model",
+   "base": "office",
+   "op": "delete",
+   "desc": "delete rule allow-staff-web",
+   "mutated_ids": [
+    "allow-staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.0 -> 10.0.0.1 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-staff-web -> default deny"
+  },
+  {
+   "id": "m078",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "swap",
+   "desc": "swap rules protect-db and oob-ssh",
+   "mutated_ids": [
+    "oob-ssh",
+    "protect-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.50.8.1 -> 10.50.2.1 tcp/22",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW ALLOWED: protect-db -> oob-ssh"
+   ]
+  },
+  {
+   "id": "m080",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack",
+   "op": "flip",
+   "desc": "flip allow-staff-web allow -> deny",
+   "mutated_ids": [
+    "allow-staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "2001:db8:10:0:ffff:ffff:ffff:ffff -> 2001:db8:2f:ffff:ffff:ffff:ffff:ffff tcp/80",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-staff-web -> allow-staff-web"
+  },
+  {
+   "id": "m082",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter",
+   "op": "widen",
+   "desc": "widen: legacy-batch-db dst 10.50.2.0/24 -> 10.50.2.0/23",
+   "mutated_ids": [
+    "legacy-batch-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.7.254 -> 10.50.3.255 tcp/21",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> legacy-batch-db"
+  },
+  {
+   "id": "m085",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter",
+   "op": "delete",
+   "desc": "delete line 8: -A FORWARD -s 10.50.0.0/25 -d 10.50.1.0/24 -p tcp -m multiport --dports 8000:8080 -m comment --comment web-to-app -j ACCEPT",
+   "mutated_ids": [
+    "web-to-app",
+    "monitoring-scrape"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m085.rules",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.0.127 -> 10.50.1.0 tcp/8040",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: web-to-app -> default deny"
+  },
+  {
+   "id": "m086",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack",
+   "op": "port",
+   "desc": "port off-by-one: allow-staff-web 443 -> 442",
+   "mutated_ids": [
+    "allow-staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.1 -> 0.0.0.0 tcp/442",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> allow-staff-web"
+  },
+  {
+   "id": "m087",
+   "seed": 1,
+   "level": "model",
+   "base": "office",
+   "op": "proto",
+   "desc": "wrong protocol: allow-guests-web tcp -> udp",
+   "mutated_ids": [
+    "allow-guests-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.20.0.1 -> 10.30.0.16 udp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> allow-guests-web"
+  },
+  {
+   "id": "m088",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter",
+   "op": "wildcard",
+   "desc": "wildcard: app-to-db src 10.50.1.0/24 -> 10.50.0.0/16",
+   "mutated_ids": [
+    "app-to-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.0.0 -> 10.50.2.10 tcp/5432",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: protect-db -> app-to-db"
+  },
+  {
+   "id": "m089",
+   "seed": 1,
+   "level": "model",
+   "base": "panos-proposed",
+   "op": "move-deny",
+   "desc": "move deny intrazone-default (dmz) from #11 above allow ssh-not-guests (#6)",
+   "mutated_ids": [
+    "intrazone-default (dmz)"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.30.0.1 -> 10.30.0.10 tcp/22",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW DENIED: ssh-not-guests -> intrazone-default (dmz)"
+   ]
+  },
+  {
+   "id": "m090",
+   "seed": 1,
+   "level": "text",
+   "base": "cisco",
+   "op": "delete",
+   "desc": "delete line 21: 60 permit icmp 10.10.0.0 0.0.0.255 10.30.0.0 0.0.0.15 echo",
+   "mutated_ids": [
+    "ping"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m090.cfg",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.127 -> 10.30.0.7 icmp/2175",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: ping -> default deny"
+  },
+  {
+   "id": "m091",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco",
+   "op": "swap",
+   "desc": "swap rules guests-no-internal and web-out",
+   "mutated_ids": [
+    "web-out",
+    "guests-no-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.20.0.127 -> 10.30.0.2 tcp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: guests-no-internal -> web-out"
+  },
+  {
+   "id": "m092",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper-proposed",
+   "op": "flip",
+   "desc": "flip dns allow -> deny",
+   "mutated_ids": [
+    "dns"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.8 -> 10.30.0.2 udp/53",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: dns -> dns"
+  },
+  {
+   "id": "m093",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack-proposed",
+   "op": "widen",
+   "desc": "widen: deny-guests-internal dst 10.0.0.0/8 -> 10.0.0.0/7",
+   "mutated_ids": [
+    "deny-guests-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.20.0.127 -> 11.0.0.0 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-guests-web -> deny-guests-internal"
+  },
+  {
+   "id": "m094",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "narrow",
+   "desc": "narrow: web-to-app dst 10.50.1.0/24 -> 10.50.1.0/25",
+   "mutated_ids": [
+    "web-to-app"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.0.1 -> 10.50.1.255 tcp/8000",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: web-to-app -> default deny"
+  },
+  {
+   "id": "m095",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter-proposed",
+   "op": "flip",
+   "desc": "flip line 14: -A FORWARD -i eth9 -p tcp -m tcp --dport 22 -m comment --comment oob-ssh -j ACCEPT -> -A FORWARD -i eth9 -p tcp -m tcp --dport 22 -m comment --comment oob-ssh -j DROP",
+   "mutated_ids": [
+    "oob-ssh"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m095.rules",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.50.8.1 -> 0.0.0.1 tcp/22",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW DENIED: oob-ssh -> oob-ssh"
+   ]
+  },
+  {
+   "id": "m096",
+   "seed": 1,
+   "level": "model",
+   "base": "asa",
+   "op": "proto",
+   "desc": "wrong protocol: mail#2 udp -> tcp",
+   "mutated_ids": [
+    "mail#2"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.1 -> 10.30.0.5 tcp/5005",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> mail#2"
+  },
+  {
+   "id": "m100",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "wildcard",
+   "desc": "wildcard: app-to-db src 10.50.1.0/24 -> 10.50.0.0/16",
+   "mutated_ids": [
+    "app-to-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.255.254 -> 10.50.2.10 tcp/5432",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: protect-db -> app-to-db"
+  },
+  {
+   "id": "m106",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter",
+   "op": "move-deny",
+   "desc": "move deny protect-db from #5 above allow monitoring-scrape (#3)",
+   "mutated_ids": [
+    "protect-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.7.127 -> 10.50.2.127 tcp/9101",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: legacy-batch-db -> protect-db"
+  },
+  {
+   "id": "m107",
+   "seed": 1,
+   "level": "model",
+   "base": "panos-proposed",
+   "op": "delete",
+   "desc": "delete rule allow-dns",
+   "mutated_ids": [
+    "allow-dns"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.1 -> 10.30.0.2 tcp/53",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-dns -> default deny"
+  },
+  {
+   "id": "m109",
+   "seed": 1,
+   "level": "text",
+   "base": "asa-proposed",
+   "op": "move-deny",
+   "desc": "move deny line 66 above line 64: access-list INSIDE-IN extended deny ip any6 any6",
+   "mutated_ids": [
+    "staff6-web",
+    "block-other-ipv6",
+    "INSIDE-IN-line-23"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m109.cfg",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "2001:db8:10:0:7fff:ffff:ffff:ffff -> ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff tcp/80",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff6-web -> staff6-web"
+  },
+  {
+   "id": "m110",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "flip",
+   "desc": "flip monitoring-scrape allow -> deny",
+   "mutated_ids": [
+    "monitoring-scrape"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.9.5 -> 10.50.1.127 tcp/9010",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: monitoring-scrape -> monitoring-scrape"
+  },
+  {
+   "id": "m111",
+   "seed": 1,
+   "level": "model",
+   "base": "asa",
+   "op": "widen",
+   "desc": "widen: ping src 10.10.0.0/24 -> 10.10.0.0/23",
+   "mutated_ids": [
+    "ping"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.1.254 -> 10.30.0.1 icmp/0",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> ping"
+  },
+  {
+   "id": "m112",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "narrow",
+   "desc": "narrow: protect-db dst 10.50.2.0/24 -> 10.50.2.0/25",
+   "mutated_ids": [
+    "protect-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.1.1 -> 10.50.2.254 tcp/80",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: protect-db -> egress-web"
+  },
+  {
+   "id": "m114",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "port",
+   "desc": "port off-by-one: oob-ssh 22 -> 21",
+   "mutated_ids": [
+    "oob-ssh"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.50.8.1 -> 0.0.0.1 tcp/22",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW DENIED: oob-ssh -> default deny",
+    "NOW ALLOWED: default deny -> oob-ssh"
+   ]
+  },
+  {
+   "id": "m115",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter-proposed",
+   "op": "move-deny",
+   "desc": "move deny line 13 above line 11: -A FORWARD -d 10.50.2.0/24 -p tcp -m comment --comment protect-db -j REJECT --reject-with tcp-reset",
+   "mutated_ids": [
+    "web-to-app",
+    "monitoring-scrape",
+    "protect-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m115.rules",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.9.5 -> 10.50.2.11 tcp/9010",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: monitoring-scrape -> protect-db"
+  },
+  {
+   "id": "m117",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco",
+   "op": "wildcard",
+   "desc": "wildcard: ping dst 10.30.0.0/28 -> 10.30.0.0/20",
+   "mutated_ids": [
+    "ping"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.127 -> 10.30.15.255 icmp/2175",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> ping"
+  },
+  {
+   "id": "m118",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "move-deny",
+   "desc": "move deny protect-db from #4 above allow app-to-db (#1)",
+   "mutated_ids": [
+    "protect-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.1.1 -> 10.50.2.10 tcp/5432",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: app-to-db -> protect-db"
+  },
+  {
+   "id": "m119",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "delete",
+   "desc": "delete rule monitoring-scrape",
+   "mutated_ids": [
+    "monitoring-scrape"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.9.5 -> 0.0.0.1 tcp/9010",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: monitoring-scrape -> default deny"
+  },
+  {
+   "id": "m121",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper",
+   "op": "swap",
+   "desc": "swap rules dns.2 and default-deny",
+   "mutated_ids": [
+    "default-deny",
+    "dns.2"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.11 -> 10.30.0.2 tcp/53",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: dns.2 -> default-deny"
+  },
+  {
+   "id": "m122",
+   "seed": 1,
+   "level": "text",
+   "base": "asa",
+   "op": "delete",
+   "desc": "delete line 50: access-list INSIDE-IN extended permit tcp object-group STAFF object PRINTERS range 9100 9102",
+   "mutated_ids": [
+    "printers"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m122.cfg",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.127 -> 10.30.0.22 tcp/9100",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: printers -> default deny"
+  },
+  {
+   "id": "m124",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper",
+   "op": "widen",
+   "desc": "widen: staff-web dst 10.30.0.0/28 -> 10.30.0.0/27",
+   "mutated_ids": [
+    "staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.9 -> 10.30.0.16 tcp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default-deny -> staff-web"
+  },
+  {
+   "id": "m126",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack-proposed",
+   "op": "narrow",
+   "desc": "narrow: deny-guests-internal dst 10.0.0.0/8 -> 10.0.0.0/9",
+   "mutated_ids": [
+    "deny-guests-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.20.0.127 -> 10.255.255.255 tcp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: deny-guests-internal -> allow-guests-web"
+  },
+  {
+   "id": "m127",
+   "seed": 1,
+   "level": "model",
+   "base": "asa-proposed",
+   "op": "port",
+   "desc": "port off-by-one: floor2-to-accounting-https 443 -> 442",
+   "mutated_ids": [
+    "floor2-to-accounting-https"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.1.0 -> 10.30.0.4 tcp/442",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> floor2-to-accounting-https"
+  },
+  {
+   "id": "m128",
+   "seed": 1,
+   "level": "model",
+   "base": "cisco",
+   "op": "proto",
+   "desc": "wrong protocol: dns udp -> tcp",
+   "mutated_ids": [
+    "dns"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.255 -> 10.30.0.2 udp/53",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: dns -> default deny"
+  },
+  {
+   "id": "m129",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter",
+   "op": "delete",
+   "desc": "delete line 9: -A FORWARD -s 10.50.9.5/32 -p tcp -m tcp --dport 9100 -m comment --comment monitoring-scrape -j ACCEPT",
+   "mutated_ids": [
+    "monitoring-scrape",
+    "legacy-batch-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m129.rules",
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.9.5 -> 10.50.2.10 tcp/9100",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: monitoring-scrape -> protect-db"
+  },
+  {
+   "id": "m134",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper",
+   "op": "move-deny",
+   "desc": "move deny default-deny from #7 above allow pmtud (#3)",
+   "mutated_ids": [
+    "default-deny"
+   ],
+   "diff_error": null,
+   "diff_groups": 4,
+   "outcome": "PASS",
+   "packet": "10.10.0.16 -> 10.30.0.14 icmp/127",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: ping -> default-deny"
+  },
+  {
+   "id": "m135",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack",
+   "op": "delete",
+   "desc": "delete rule allow-staff-ping6",
+   "mutated_ids": [
+    "allow-staff-ping6"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "2001:db8:10::1 -> 2001:db8:30:0:ffff:ffff:ffff:ffff icmpv6/32895",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-staff-ping6 -> default deny"
+  },
+  {
+   "id": "m136",
+   "seed": 1,
+   "level": "model",
+   "base": "asa-proposed",
+   "op": "swap",
+   "desc": "swap rules guests-no-internal and web-out",
+   "mutated_ids": [
+    "web-out",
+    "guests-no-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.20.0.1 -> 10.0.0.1 tcp/80",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: guests-no-internal -> web-out"
+  },
+  {
+   "id": "m137",
+   "seed": 1,
+   "level": "model",
+   "base": "office",
+   "op": "flip",
+   "desc": "flip allow-staff-ping allow -> deny",
+   "mutated_ids": [
+    "allow-staff-ping"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.0 -> 10.30.0.0 icmp/2303",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: allow-staff-ping -> allow-staff-ping"
+  },
+  {
+   "id": "m138",
+   "seed": 1,
+   "level": "text",
+   "base": "cisco-proposed",
+   "op": "wildcard",
+   "desc": "mask/wildcard typo line 17: 30 deny   ip 10.20.0.0 0.0.0.255 10.0.0.0 0.255.255.255 log -> 30 deny   ip 10.20.0.0 0.0.255.255 10.0.0.0 0.255.255.255 log",
+   "mutated_ids": [
+    "guests-no-internal"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m138.cfg",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.20.1.1 -> 10.0.0.1 tcp/80",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW DENIED: web-out -> guests-no-internal"
+   ]
+  },
+  {
+   "id": "m139",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper-proposed",
+   "op": "narrow",
+   "desc": "narrow: staff-web src 10.10.0.0/24 -> 10.10.0.0/25",
+   "mutated_ids": [
+    "staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.254 -> 10.30.0.6 tcp/24",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff-web -> default-deny"
+  },
+  {
+   "id": "m140",
+   "seed": 1,
+   "level": "model",
+   "base": "asa",
+   "op": "port",
+   "desc": "port off-by-one: staff6-web 443 -> 444",
+   "mutated_ids": [
+    "staff6-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "2001:db8:10:0:7fff:ffff:ffff:ffff -> 2001:db8::1 tcp/444",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> staff6-web"
+  },
+  {
+   "id": "m141",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "proto",
+   "desc": "wrong protocol: monitoring-scrape tcp -> udp",
+   "mutated_ids": [
+    "monitoring-scrape"
+   ],
+   "diff_error": null,
+   "diff_groups": 3,
+   "outcome": "PASS",
+   "packet": "10.50.9.5 -> 0.0.0.1 udp/9010",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> monitoring-scrape"
+  },
+  {
+   "id": "m143",
+   "seed": 1,
+   "level": "model",
+   "base": "panos",
+   "op": "wildcard",
+   "desc": "wildcard: allow-staff-web dst 10.30.0.20/30 -> 10.30.0.0/22",
+   "mutated_ids": [
+    "allow-staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.255 -> 10.30.0.64 tcp/8443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default deny -> allow-staff-web"
+  },
+  {
+   "id": "m144",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter",
+   "op": "port",
+   "desc": "port off-by-one line 7: -A FORWARD -s 10.50.1.0/24 -d 10.50.2.10/32 -p tcp -m tcp --dport 5432 -m comment --comment app-to-db -j ACCEPT -> -A FORWARD -s 10.50.1.0/24 -d 10.50.2.10/32 -p tcp -m tcp --dport 5433 -m comment --comment app-to-db -j ACCEPT",
+   "mutated_ids": [
+    "app-to-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m144.rules",
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.1.127 -> 10.50.2.10 tcp/5433",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: protect-db -> app-to-db"
+  },
+  {
+   "id": "m145",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter-proposed",
+   "op": "delete",
+   "desc": "delete rule egress-web",
+   "mutated_ids": [
+    "egress-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.50.1.1 -> 10.50.0.255 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: egress-web -> default deny"
+  },
+  {
+   "id": "m146",
+   "seed": 1,
+   "level": "model",
+   "base": "dualstack-proposed",
+   "op": "swap",
+   "desc": "swap rules deny-guests-internal and allow-guests-web",
+   "mutated_ids": [
+    "allow-guests-web",
+    "deny-guests-internal"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.20.0.254 -> 10.255.255.255 tcp/443",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: deny-guests-internal -> allow-guests-web"
+  },
+  {
+   "id": "m147",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter",
+   "op": "flip",
+   "desc": "flip app-to-db allow -> deny",
+   "mutated_ids": [
+    "app-to-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "DIFF-ONLY",
+   "packet": "10.50.1.1 -> 10.50.2.10 tcp/5432",
+   "why": "diff region example confirmed by the brute-force evaluator",
+   "regions": [
+    "NOW DENIED: app-to-db -> app-to-db"
+   ]
+  },
+  {
+   "id": "m148",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper-proposed",
+   "op": "widen",
+   "desc": "widen: admin-ssh src 10.10.0.8/29 -> 10.10.0.0/28",
+   "mutated_ids": [
+    "admin-ssh"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.7 -> 10.30.0.9 tcp/22",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default-deny -> admin-ssh"
+  },
+  {
+   "id": "m150",
+   "seed": 1,
+   "level": "text",
+   "base": "datacenter-proposed",
+   "op": "port",
+   "desc": "port off-by-one line 10: -A FORWARD -s 10.50.1.0/24 -d 10.50.2.10/32 -p tcp -m tcp --dport 5432 -m comment --comment app-to-db -j ACCEPT -> -A FORWARD -s 10.50.1.0/24 -d 10.50.2.10/32 -p tcp -m tcp --dport 5433 -m comment --comment app-to-db -j ACCEPT",
+   "mutated_ids": [
+    "app-to-db"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m150.rules",
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.1.254 -> 10.50.2.10 tcp/5433",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: protect-db -> app-to-db"
+  },
+  {
+   "id": "m151",
+   "seed": 1,
+   "level": "model",
+   "base": "panos-proposed",
+   "op": "port",
+   "desc": "port off-by-one: staff-out 80 -> 79",
+   "mutated_ids": [
+    "staff-out"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.254 -> 0.0.0.0 tcp/80",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff-out -> default deny"
+  },
+  {
+   "id": "m152",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper",
+   "op": "proto",
+   "desc": "wrong protocol: staff-web tcp -> udp",
+   "mutated_ids": [
+    "staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.10.0.16 -> 10.30.0.1 tcp/443",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: staff-web -> default-deny"
+  },
+  {
+   "id": "m155",
+   "seed": 1,
+   "level": "model",
+   "base": "juniper-proposed",
+   "op": "wildcard",
+   "desc": "wildcard: staff-web dst 10.30.0.0/29 -> 10.30.0.0/21",
+   "mutated_ids": [
+    "staff-web"
+   ],
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.9 -> 10.30.7.255 tcp/1024",
+   "orig": "deny",
+   "mutated": "allow",
+   "region": "NOW ALLOWED: default-deny -> staff-web"
+  },
+  {
+   "id": "m158",
+   "seed": 1,
+   "level": "model",
+   "base": "datacenter",
+   "op": "move-deny",
+   "desc": "move deny protect-db from #5 above allow web-to-app (#2)",
+   "mutated_ids": [
+    "protect-db"
+   ],
+   "diff_error": null,
+   "diff_groups": 2,
+   "outcome": "PASS",
+   "packet": "10.50.7.0 -> 10.50.2.1 tcp/65535",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: legacy-batch-db -> protect-db"
+  },
+  {
+   "id": "m160",
+   "seed": 1,
+   "level": "text",
+   "base": "asa",
+   "op": "delete",
+   "desc": "delete line 50: access-list INSIDE-IN extended permit tcp object-group STAFF object PRINTERS range 9100 9102",
+   "mutated_ids": [
+    "printers"
+   ],
+   "mutated_file": "/tmp/netsim-mut-p78l2yfm/m160.cfg",
+   "diff_error": null,
+   "diff_groups": 1,
+   "outcome": "PASS",
+   "packet": "10.10.0.0 -> 10.30.0.25 tcp/9101",
+   "orig": "allow",
+   "mutated": "deny",
+   "region": "NOW DENIED: printers -> default deny"
+  }
+ ],
+ "n_requested": 100,
+ "run_wall_s": 14.1
+}

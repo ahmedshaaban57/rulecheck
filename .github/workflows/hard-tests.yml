@@ -1,0 +1,53 @@
+name: hard-tests
+# The full independent checks (Batfish differential, real Linux kernel, mutation, fuzz, scale) at moderate size.
+# Weekly, or by hand from the Actions tab. Results are uploaded as an artifact.
+# The weekly schedule is off (the project owner's choice, 2026-12-22). Start it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: "Cases per suite (the full run in HARD_TESTS_REPORT.md uses 1000+)"
+        default: "200"
+jobs:
+  hard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      N: ${{ github.event.inputs.n || '200' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install kernel test tools
+        run: sudo apt-get update && sudo apt-get install -y iproute2 nftables iptables
+      - name: Python environments (pybatfish and aerleon live in their own venvs)
+        run: |
+          python -m pip install pytest pyyaml
+          python -m venv tools/batfish-venv
+          tools/batfish-venv/bin/pip install pybatfish
+          python -m venv tools/aerleon-venv
+          tools/aerleon-venv/bin/pip install aerleon==1.18.0
+      - name: Start Batfish (official image)
+        run: |
+          docker run -d --name batfish --network host batfish/batfish
+          for i in $(seq 1 120); do
+            if (echo > /dev/tcp/127.0.0.1/9996) 2>/dev/null; then echo "Batfish is up"; exit 0; fi
+            sleep 2
+          done
+          docker logs batfish | tail -50
+          echo "Batfish did not open port 9996" >&2
+          exit 1
+      - name: "Hard tests (as root, because network namespaces need it)"
+        run: |
+          sudo -E env "PATH=$PATH" python tests/hard/run_hard.py batfish kernel mutation fuzz --n "$N"
+          sudo -E env "PATH=$PATH" python tests/hard/run_hard.py scale --n 2000
+      - name: Show the summary
+        if: always()
+        run: cat tests/hard/results/*.md || true
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hard-test-results
+          path: tests/hard/results

@@ -1,0 +1,19 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "staff-https-accounting", "description": "Staff workstation reaches the accounting server over HTTPS",
+     "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "guest-https-accounting", "description": "Guest device must not reach the accounting server",
+     "src": "10.20.0.40", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "deny"},
+    {"id": "staff-ssh-accounting", "description": "Staff cannot SSH to the accounting server",
+     "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 22, "expect": "deny"},
+    {"id": "guest-web-internet", "description": "Guests browse the internet",
+     "src": "10.20.0.40", "dst": "93.184.216.34", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "staff-dns", "description": "Staff resolve names via the internal DNS server",
+     "src": "10.10.0.25", "dst": "10.30.0.2", "protocol": "udp", "port": 53, "expect": "allow"},
+    {"id": "staff-ping-accounting", "description": "Staff can ping the accounting server",
+     "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "icmp", "icmp_type": "echo-request", "expect": "allow"},
+    {"id": "staff-ipsec-vpn", "description": "Staff IPsec (ESP) to the VPN gateway (ESP: outside the model)",
+     "src": "10.10.0.25", "dst": "10.30.0.3", "protocol": "esp", "expect": "allow"}
+  ]
+}

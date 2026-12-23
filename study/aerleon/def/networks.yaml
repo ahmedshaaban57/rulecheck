@@ -1,0 +1,30 @@
+networks:
+  STAFF:
+    values:
+      - address: 10.10.0.0/24
+  GUESTS:
+    values:
+      - address: 10.20.0.0/24
+  ACCOUNTING:
+    values:
+      - address: 10.30.0.0/28
+  INTERNAL:
+    values:
+      - address: 10.0.0.0/8
+  STAFF_LOW:
+    values:
+      - address: 10.10.0.0/25
+  STAFF_HIGH:
+    values:
+      - address: 10.10.0.128/25
+  VPN_CLIENTS:
+    values:
+      - address: 10.1.0.0/24
+  RFC1918:
+    values:
+      - address: 10.0.0.0/8
+      - address: 172.16.0.0/12
+      - address: 192.168.0.0/16
+  DNS_SERVER:
+    values:
+      - address: 10.30.0.2/32

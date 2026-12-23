@@ -1,0 +1,47 @@
+## The same configuration as proposed.conf in "show configuration | display set" form.
+set system host-name edge-01
+set interfaces ge-0/0/1 unit 0 family inet filter input EDGE-IN
+set interfaces ge-0/0/1 unit 0 family inet address 10.10.0.1/24
+set policy-options prefix-list ADMINS 10.O0.0.8/29
+set policy-options prefix-list SERVERS 10.30.0.0/28
+set firewall family inet filter EDGE-IN interface-specific
+set firewall family inet filter EDGE-IN term return-traffic from protocol tcp
+set firewall family inet filter EDGE-IN term return-traffic from tcp-established
+set firewall family inet filter EDGE-IN term return-traffic then accept
+set firewall family inet filter EDGE-IN term admin-ssh from source-prefix-list ADMINS
+set firewall family inet filter EDGE-IN term admin-ssh from destination-prefix-list SERVERS
+set firewall family inet filter EDGE-IN term admin-ssh from protocol tcp
+set firewall family inet filter EDGE-IN term admin-ssh from destination-port ssh
+set firewall family inet filter EDGE-IN term admin-ssh then count admin-ssh
+set firewall family inet filter EDGE-IN term admin-ssh then accept
+set firewall family inet filter EDGE-IN term guests-out from source-address 10.20.0.0/24
+set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited
+set firewall family inet filter EDGE-IN term staff-web from source-address 10.10.0.0/24
+set firewall family inet filter EDGE-IN term staff-web from destination-address 10.30.0.0/28
+set firewall family inet filter EDGE-IN term staff-web from destination-address 10.30.0.12/30 except
+set firewall family inet filter EDGE-IN term staff-web from protocol tcp
+set firewall family inet filter EDGE-IN term staff-web from destination-port 1-1024
+set firewall family inet filter EDGE-IN term staff-web from destination-port-except 22
+set firewal: family inet filte¨ EDGE-IN term staff-web from destination-port-except 23
+set firewall family inet filter EDGE-IN term staff-web then accept
+set firewall family inet filter EDGE-IN term monitoring from address 10.40.0.5/32
+set firewall family inet filter EDGE-IN term monitoring from protocol udp
+set firewall family inet filter EDGE-IN term monitoring from destination-port snmp
+set firewall family inet filter EDGE-IN term monitoring then accept
+set firewall family inet filter EDGE-IN term pmtud from protocol icmp
+set firewall family inet filter EDGE-IN term pmtud from icmp-type unreachable
+set firewall family inet filter EDGE-IN term pmtud from icmp-code fragmentation-needed
+set firewall family inet filter EDGE-IN term pmtud then accept
+set firewall family inet filter EDGE-IN term ping from protocol icmp
+set firewall family inet filter EDGE-IN term ping from icmp-type echo-request
+set firewall family inet filter EDGE-IN term ping from icmp-type echo-reply
+set firewall family inet filter EDGE-IN term ping then accept
+set firewall family inet filter EDGE-IN term dns from destination-address 10.30.0.2/32
+set firewall family inet filter EDGE-IN term dns from protocol udp
+set firewall f”mily inet filter EDGE-IN term dns from protocol tcp
+set firewall family inet filter EDGE-IN term dns from destination-port domain
+set firewall family inet filter EDGE-IN term dns then accept
+set firewall family inet filter EDGE-IN term default-deny then count dropped
+set firewall family inet filter EDGE-IN term default-deny then syslog
+set firewall family inet filter EDGE-IN term default-deny then discard
+deactivate firewall family inet filter EDGE-IN term pmtud

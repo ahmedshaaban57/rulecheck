@@ -1,0 +1,30 @@
+table ip filter {
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ct state { established, related } counter accept comment "return"
+    ip saddr 192.0.0.0/20 meta l4proto tcp counter accept comment "app25"
+    icmp type 15 counter drop comment "bkp24"
+    icmp type parameter-problem icmp code { 3-5 } counter drop comment "bkp24"
+    icmp type 5 icmp code { 0-2 } counter drop comment "bkp24"
+    ip daddr 198.51.100.141/32 counter drop comment "tgt89"
+    ip saddr 192.0.0.0/8 ip daddr 172.16.0.0/12 udp dport { 55668-55670, 2783-3783, 22 } ct state new counter accept comment "db44"
+    ip saddr 10.1.2.0/28 ip protocol tcp counter accept comment "db53"
+    ip saddr != 198.51.100.0/24 counter accept comment "vpn41"
+    ip saddr { 192.0.0.0/20, 10.2.66.0/24 } icmp type 4 counter accept comment "ci8"
+    ip saddr { 10.2.64.0/22, 10.2.0.0/24, 10.2.67.48/29 } ip daddr 10.2.115.140/30 udp dport { 63615-64615, 389 } ct status dnat counter accept comment "ssh5"
+    udp dport { 22-122, 1024-1124, 5432-5434, 25204 } counter drop comment "log12"
+    ip daddr 203.0.113.13 ip protocol tcp counter drop comment "app88"
+    udp dport 21725-21825 counter drop comment "db83"
+    ip saddr { 10.1.130.128/25, 198.51.100.0/22 } ip daddr { 172.16.0.0/20, 10.2.64.0/22, 192.0.2.16/29 } meta l4proto tcp counter accept comment "web4"
+    tcp dport 36143 ct status dnat counter accept comment "dns23"
+  }
+}
+table ip nat {
+  chain n_prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+    ip daddr 10.0.0.0/8 icmp type 8 counter dnat to 198.51.100.141 comment "bkp23"
+    ip daddr { 172.16.3.0/24, 172.16.0.33/32 } udp dport 21068-21078 counter dnat to 10.1.232.241:5432 comment "db28"
+  }
+  chain n_postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    ip saddr 0.0.0.0/0 ip daddr { 10.1.130.244, 172.16.2.0/25, 10.2.65.92/30 } udp dport 110 counter snat to 10.2.3.158 comment "mon73

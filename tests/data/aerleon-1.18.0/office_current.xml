@@ -1,0 +1,191 @@
+<?xml version="1.0" ?>
+<config urldb="paloaltonetworks" version="8.1.0">
+  <devices>
+    <entry name="localhost.localdomain">
+      <vsys>
+        <entry name="vsys1">
+          <application/>
+          <application-group/>
+          <!-- Services -->
+          <service>
+            <entry name="service-allow-staff-acct-https-tcp">
+              <protocol>
+                <tcp>
+                  <port>443</port>
+                </tcp>
+              </protocol>
+            </entry>
+            <entry name="any-tcp">
+              <protocol>
+                <tcp>
+                  <port>0-65535</port>
+                </tcp>
+              </protocol>
+            </entry>
+            <entry name="service-allow-guests-web-tcp">
+              <protocol>
+                <tcp>
+                  <port>80,443</port>
+                </tcp>
+              </protocol>
+            </entry>
+            <entry name="service-allow-staff-dns-udp">
+              <protocol>
+                <udp>
+                  <port>53</port>
+                </udp>
+              </protocol>
+            </entry>
+          </service>
+          <!-- Rules -->
+          <rulebase>
+            <security>
+              <rules>
+                <entry name="allow-staff-acct-https">
+                  <to>
+                    <member>servers</member>
+                  </to>
+                  <from>
+                    <member>staff</member>
+                  </from>
+                  <source>
+                    <member>STAFF</member>
+                  </source>
+                  <destination>
+                    <member>ACCOUNTING</member>
+                  </destination>
+                  <service>
+                    <member>service-allow-staff-acct-https-tcp</member>
+                  </service>
+                  <action>allow</action>
+                  <rule-type>interzone</rule-type>
+                  <application>
+                    <member>any</member>
+                  </application>
+                </entry>
+                <entry name="deny-guests-internal">
+                  <to>
+                    <member>servers</member>
+                  </to>
+                  <from>
+                    <member>staff</member>
+                  </from>
+                  <source>
+                    <member>GUESTS</member>
+                  </source>
+                  <destination>
+                    <member>INTERNAL</member>
+                  </destination>
+                  <service>
+                    <member>any-tcp</member>
+                  </service>
+                  <action>deny</action>
+                  <rule-type>interzone</rule-type>
+                  <application>
+                    <member>any</member>
+                  </application>
+                </entry>
+                <entry name="allow-guests-web">
+                  <to>
+                    <member>servers</member>
+                  </to>
+                  <from>
+                    <member>staff</member>
+                  </from>
+                  <source>
+                    <member>GUESTS</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <service>
+                    <member>service-allow-guests-web-tcp</member>
+                  </service>
+                  <action>allow</action>
+                  <rule-type>interzone</rule-type>
+                  <application>
+                    <member>any</member>
+                  </application>
+                </entry>
+                <entry name="allow-staff-dns">
+                  <to>
+                    <member>servers</member>
+                  </to>
+                  <from>
+                    <member>staff</member>
+                  </from>
+                  <source>
+                    <member>STAFF</member>
+                  </source>
+                  <destination>
+                    <member>DNS_SERVER</member>
+                  </destination>
+                  <service>
+                    <member>service-allow-staff-dns-udp</member>
+                  </service>
+                  <action>allow</action>
+                  <rule-type>interzone</rule-type>
+                  <application>
+                    <member>any</member>
+                  </application>
+                </entry>
+              </rules>
+            </security>
+          </rulebase>
+          <!-- Address Groups -->
+          <address-group>
+            <entry name="ACCOUNTING">
+              <static>
+                <member>ACCOUNTING_0</member>
+              </static>
+            </entry>
+            <entry name="DNS_SERVER">
+              <static>
+                <member>DNS_SERVER_0</member>
+              </static>
+            </entry>
+            <entry name="GUESTS">
+              <static>
+                <member>GUESTS_0</member>
+              </static>
+            </entry>
+            <entry name="INTERNAL">
+              <static>
+                <member>INTERNAL_0</member>
+              </static>
+            </entry>
+            <entry name="STAFF">
+              <static>
+                <member>STAFF_0</member>
+              </static>
+            </entry>
+          </address-group>
+          <!-- Addresses -->
+          <address>
+            <entry name="ACCOUNTING_0">
+              <description>ACCOUNTING_0</description>
+              <ip-netmask>10.30.0.0/28</ip-netmask>
+            </entry>
+            <entry name="DNS_SERVER_0">
+              <description>DNS_SERVER_0</description>
+              <ip-netmask>10.30.0.2/32</ip-netmask>
+            </entry>
+            <entry name="GUESTS_0">
+              <description>GUESTS_0</description>
+              <ip-netmask>10.20.0.0/24</ip-netmask>
+            </entry>
+            <entry name="INTERNAL_0">
+              <description>INTERNAL_0</description>
+              <ip-netmask>10.0.0.0/8</ip-netmask>
+            </entry>
+            <entry name="STAFF_0">
+              <description>STAFF_0</description>
+              <ip-netmask>10.10.0.0/24</ip-netmask>
+            </entry>
+          </address>
+          <tag/>
+        </entry>
+      </vsys>
+    </entry>
+  </devices>
+</config>

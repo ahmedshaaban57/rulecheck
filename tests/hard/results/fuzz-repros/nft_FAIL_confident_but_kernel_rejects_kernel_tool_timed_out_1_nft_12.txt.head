@@ -1,0 +1,32 @@
+table ip filter {
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ip saddr 192.0.0.0/20 meta l4proto tcp counter accept comment "ssh52"
+    ip daddr 203.0.113.68/30 meta l4proto udp counter accept comment "db81"
+    ip daddr 192.0.0.0/16 counter accept comment "dns5"
+    ip saddr 10.2.67.192/30 ip daddr 172.16.15.192/26 icmp type echo-reply icmp code 0 counter drop comment "app4"
+    ip saddr { 10.2.0.133/32, 10.1.192.176/28 } ip daddr 192.0.2.132/31 icmp type 9 counter accept comment "db32"
+    ip daddr 10.1.115.1/32 ip protocol tcp counter accept comment "tgt59"
+    ip saddr 10.0.0.0/8 udp dport 5581-5582 counter accept comment "app45"
+    ip daddr 172.16.0.33/32 tcp dport 443 counter accept comment "tgt14"
+    ip saddr 10.2.66.0/24 udp dport 21-23 counter accept comment "db81"
+    ip saddr { 10.2.1.136/29, 10.2.90.192/27, 10.1.130.0/25 } ip daddr 10.2.3.28 meta l4proto udp counter accept comment "ci5"
+    ip daddr 10.1.129.112/28 meta l4proto udp counter accept comment "ssh18"
+    ip saddr 198.51.100.0/22 icmp type 5 counter accept comment "ldap38"
+    ip daddr 10.1.130.34/32 udp dport 161 counter accept comment "tgt15"
+    ip saddr != 10.1.2.128/25 udp dport 47217-48217 counter reject comment "bkp63"
+    ip daddr 10.1.0.0/24 tcp dport 8443 counter reject comment "mon72"
+  }
+}
+table ip nat {
+  chain n_prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+    ip saddr 10.1.172.0/22 tcp dport { 53, 39441-39541, 36540, 57074-57076 } counter dnat to 172.16.0.33:443 comment "vpn28"
+    udp dport 54131-54133 counter dnat to 10.1.130.34:161 comment "dns38"
+    tcp dport { 993-995, 8080-8082, 123 } counter dnat to 10.1.115.1 comment "cache18"
+  }
+  chain n_postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    icmp type address-mask-request counter snat to 10.2.65.92 comment "web60"
+    tcp dport 34248-34249 counter accept comment "db40"
+    ip daddr { 10.2.0.0/25, 10.0.0.0/8 } counter masquera

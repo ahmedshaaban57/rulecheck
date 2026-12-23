@@ -1,0 +1,53 @@
+{
+ "format": "netsim-v1",
+ "name": "office_proposed",
+ "comment": "same rules as office_proposed.csv (firewall_policy_analyzer format); rule-N = CSV row N",
+ "rules": [
+  {
+   "id": "rule-0",
+   "action": "deny",
+   "src": "0.0.0.0/0",
+   "dst": "10.30.0.0/28",
+   "protocol": "tcp",
+   "ports": "any"
+  },
+  {
+   "id": "rule-1",
+   "action": "allow",
+   "src": "10.10.0.0/24",
+   "dst": "10.30.0.0/28",
+   "protocol": "tcp",
+   "ports": [
+    443
+   ]
+  },
+  {
+   "id": "rule-2",
+   "action": "deny",
+   "src": "10.20.0.0/24",
+   "dst": "10.0.0.0/8",
+   "protocol": "tcp",
+   "ports": "any"
+  },
+  {
+   "id": "rule-3",
+   "action": "allow",
+   "src": "10.20.0.0/24",
+   "dst": "0.0.0.0/0",
+   "protocol": "tcp",
+   "ports": [
+    80
+   ]
+  },
+  {
+   "id": "rule-4",
+   "action": "allow",
+   "src": "10.20.0.0/24",
+   "dst": "0.0.0.0/0",
+   "protocol": "tcp",
+   "ports": [
+    443
+   ]
+  }
+ ]
+}

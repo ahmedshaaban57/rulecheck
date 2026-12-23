@@ -1,0 +1,24 @@
+table inet filter {
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ip daddr 172.16.0.130/31 tcp dport { 24012-24014, 46877 } counter accept comment "mail49"
+    ip saddr { 203.0.112.0/22, 10.2.0.0/29, 10.2.67.64/31 } ip daddr 203.0.113.128/27 tcp dport { 80-82, 57373-57374, 3306-3406, 110 } counter accept comment "dns6"
+    ip saddr 10.2.0.0/16 ip daddr { 203.0.112.0/22, 10.0.0.0/8, 192.0.0.0/22 } tcp dport { 55233-55234, 123, 22-32, 445 } counter accept comment "bkp27"
+    ip daddr 203.0.113.104/32 ip protocol tcp counter accept comment "tgt53"
+    ip saddr 10.1.0.0/22 counter drop comment "log64"
+    ip saddr != 203.0.113.13 ip daddr { 10.0.0.0/12, 10.1.131.192/27, 10.2.67.168/30 } tcp dport 21-121 counter drop comment "cache60"
+    ip daddr 203.0.113.64/26 ip protocol tcp counter drop comment "vpn33"
+    ip saddr 10.2.0.0/16 meta l4proto udp counter drop comment "log13"
+    ip daddr { 198.51.100.32/27, 10.1.128.128/25, 192.0.2.210/31 } meta l4proto icmp counter drop comment "api80"
+    ip saddr 10.2.102.128/25 ip daddr != 203.0.112.0/20 udp dport 161 counter reject comment "mon12"
+    ip saddr 192.0.2.80/28 ip daddr { 10.2.64.184/29, 10.1.1.0/26, 203.0.0.0/8 } tcp dport 110-210 counter drop comment "dns30"
+  }
+}
+}
+table inet nat {
+  chain n_prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+    icmp type 15 counter dnat ip to 10.1.130.43 comment "ntp66"
+    ip daddr 172.16.0.0/20 tcp dport { 5432, 53, 8080, 23 } counter dnat ip to 203.0.113.104 comment "mail95"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "staff-https-accounting-v4", "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "staff-https-accounting-v6", "src": "2001:db8:10::25", "dst": "2001:db8:30::10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "guest-https-accounting-v4", "src": "10.20.0.40", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "deny"},
+    {"id": "guest-https-accounting-v6", "description": "Guests must not reach accounting over IPv6 either",
+     "src": "2001:db8:20::40", "dst": "2001:db8:30::10", "protocol": "tcp", "port": 443, "expect": "deny"},
+    {"id": "guest-web-internet-v6", "src": "2001:db8:20::40", "dst": "3fff:0:0:1::80", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "staff-ping6-accounting", "src": "2001:db8:10::25", "dst": "2001:db8:30::10", "protocol": "icmpv6", "icmp_type": "echo-request", "expect": "allow"},
+    {"id": "pmtu-packet-too-big", "description": "An internet router can tell staff hosts the path MTU (IPv6 routers do not fragment). 3fff::/20 is the RFC 9637 documentation prefix",
+     "src": "3fff::1", "dst": "2001:db8:10::25", "protocol": "icmpv6", "icmp_type": "packet-too-big", "expect": "allow"}
+  ]
+}

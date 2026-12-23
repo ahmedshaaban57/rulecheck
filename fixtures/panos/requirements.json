@@ -1,0 +1,13 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "staff-https", "description": "Staff reach the web servers over HTTPS", "src": "10.10.0.5", "dst": "10.30.0.21", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "staff-admin-8443", "description": "Staff reach the web servers' admin console on 8443", "src": "10.10.0.5", "dst": "10.30.0.10", "protocol": "tcp", "port": 8443, "expect": "allow"},
+    {"id": "staff-dns", "description": "Staff resolve names", "src": "10.10.0.5", "dst": "10.30.0.2", "protocol": "udp", "port": 53, "expect": "allow"},
+    {"id": "guest-dns", "description": "Guests resolve names", "src": "10.20.0.5", "dst": "10.30.0.2", "protocol": "udp", "port": 53, "expect": "allow"},
+    {"id": "guest-no-ssh", "description": "Guests get no SSH to the servers", "src": "10.20.0.5", "dst": "10.30.0.10", "protocol": "tcp", "port": 22, "expect": "deny"},
+    {"id": "staff-print", "description": "Staff print to the printer at 10.10.0.98 (same zone)", "src": "10.10.0.5", "dst": "10.10.0.98", "protocol": "tcp", "port": 9100, "expect": "allow"},
+    {"id": "guest-web", "description": "Guests browse the internet", "src": "10.20.0.5", "dst": "203.0.113.9", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "staff-web", "description": "Staff browse the internet", "src": "10.10.0.5", "dst": "203.0.113.9", "protocol": "tcp", "port": 443, "expect": "allow"}
+  ]
+}

@@ -1,0 +1,9 @@
+# Iptables FORWARD Policy
+# $Id:$
+# $Date:$
+# $Revision:$
+# inet
+-P FORWARD DROP
+-N F_allow-vpn-nonprivate
+-A FORWARD -j F_allow-vpn-nonprivate
+-A F_allow-vpn-nonprivate -p tcp --dport 443 -s 10.1.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT

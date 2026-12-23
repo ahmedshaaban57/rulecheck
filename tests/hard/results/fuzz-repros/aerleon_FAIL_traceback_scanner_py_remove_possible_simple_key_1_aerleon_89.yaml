@@ -1,0 +1,9 @@
+# Dual-stack definitions, filter rendered for both families (mixed). Term v6only-web names only an IPv6
+# destination, so in an IPv4 filter it must match nothing (FINDINGS F15).
+filters:
+  - header:
+      targets:
+        nftables: mixed forward
+    terms:
+      - name: deny-guests-internal
+        source-ad

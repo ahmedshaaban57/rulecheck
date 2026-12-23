@@ -1,0 +1,11 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "staff-https-accounting", "description": "Staff (public zone) reach the accounting server over HTTPS",
+     "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "staff-http-accounting", "description": "Only HTTPS is opened between the zones",
+     "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 80, "expect": "deny"},
+    {"id": "accounting-to-staff", "description": "Accounting (internal) is not allowed to start connections to the staff network",
+     "src": "10.30.0.10", "dst": "10.10.0.25", "protocol": "tcp", "port": 443, "expect": "deny"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "app-db", "description": "App tier reaches PostgreSQL", "src": "10.50.1.20", "dst": "10.50.2.10", "port": 5432, "expect": "allow"},
+    {"id": "web-app-8443", "description": "Second web half reaches the new app port", "src": "10.50.0.200", "dst": "10.50.1.20", "port": 8443, "expect": "allow"},
+    {"id": "web-app-8080", "description": "First web half keeps reaching the old app port", "src": "10.50.0.10", "dst": "10.50.1.20", "port": 8080, "expect": "allow"},
+    {"id": "monitoring-node-exporter", "description": "Prometheus scrapes node_exporter on the DB host", "src": "10.50.9.5", "dst": "10.50.2.10", "port": 9100, "expect": "allow"},
+    {"id": "batch-db-retired", "description": "Legacy batch host no longer reaches the DB", "src": "10.50.7.15", "dst": "10.50.2.10", "port": 5432, "expect": "deny"},
+    {"id": "web-db-blocked", "description": "Web tier must never reach the DB directly", "src": "10.50.0.10", "dst": "10.50.2.10", "port": 5432, "expect": "deny"},
+    {"id": "jump-ssh", "description": "Jump host SSH to the app tier (decided by an interface-based rule)", "src": "10.50.8.4", "dst": "10.50.1.20", "port": 22, "expect": "allow"}
+  ]
+}

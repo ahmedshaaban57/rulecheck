@@ -1,0 +1,2251 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T19:59:03+00:00"
+  },
+  "request": {
+    "tool": "capture_process_scenario",
+    "arguments": {
+      "executable": "/bin/sh",
+      "arguments": [
+        "/home/user/netsim/study/scenarios/aerleon_icmp.sh"
+      ],
+      "working_directory": "/home/user/netsim",
+      "timeout_ms": 150000,
+      "normalization": {
+        "ports": false
+      }
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_5ce8ff8e7b8bdf1e3b51a06ac79638fe2508c562043bdd2a2af12c7f46b4e856",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "unknown",
+        "reason": "withheld-by-caller"
+      },
+      "name": null,
+      "local_path": null
+    },
+    "provider": {
+      "id": "rea-process",
+      "name": "REA process capture",
+      "version": "3"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.process-capture",
+    "operation": "capture_process_scenario",
+    "parameters": {
+      "executable_name": "sh",
+      "argument_count": 1,
+      "event_count": 0,
+      "filesystem_observation_path_count": 0,
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": []
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "manifest": {
+        "rea_version": "7.1.0",
+        "provider_version": "3",
+        "platform": "linux",
+        "architecture": "x64",
+        "pty_backend": "node-pty",
+        "started_at": "2026-12-12T19:59:04.959Z",
+        "completed_at": "2026-12-12T19:59:07.569Z",
+        "scenario": {
+          "executable": "/bin/sh",
+          "arguments": [
+            "/home/user/netsim/study/scenarios/aerleon_icmp.sh"
+          ],
+          "working_directory": "/home/user/netsim",
+          "environment": {},
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 150000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+        },
+        "comparison_contract": {
+          "working_directory": "/home/user/netsim",
+          "environment": {},
+          "ambient_environment": "unknown",
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 150000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "terminal_observation_version": "deferred-rendered-journal-v1",
+          "pid_normalization_version": "sampled-identifiers-v2",
+          "rendered_line_format": "trailing-spaces-trimmed-v1"
+        },
+        "full_scenario_sha256": "a443fa5ea5d3bd5e49cd014eb38787c458859254005bcf8795345123aeea0ae0",
+        "comparison_contract_sha256": "7f39bf567b4abcd697b0bb00aac70c6c8c3d4389afeeea6e368e67e72a519ac8",
+        "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_identity": {
+          "state": "path_metadata_unchanged",
+          "reason": null
+        },
+        "root_process": {
+          "state": "withheld-by-caller"
+        },
+        "normalization_sha256": "a5ccb2837bee7e53d19531007356227829deab9c3960991ae0a4bc86b0727a59"
+      },
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": []
+      },
+      "frames": [
+        {
+          "sequence": 0,
+          "at_ms": 190,
+          "data": "== aerleon Version: 1.18.0\r\n"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 190,
+          "data": "== aclgen one_nft (icmp-type:  echo-request)\r\n"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 390,
+          "data": "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 400,
+          "data": "== aclgen one_ipt (icmp-type:  echo-request)\r\n"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 600,
+          "data": "   exit=0; last error line: \r\n"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 600,
+          "data": "   output: p\r\n"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 610,
+          "data": "== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 810,
+          "data": "   exit=0; last error line: \r\n"
+        },
+        {
+          "sequence": 8,
+          "at_ms": 810,
+          "data": "   output: p.nft\r\n"
+        },
+        {
+          "sequence": 9,
+          "at_ms": 860,
+          "data": "== iptables, one type (+ tcp return term)\r\n   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n"
+        },
+        {
+          "sequence": 10,
+          "at_ms": 2160,
+          "data": "   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeout; 1 ICMP echo request(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== nftables, two types\r\n   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-request, timestamp-request } ct state new accept']\r\n"
+        },
+        {
+          "sequence": 11,
+          "at_ms": 2410,
+          "data": "   ping 10.10.0.25 -> 10.30.0.10: ALLOW; request forwarded=True (icmp echo: connected)\r\n"
+        }
+      ],
+      "rendered_frames": [
+        {
+          "sequence": 0,
+          "at_ms": 190,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 1,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\u001b[1B\u001b[26D"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 190,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 2,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\u001b[1B\u001b[44D"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 390,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 4,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\u001b[1B\u001b[3D"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 400,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 5,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\u001b[1B\u001b[44D"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 600,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 6,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "   exit=0; last error line:",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \u001b[1B\u001b[28D"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 600,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 7,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "   exit=0; last error line:",
+            "   output: p",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\u001b[1B\u001b[12D"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 610,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 8,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "   exit=0; last error line:",
+            "   output: p",
+            "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\u001b[1B\u001b[62D"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 810,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 9,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "   exit=0; last error line:",
+            "   output: p",
+            "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+            "   exit=0; last error line:",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \u001b[1B\u001b[28D"
+        },
+        {
+          "sequence": 8,
+          "at_ms": 810,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 10,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "   exit=0; last error line:",
+            "   output: p",
+            "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+            "   exit=0; last error line:",
+            "   output: p.nft",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \r\n   output: p.nft\u001b[1B\u001b[16D"
+        },
+        {
+          "sequence": 9,
+          "at_ms": 860,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 13,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "   exit=0; last error line:",
+            "   output: p",
+            "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+            "   exit=0; last error line:",
+            "   output: p.nft",
+            "== iptables, one type (+ tcp return term)",
+            "   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d",
+            "10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \r\n   output: p.nft\r\n== iptables, one type (+ tcp return term)\r\n   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\u001b[1B\u001b[65D"
+        },
+        {
+          "sequence": 10,
+          "at_ms": 2160,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 19,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "   exit=0; last error line:",
+            "   output: p",
+            "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+            "   exit=0; last error line:",
+            "   output: p.nft",
+            "== iptables, one type (+ tcp return term)",
+            "   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d",
+            "10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeo",
+            "ut; 1 ICMP echo request(s) reached the destination, so the request was forwarded",
+            " but the reply was blocked (return traffic not permitted))",
+            "== nftables, two types",
+            "   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-re",
+            "quest, timestamp-request } ct state new accept']",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \r\n   output: p.nft\r\n== iptables, one type (+ tcp return term)\r\n   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeout; 1 ICMP echo request(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== nftables, two types\r\n   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-request, timestamp-request } ct state new accept']\u001b[1B\u001b[48D"
+        },
+        {
+          "sequence": 11,
+          "at_ms": 2410,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 21,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon Version: 1.18.0",
+            "== aclgen one_nft (icmp-type:  echo-request)",
+            "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+            "str",
+            "== aclgen one_ipt (icmp-type:  echo-request)",
+            "   exit=0; last error line:",
+            "   output: p",
+            "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+            "   exit=0; last error line:",
+            "   output: p.nft",
+            "== iptables, one type (+ tcp return term)",
+            "   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d",
+            "10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeo",
+            "ut; 1 ICMP echo request(s) reached the destination, so the request was forwarded",
+            " but the reply was blocked (return traffic not permitted))",
+            "== nftables, two types",
+            "   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-re",
+            "quest, timestamp-request } ct state new accept']",
+            "   ping 10.10.0.25 -> 10.30.0.10: ALLOW; request forwarded=True (icmp echo: conn",
+            "ected)",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \r\n   output: p.nft\r\n== iptables, one type (+ tcp return term)\r\n   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeout; 1 ICMP echo request(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== nftables, two types\r\n   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-request, timestamp-request } ct state new accept']\r\n   ping 10.10.0.25 -> 10.30.0.10: ALLOW; request forwarded=True (icmp echo: connected)\u001b[1B\u001b[6D"
+        }
+      ],
+      "interaction_events": [],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 113,
+        "cleanup_outcome": "not_required"
+      },
+      "process_samples": [
+        {
+          "at_ms": 10,
+          "pid": 1,
+          "parent_pid": 2,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_icmp.sh",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 10,
+          "pid": 3,
+          "parent_pid": 1,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_icmp.sh",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 10,
+          "pid": 4,
+          "parent_pid": 3,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/pip show aerleon",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 10,
+          "pid": 5,
+          "parent_pid": 3,
+          "command": "grep ^Version",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 6,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.oIiE2PvX2d/one_nft --definitions_directory /tmp/tmp.oIiE2PvX2d/def --output_directory /tmp/tmp.oIiE2PvX2d/out_one_nft --max_renderers 1",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 410,
+          "pid": 7,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.oIiE2PvX2d/one_ipt --definitions_directory /tmp/tmp.oIiE2PvX2d/def --output_directory /tmp/tmp.oIiE2PvX2d/out_one_ipt --max_renderers 1",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 610,
+          "pid": 8,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.oIiE2PvX2d/two_nft --definitions_directory /tmp/tmp.oIiE2PvX2d/def --output_directory /tmp/tmp.oIiE2PvX2d/out_two_nft --max_renderers 1",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 810,
+          "pid": 9,
+          "parent_pid": 1,
+          "command": "python3 - /tmp/tmp.oIiE2PvX2d",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 860,
+          "pid": 10,
+          "parent_pid": 9,
+          "command": "ip link set lo up",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 910,
+          "pid": 11,
+          "parent_pid": 9,
+          "command": "ip route add default via 169.254.1.1",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 960,
+          "pid": 12,
+          "parent_pid": 9,
+          "command": "iptables -P FORWARD DROP",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 13,
+          "parent_pid": 9,
+          "command": "python3 -I -c \nimport time; print(\"ready\", flush=True); time.sleep(600)\n 10.30.0.10 8",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1060,
+          "pid": 14,
+          "parent_pid": 9,
+          "command": "python3 -I -c \nimport os, socket, struct, sys, time\ndef csum(b):\n    if len(b) % 2: b += b\"\\0\"\n    s = sum(struct.unpack(\"!%dH\" % (len(b) // 2), b)); s = (s >> 16) + (s & 0xffff); s += s >> 16\n    return ~s & 0xffff\nsrc, dst, timeout = sys.argv[1], sys.argv[2], float(sys.argv[4])\ns = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_ICMP); s.bind((src, 0))\nident = os.getpid() & 0xffff\nbody = b\"netsim-probe\"\nhdr = struct.pack(\"!BBHHH\", 8, 0, 0, ident, 1)\ns.sendto(struct.pack(\"!BBHHH\", 8, 0, csum(hdr + body), ident, 1) + body, (dst, 0))\nend = time.time() + timeout\ntry:\n    while True:\n        s.settimeout(max(0.01, end - time.time()))\n        data, peer = s.recvfrom(2048)\n        ihl = (data[0] & 0x0f) * 4\n        t, _, _, i, _ = struct.unpack(\"!BBHHH\", data[ihl:ihl + 8])\n        if peer[0] == dst and t == 0 and i == ident:\n            print(\"connected\"); break\nexcept socket.timeout:\n    print(\"timeout\")\nexcept OSError as e:\n    print(\"error:\" + (e.strerror or str(e)))\n 10.10.0.25 10.30.0.10 8 1.0",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2170,
+          "pid": 15,
+          "parent_pid": 9,
+          "command": "ip netns add netsim-b11d23-dst",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2220,
+          "pid": 16,
+          "parent_pid": 9,
+          "command": "sysctl -qw net.ipv4.conf.all.rp_filter=0",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2270,
+          "pid": 17,
+          "parent_pid": 9,
+          "command": "python3 -I -c \nimport time; print(\"ready\", flush=True); time.sleep(600)\n 10.30.0.10 8",
+          "process_group_id": 1,
+          "session_id": 1
+        }
+      ],
+      "filesystem_checkpoints": [
+        {
+          "name": "before",
+          "at_ms": 0,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        },
+        {
+          "name": "after_settlement",
+          "at_ms": 2609,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        }
+      ],
+      "event_journal": [
+        {
+          "capture_order": 0,
+          "collection": "filesystem_checkpoints",
+          "index": 0
+        },
+        {
+          "capture_order": 1,
+          "collection": "process_samples",
+          "index": 0
+        },
+        {
+          "capture_order": 2,
+          "collection": "process_samples",
+          "index": 1
+        },
+        {
+          "capture_order": 3,
+          "collection": "process_samples",
+          "index": 2
+        },
+        {
+          "capture_order": 4,
+          "collection": "process_samples",
+          "index": 3
+        },
+        {
+          "capture_order": 5,
+          "collection": "frames",
+          "index": 0
+        },
+        {
+          "capture_order": 6,
+          "collection": "frames",
+          "index": 1
+        },
+        {
+          "capture_order": 7,
+          "collection": "process_samples",
+          "index": 4
+        },
+        {
+          "capture_order": 8,
+          "collection": "frames",
+          "index": 2
+        },
+        {
+          "capture_order": 9,
+          "collection": "frames",
+          "index": 3
+        },
+        {
+          "capture_order": 10,
+          "collection": "process_samples",
+          "index": 5
+        },
+        {
+          "capture_order": 11,
+          "collection": "frames",
+          "index": 4
+        },
+        {
+          "capture_order": 12,
+          "collection": "frames",
+          "index": 5
+        },
+        {
+          "capture_order": 13,
+          "collection": "frames",
+          "index": 6
+        },
+        {
+          "capture_order": 14,
+          "collection": "process_samples",
+          "index": 6
+        },
+        {
+          "capture_order": 15,
+          "collection": "frames",
+          "index": 7
+        },
+        {
+          "capture_order": 16,
+          "collection": "frames",
+          "index": 8
+        },
+        {
+          "capture_order": 17,
+          "collection": "process_samples",
+          "index": 7
+        },
+        {
+          "capture_order": 18,
+          "collection": "frames",
+          "index": 9
+        },
+        {
+          "capture_order": 19,
+          "collection": "process_samples",
+          "index": 8
+        },
+        {
+          "capture_order": 20,
+          "collection": "process_samples",
+          "index": 9
+        },
+        {
+          "capture_order": 21,
+          "collection": "process_samples",
+          "index": 10
+        },
+        {
+          "capture_order": 22,
+          "collection": "process_samples",
+          "index": 11
+        },
+        {
+          "capture_order": 23,
+          "collection": "process_samples",
+          "index": 12
+        },
+        {
+          "capture_order": 24,
+          "collection": "frames",
+          "index": 10
+        },
+        {
+          "capture_order": 25,
+          "collection": "process_samples",
+          "index": 13
+        },
+        {
+          "capture_order": 26,
+          "collection": "process_samples",
+          "index": 14
+        },
+        {
+          "capture_order": 27,
+          "collection": "process_samples",
+          "index": 15
+        },
+        {
+          "capture_order": 28,
+          "collection": "frames",
+          "index": 11
+        },
+        {
+          "capture_order": 29,
+          "collection": "lifecycle",
+          "index": 0
+        },
+        {
+          "capture_order": 30,
+          "collection": "lifecycle",
+          "index": 1
+        },
+        {
+          "capture_order": 31,
+          "collection": "filesystem_checkpoints",
+          "index": 1
+        },
+        {
+          "capture_order": 32,
+          "collection": "rendered_frames",
+          "index": 0
+        },
+        {
+          "capture_order": 33,
+          "collection": "rendered_frames",
+          "index": 1
+        },
+        {
+          "capture_order": 34,
+          "collection": "rendered_frames",
+          "index": 2
+        },
+        {
+          "capture_order": 35,
+          "collection": "rendered_frames",
+          "index": 3
+        },
+        {
+          "capture_order": 36,
+          "collection": "rendered_frames",
+          "index": 4
+        },
+        {
+          "capture_order": 37,
+          "collection": "rendered_frames",
+          "index": 5
+        },
+        {
+          "capture_order": 38,
+          "collection": "rendered_frames",
+          "index": 6
+        },
+        {
+          "capture_order": 39,
+          "collection": "rendered_frames",
+          "index": 7
+        },
+        {
+          "capture_order": 40,
+          "collection": "rendered_frames",
+          "index": 8
+        },
+        {
+          "capture_order": 41,
+          "collection": "rendered_frames",
+          "index": 9
+        },
+        {
+          "capture_order": 42,
+          "collection": "rendered_frames",
+          "index": 10
+        },
+        {
+          "capture_order": 43,
+          "collection": "rendered_frames",
+          "index": 11
+        }
+      ],
+      "files_before": [],
+      "files_after": [],
+      "filesystem_effects": [],
+      "truncated": false,
+      "truncation_details": {
+        "raw_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 1013,
+          "retained_bytes": 1013,
+          "observed_frames": 12,
+          "retained_frames": 12
+        },
+        "rendered_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 8798,
+          "retained_bytes": 8798,
+          "observed_frames": 12,
+          "retained_frames": 12
+        },
+        "normalized_terminal": {
+          "budget_bytes": 1000000,
+          "retained_bytes": 1013,
+          "omitted_frames": 0
+        },
+        "filesystem_before": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "filesystem_after": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "process": {
+          "sample_limit": 1000,
+          "sampling_partial": false,
+          "retained_samples": 16,
+          "sample_limit_reached": false,
+          "sampling_failures": 0,
+          "first_sampling_failure": null,
+          "coverage": "sampled"
+        }
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "residual_unknowns": [
+        {
+          "scope": "process",
+          "reason": "Process trees are sampled and may omit short-lived descendants."
+        },
+        {
+          "scope": "process",
+          "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+        },
+        {
+          "scope": "environment",
+          "reason": "Inherited host environment variables are not recorded."
+        },
+        {
+          "scope": "network",
+          "reason": "Network activity is not observed by this capture."
+        },
+        {
+          "scope": "filesystem",
+          "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    "confidence": "observed",
+    "authority": "controlled-replay",
+    "environment": {
+      "id": "linux-x64",
+      "platform": "linux",
+      "architecture": "x64",
+      "isolation": "process"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "relationship_coverage": null,
+    "locations": [],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_5ce8ff8e7b8bdf1e3b51a06ac79638fe2508c562043bdd2a2af12c7f46b4e856",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "unknown",
+          "reason": "withheld-by-caller"
+        },
+        "name": null,
+        "local_path": null
+      },
+      "provider": {
+        "id": "rea-process",
+        "name": "REA process capture",
+        "version": "3"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.process-capture",
+      "operation": "capture_process_scenario",
+      "parameters": {
+        "executable_name": "sh",
+        "argument_count": 1,
+        "event_count": 0,
+        "filesystem_observation_path_count": 0,
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": []
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "manifest": {
+          "rea_version": "7.1.0",
+          "provider_version": "3",
+          "platform": "linux",
+          "architecture": "x64",
+          "pty_backend": "node-pty",
+          "started_at": "2026-12-12T19:59:04.959Z",
+          "completed_at": "2026-12-12T19:59:07.569Z",
+          "scenario": {
+            "executable": "/bin/sh",
+            "arguments": [
+              "/home/user/netsim/study/scenarios/aerleon_icmp.sh"
+            ],
+            "working_directory": "/home/user/netsim",
+            "environment": {},
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 150000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+          },
+          "comparison_contract": {
+            "working_directory": "/home/user/netsim",
+            "environment": {},
+            "ambient_environment": "unknown",
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 150000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "terminal_observation_version": "deferred-rendered-journal-v1",
+            "pid_normalization_version": "sampled-identifiers-v2",
+            "rendered_line_format": "trailing-spaces-trimmed-v1"
+          },
+          "full_scenario_sha256": "a443fa5ea5d3bd5e49cd014eb38787c458859254005bcf8795345123aeea0ae0",
+          "comparison_contract_sha256": "7f39bf567b4abcd697b0bb00aac70c6c8c3d4389afeeea6e368e67e72a519ac8",
+          "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_identity": {
+            "state": "path_metadata_unchanged",
+            "reason": null
+          },
+          "root_process": {
+            "state": "withheld-by-caller"
+          },
+          "normalization_sha256": "a5ccb2837bee7e53d19531007356227829deab9c3960991ae0a4bc86b0727a59"
+        },
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": []
+        },
+        "frames": [
+          {
+            "sequence": 0,
+            "at_ms": 190,
+            "data": "== aerleon Version: 1.18.0\r\n"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 190,
+            "data": "== aclgen one_nft (icmp-type:  echo-request)\r\n"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 390,
+            "data": "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 400,
+            "data": "== aclgen one_ipt (icmp-type:  echo-request)\r\n"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 600,
+            "data": "   exit=0; last error line: \r\n"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 600,
+            "data": "   output: p\r\n"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 610,
+            "data": "== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 810,
+            "data": "   exit=0; last error line: \r\n"
+          },
+          {
+            "sequence": 8,
+            "at_ms": 810,
+            "data": "   output: p.nft\r\n"
+          },
+          {
+            "sequence": 9,
+            "at_ms": 860,
+            "data": "== iptables, one type (+ tcp return term)\r\n   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n"
+          },
+          {
+            "sequence": 10,
+            "at_ms": 2160,
+            "data": "   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeout; 1 ICMP echo request(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== nftables, two types\r\n   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-request, timestamp-request } ct state new accept']\r\n"
+          },
+          {
+            "sequence": 11,
+            "at_ms": 2410,
+            "data": "   ping 10.10.0.25 -> 10.30.0.10: ALLOW; request forwarded=True (icmp echo: connected)\r\n"
+          }
+        ],
+        "rendered_frames": [
+          {
+            "sequence": 0,
+            "at_ms": 190,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 1,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\u001b[1B\u001b[26D"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 190,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 2,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\u001b[1B\u001b[44D"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 390,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 4,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\u001b[1B\u001b[3D"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 400,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 5,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\u001b[1B\u001b[44D"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 600,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 6,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "   exit=0; last error line:",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \u001b[1B\u001b[28D"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 600,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 7,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "   exit=0; last error line:",
+              "   output: p",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\u001b[1B\u001b[12D"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 610,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 8,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "   exit=0; last error line:",
+              "   output: p",
+              "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\u001b[1B\u001b[62D"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 810,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 9,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "   exit=0; last error line:",
+              "   output: p",
+              "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+              "   exit=0; last error line:",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \u001b[1B\u001b[28D"
+          },
+          {
+            "sequence": 8,
+            "at_ms": 810,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 10,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "   exit=0; last error line:",
+              "   output: p",
+              "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+              "   exit=0; last error line:",
+              "   output: p.nft",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \r\n   output: p.nft\u001b[1B\u001b[16D"
+          },
+          {
+            "sequence": 9,
+            "at_ms": 860,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 13,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "   exit=0; last error line:",
+              "   output: p",
+              "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+              "   exit=0; last error line:",
+              "   output: p.nft",
+              "== iptables, one type (+ tcp return term)",
+              "   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d",
+              "10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \r\n   output: p.nft\r\n== iptables, one type (+ tcp return term)\r\n   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\u001b[1B\u001b[65D"
+          },
+          {
+            "sequence": 10,
+            "at_ms": 2160,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 19,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "   exit=0; last error line:",
+              "   output: p",
+              "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+              "   exit=0; last error line:",
+              "   output: p.nft",
+              "== iptables, one type (+ tcp return term)",
+              "   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d",
+              "10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeo",
+              "ut; 1 ICMP echo request(s) reached the destination, so the request was forwarded",
+              " but the reply was blocked (return traffic not permitted))",
+              "== nftables, two types",
+              "   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-re",
+              "quest, timestamp-request } ct state new accept']",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \r\n   output: p.nft\r\n== iptables, one type (+ tcp return term)\r\n   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeout; 1 ICMP echo request(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== nftables, two types\r\n   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-request, timestamp-request } ct state new accept']\u001b[1B\u001b[48D"
+          },
+          {
+            "sequence": 11,
+            "at_ms": 2410,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 21,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon Version: 1.18.0",
+              "== aclgen one_nft (icmp-type:  echo-request)",
+              "   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to",
+              "str",
+              "== aclgen one_ipt (icmp-type:  echo-request)",
+              "   exit=0; last error line:",
+              "   output: p",
+              "== aclgen two_nft (icmp-type:  echo-request timestamp-request)",
+              "   exit=0; last error line:",
+              "   output: p.nft",
+              "== iptables, one type (+ tcp return term)",
+              "   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d",
+              "10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeo",
+              "ut; 1 ICMP echo request(s) reached the destination, so the request was forwarded",
+              " but the reply was blocked (return traffic not permitted))",
+              "== nftables, two types",
+              "   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-re",
+              "quest, timestamp-request } ct state new accept']",
+              "   ping 10.10.0.25 -> 10.30.0.10: ALLOW; request forwarded=True (icmp echo: conn",
+              "ected)",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon Version: 1.18.0\r\n== aclgen one_nft (icmp-type:  echo-request)\r\n   exit=1; last error line: TypeError: can only concatenate str (not \"list\") to str\r\n== aclgen one_ipt (icmp-type:  echo-request)\r\n   exit=0; last error line: \r\n   output: p\r\n== aclgen two_nft (icmp-type:  echo-request timestamp-request)\r\n   exit=0; last error line: \r\n   output: p.nft\r\n== iptables, one type (+ tcp return term)\r\n   icmp lines: ['-A F_allow-staff-ping -p icmp --icmp-type 8 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   ping 10.10.0.25 -> 10.30.0.10: DENY; request forwarded=True (icmp echo: timeout; 1 ICMP echo request(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== nftables, two types\r\n   icmp lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 icmp type { echo-request, timestamp-request } ct state new accept']\r\n   ping 10.10.0.25 -> 10.30.0.10: ALLOW; request forwarded=True (icmp echo: connected)\u001b[1B\u001b[6D"
+          }
+        ],
+        "interaction_events": [],
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "settlement": {
+          "state": "quiesced",
+          "elapsed_ms": 113,
+          "cleanup_outcome": "not_required"
+        },
+        "process_samples": [
+          {
+            "at_ms": 10,
+            "pid": 1,
+            "parent_pid": 2,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_icmp.sh",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 10,
+            "pid": 3,
+            "parent_pid": 1,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_icmp.sh",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 10,
+            "pid": 4,
+            "parent_pid": 3,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/pip show aerleon",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 10,
+            "pid": 5,
+            "parent_pid": 3,
+            "command": "grep ^Version",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 6,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.oIiE2PvX2d/one_nft --definitions_directory /tmp/tmp.oIiE2PvX2d/def --output_directory /tmp/tmp.oIiE2PvX2d/out_one_nft --max_renderers 1",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 410,
+            "pid": 7,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.oIiE2PvX2d/one_ipt --definitions_directory /tmp/tmp.oIiE2PvX2d/def --output_directory /tmp/tmp.oIiE2PvX2d/out_one_ipt --max_renderers 1",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 610,
+            "pid": 8,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.oIiE2PvX2d/two_nft --definitions_directory /tmp/tmp.oIiE2PvX2d/def --output_directory /tmp/tmp.oIiE2PvX2d/out_two_nft --max_renderers 1",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 810,
+            "pid": 9,
+            "parent_pid": 1,
+            "command": "python3 - /tmp/tmp.oIiE2PvX2d",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 860,
+            "pid": 10,
+            "parent_pid": 9,
+            "command": "ip link set lo up",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 910,
+            "pid": 11,
+            "parent_pid": 9,
+            "command": "ip route add default via 169.254.1.1",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 960,
+            "pid": 12,
+            "parent_pid": 9,
+            "command": "iptables -P FORWARD DROP",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 13,
+            "parent_pid": 9,
+            "command": "python3 -I -c \nimport time; print(\"ready\", flush=True); time.sleep(600)\n 10.30.0.10 8",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1060,
+            "pid": 14,
+            "parent_pid": 9,
+            "command": "python3 -I -c \nimport os, socket, struct, sys, time\ndef csum(b):\n    if len(b) % 2: b += b\"\\0\"\n    s = sum(struct.unpack(\"!%dH\" % (len(b) // 2), b)); s = (s >> 16) + (s & 0xffff); s += s >> 16\n    return ~s & 0xffff\nsrc, dst, timeout = sys.argv[1], sys.argv[2], float(sys.argv[4])\ns = socket.socket(socket.AF_INET, socket.SOCK_RAW, socket.IPPROTO_ICMP); s.bind((src, 0))\nident = os.getpid() & 0xffff\nbody = b\"netsim-probe\"\nhdr = struct.pack(\"!BBHHH\", 8, 0, 0, ident, 1)\ns.sendto(struct.pack(\"!BBHHH\", 8, 0, csum(hdr + body), ident, 1) + body, (dst, 0))\nend = time.time() + timeout\ntry:\n    while True:\n        s.settimeout(max(0.01, end - time.time()))\n        data, peer = s.recvfrom(2048)\n        ihl = (data[0] & 0x0f) * 4\n        t, _, _, i, _ = struct.unpack(\"!BBHHH\", data[ihl:ihl + 8])\n        if peer[0] == dst and t == 0 and i == ident:\n            print(\"connected\"); break\nexcept socket.timeout:\n    print(\"timeout\")\nexcept OSError as e:\n    print(\"error:\" + (e.strerror or str(e)))\n 10.10.0.25 10.30.0.10 8 1.0",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2170,
+            "pid": 15,
+            "parent_pid": 9,
+            "command": "ip netns add netsim-b11d23-dst",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2220,
+            "pid": 16,
+            "parent_pid": 9,
+            "command": "sysctl -qw net.ipv4.conf.all.rp_filter=0",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2270,
+            "pid": 17,
+            "parent_pid": 9,
+            "command": "python3 -I -c \nimport time; print(\"ready\", flush=True); time.sleep(600)\n 10.30.0.10 8",
+            "process_group_id": 1,
+            "session_id": 1
+          }
+        ],
+        "filesystem_checkpoints": [
+          {
+            "name": "before",
+            "at_ms": 0,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          },
+          {
+            "name": "after_settlement",
+            "at_ms": 2609,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          }
+        ],
+        "event_journal": [
+          {
+            "capture_order": 0,
+            "collection": "filesystem_checkpoints",
+            "index": 0
+          },
+          {
+            "capture_order": 1,
+            "collection": "process_samples",
+            "index": 0
+          },
+          {
+            "capture_order": 2,
+            "collection": "process_samples",
+            "index": 1
+          },
+          {
+            "capture_order": 3,
+            "collection": "process_samples",
+            "index": 2
+          },
+          {
+            "capture_order": 4,
+            "collection": "process_samples",
+            "index": 3
+          },
+          {
+            "capture_order": 5,
+            "collection": "frames",
+            "index": 0
+          },
+          {
+            "capture_order": 6,
+            "collection": "frames",
+            "index": 1
+          },
+          {
+            "capture_order": 7,
+            "collection": "process_samples",
+            "index": 4
+          },
+          {
+            "capture_order": 8,
+            "collection": "frames",
+            "index": 2
+          },
+          {
+            "capture_order": 9,
+            "collection": "frames",
+            "index": 3
+          },
+          {
+            "capture_order": 10,
+            "collection": "process_samples",
+            "index": 5
+          },
+          {
+            "capture_order": 11,
+            "collection": "frames",
+            "index": 4
+          },
+          {
+            "capture_order": 12,
+            "collection": "frames",
+            "index": 5
+          },
+          {
+            "capture_order": 13,
+            "collection": "frames",
+            "index": 6
+          },
+          {
+            "capture_order": 14,
+            "collection": "process_samples",
+            "index": 6
+          },
+          {
+            "capture_order": 15,
+            "collection": "frames",
+            "index": 7
+          },
+          {
+            "capture_order": 16,
+            "collection": "frames",
+            "index": 8
+          },
+          {
+            "capture_order": 17,
+            "collection": "process_samples",
+            "index": 7
+          },
+          {
+            "capture_order": 18,
+            "collection": "frames",
+            "index": 9
+          },
+          {
+            "capture_order": 19,
+            "collection": "process_samples",
+            "index": 8
+          },
+          {
+            "capture_order": 20,
+            "collection": "process_samples",
+            "index": 9
+          },
+          {
+            "capture_order": 21,
+            "collection": "process_samples",
+            "index": 10
+          },
+          {
+            "capture_order": 22,
+            "collection": "process_samples",
+            "index": 11
+          },
+          {
+            "capture_order": 23,
+            "collection": "process_samples",
+            "index": 12
+          },
+          {
+            "capture_order": 24,
+            "collection": "frames",
+            "index": 10
+          },
+          {
+            "capture_order": 25,
+            "collection": "process_samples",
+            "index": 13
+          },
+          {
+            "capture_order": 26,
+            "collection": "process_samples",
+            "index": 14
+          },
+          {
+            "capture_order": 27,
+            "collection": "process_samples",
+            "index": 15
+          },
+          {
+            "capture_order": 28,
+            "collection": "frames",
+            "index": 11
+          },
+          {
+            "capture_order": 29,
+            "collection": "lifecycle",
+            "index": 0
+          },
+          {
+            "capture_order": 30,
+            "collection": "lifecycle",
+            "index": 1
+          },
+          {
+            "capture_order": 31,
+            "collection": "filesystem_checkpoints",
+            "index": 1
+          },
+          {
+            "capture_order": 32,
+            "collection": "rendered_frames",
+            "index": 0
+          },
+          {
+            "capture_order": 33,
+            "collection": "rendered_frames",
+            "index": 1
+          },
+          {
+            "capture_order": 34,
+            "collection": "rendered_frames",
+            "index": 2
+          },
+          {
+            "capture_order": 35,
+            "collection": "rendered_frames",
+            "index": 3
+          },
+          {
+            "capture_order": 36,
+            "collection": "rendered_frames",
+            "index": 4
+          },
+          {
+            "capture_order": 37,
+            "collection": "rendered_frames",
+            "index": 5
+          },
+          {
+            "capture_order": 38,
+            "collection": "rendered_frames",
+            "index": 6
+          },
+          {
+            "capture_order": 39,
+            "collection": "rendered_frames",
+            "index": 7
+          },
+          {
+            "capture_order": 40,
+            "collection": "rendered_frames",
+            "index": 8
+          },
+          {
+            "capture_order": 41,
+            "collection": "rendered_frames",
+            "index": 9
+          },
+          {
+            "capture_order": 42,
+            "collection": "rendered_frames",
+            "index": 10
+          },
+          {
+            "capture_order": 43,
+            "collection": "rendered_frames",
+            "index": 11
+          }
+        ],
+        "files_before": [],
+        "files_after": [],
+        "filesystem_effects": [],
+        "truncated": false,
+        "truncation_details": {
+          "raw_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 1013,
+            "retained_bytes": 1013,
+            "observed_frames": 12,
+            "retained_frames": 12
+          },
+          "rendered_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 8798,
+            "retained_bytes": 8798,
+            "observed_frames": 12,
+            "retained_frames": 12
+          },
+          "normalized_terminal": {
+            "budget_bytes": 1000000,
+            "retained_bytes": 1013,
+            "omitted_frames": 0
+          },
+          "filesystem_before": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "filesystem_after": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "process": {
+            "sample_limit": 1000,
+            "sampling_partial": false,
+            "retained_samples": 16,
+            "sample_limit_reached": false,
+            "sampling_failures": 0,
+            "first_sampling_failure": null,
+            "coverage": "sampled"
+          }
+        },
+        "limitations": [
+          "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+          "Process trees are sampled and may omit short-lived descendants.",
+          "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+          "Filesystem observations are before/after snapshots, not syscall traces.",
+          "Inherited host environment variables are not recorded and may affect results.",
+          "No filesystem observation paths were selected; filesystem effects remain unknown."
+        ],
+        "residual_unknowns": [
+          {
+            "scope": "process",
+            "reason": "Process trees are sampled and may omit short-lived descendants."
+          },
+          {
+            "scope": "process",
+            "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+          },
+          {
+            "scope": "environment",
+            "reason": "Inherited host environment variables are not recorded."
+          },
+          {
+            "scope": "network",
+            "reason": "Network activity is not observed by this capture."
+          },
+          {
+            "scope": "filesystem",
+            "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+          }
+        ],
+        "cleanup": {
+          "owned_process_group": "verified",
+          "temporary_root": "removed"
+        }
+      },
+      "confidence": "observed",
+      "authority": "controlled-replay",
+      "environment": {
+        "id": "linux-x64",
+        "platform": "linux",
+        "architecture": "x64",
+        "isolation": "process"
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  ]
+}

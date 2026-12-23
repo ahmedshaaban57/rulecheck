@@ -1,0 +1,1528 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T01:36:33+00:00"
+  },
+  "request": {
+    "tool": "inspect_deb_package",
+    "arguments": {
+      "path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb",
+      "detail": "complete"
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_01547833d44c5b529862d71bb055901f405024bd5c56c1ea43b4dad19611408a",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "file",
+        "sha256": "f96a115276765bc0bce5348e5ed1727b250e1d3c9a6f1274bc9edb114969c6b7",
+        "selection": null,
+        "format": "file",
+        "architecture": null
+      },
+      "name": "nftables_1.0.9-1ubuntu0.2_amd64.deb",
+      "local_path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb"
+    },
+    "provider": {
+      "id": "rea-deb-package",
+      "name": "REA Debian package reader",
+      "version": "1"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis",
+    "operation": "inspect_deb_package",
+    "parameters": {
+      "path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb"
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "artifact": {
+        "path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb",
+        "sha256": "f96a115276765bc0bce5348e5ed1727b250e1d3c9a6f1274bc9edb114969c6b7",
+        "bytes": 69834
+      },
+      "ar": {
+        "magic": "!<arch>\n",
+        "format_version": "2.0",
+        "members": [
+          {
+            "name": "debian-binary",
+            "role": "debian-binary",
+            "size": 4,
+            "offset": 68,
+            "compression": "unknown"
+          },
+          {
+            "name": "control.tar.zst",
+            "role": "control",
+            "size": 2340,
+            "offset": 132,
+            "compression": "zstd"
+          },
+          {
+            "name": "data.tar.zst",
+            "role": "data",
+            "size": 67301,
+            "offset": 2532,
+            "compression": "zstd"
+          }
+        ],
+        "extra_member_names": []
+      },
+      "control": {
+        "package": "nftables",
+        "version": {
+          "raw": "1.0.9-1ubuntu0.2",
+          "epoch": null,
+          "upstream": "1.0.9",
+          "revision": "1ubuntu0.2"
+        },
+        "architecture": "amd64",
+        "maintainer": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>",
+        "installed_size": 181,
+        "section": "net",
+        "priority": "important",
+        "homepage": "https://www.netfilter.org/",
+        "description_summary": "Program to control packet filtering rules by Netfilter project",
+        "source": null,
+        "multi_arch": null,
+        "essential": null,
+        "relationships": {
+          "depends": [
+            [
+              {
+                "name": "libnftables1",
+                "arch_qualifier": null,
+                "operator": "=",
+                "version": "1.0.9-1ubuntu0.2",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libc6",
+                "arch_qualifier": null,
+                "operator": ">=",
+                "version": "2.34",
+                "arch_restriction": null
+              }
+            ],
+            [
+              {
+                "name": "libedit2",
+                "arch_qualifier": null,
+                "operator": ">=",
+                "version": "3.1-20130611-0",
+                "arch_restriction": null
+              }
+            ]
+          ],
+          "pre_depends": null,
+          "recommends": [
+            [
+              {
+                "name": "netbase",
+                "arch_qualifier": null,
+                "operator": null,
+                "version": null,
+                "arch_restriction": null
+              }
+            ]
+          ],
+          "suggests": [
+            [
+              {
+                "name": "firewalld",
+                "arch_qualifier": null,
+                "operator": null,
+                "version": null,
+                "arch_restriction": null
+              }
+            ]
+          ],
+          "conflicts": null,
+          "breaks": null,
+          "replaces": null,
+          "provides": null,
+          "enhances": null
+        },
+        "conffiles": {
+          "present": true,
+          "count": 1
+        },
+        "md5sums": {
+          "present": true,
+          "count": 31
+        },
+        "maintainer_scripts": [
+          {
+            "name": "postinst",
+            "interpreter": "/bin/sh",
+            "bytes": 1248
+          },
+          {
+            "name": "postrm",
+            "interpreter": "/bin/sh",
+            "bytes": 462
+          }
+        ]
+      },
+      "data_entries": [
+        {
+          "path": ".",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "etc",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "etc/nftables.conf",
+          "type": "file",
+          "mode": "0755",
+          "size": 243,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/systemd",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/systemd/system",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/lib/systemd/system/nftables.service",
+          "type": "file",
+          "mode": "0644",
+          "size": 458,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/sbin",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/sbin/nft",
+          "type": "file",
+          "mode": "0755",
+          "size": 26856,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/README.Debian",
+          "type": "file",
+          "mode": "0644",
+          "size": 1393,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/copyright",
+          "type": "file",
+          "mode": "0644",
+          "size": 22858,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/README",
+          "type": "file",
+          "mode": "0644",
+          "size": 475,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/all-in-one.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 1016,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/arp-filter.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 129,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/bridge-filter.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 197,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ct_helpers.nft",
+          "type": "file",
+          "mode": "0755",
+          "size": 1263,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/inet-filter.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 187,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/inet-nat.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 251,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ipv4-filter.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 182,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ipv4-mangle.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 74,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ipv4-nat.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 246,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ipv4-raw.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 137,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ipv6-filter.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 186,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ipv6-mangle.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 78,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ipv6-nat.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 253,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/ipv6-raw.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 141,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/load_balancing.nft",
+          "type": "file",
+          "mode": "0755",
+          "size": 1858,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/nat.nft",
+          "type": "file",
+          "mode": "0755",
+          "size": 1165,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/netdev-ingress.nft",
+          "type": "file",
+          "mode": "0644",
+          "size": 128,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/overview.nft",
+          "type": "file",
+          "mode": "0755",
+          "size": 1077,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/pf.os",
+          "type": "file",
+          "mode": "0644",
+          "size": 28884,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/secmark.nft",
+          "type": "file",
+          "mode": "0755",
+          "size": 2404,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/sets_and_maps.nft",
+          "type": "file",
+          "mode": "0755",
+          "size": 1278,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/sysvinit",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/sysvinit/README",
+          "type": "file",
+          "mode": "0644",
+          "size": 579,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/sysvinit/nftables.init",
+          "type": "file",
+          "mode": "0644",
+          "size": 2582,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/examples/workstation.nft",
+          "type": "file",
+          "mode": "0755",
+          "size": 817,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/lintian",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/lintian/overrides",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/lintian/overrides/nftables",
+          "type": "file",
+          "mode": "0644",
+          "size": 59,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8",
+          "type": "directory",
+          "mode": "0755",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/man/man8/nft.8.gz",
+          "type": "file",
+          "mode": "0644",
+          "size": 38831,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": null
+        },
+        {
+          "path": "usr/share/doc/nftables/changelog.Debian.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "../libnftables1/changelog.Debian.gz"
+        },
+        {
+          "path": "usr/share/man/man8/nftables.8.gz",
+          "type": "symlink",
+          "mode": "0777",
+          "size": 0,
+          "uid": 0,
+          "gid": 0,
+          "user": "root",
+          "group": "root",
+          "link_target": "nft.8.gz"
+        }
+      ],
+      "md5sums_cross_check": {
+        "listed": 31,
+        "present": 31,
+        "missing_from_inventory": 0,
+        "missing_from_md5sums": 1
+      },
+      "issues": [],
+      "coverage": {
+        "status": "complete",
+        "ar_members": 3,
+        "control_entries": 6,
+        "data_entries": 50,
+        "examined_control_bytes": 20480,
+        "examined_data_bytes": 174080
+      },
+      "limitations": [
+        "This workflow reads the .deb ar container and its control/data tars without installing the package or running maintainer scripts.",
+        "Package signatures (debsig/dpkg-sig) are not verified.",
+        "Maintainer-script text is not returned; only the interpreter line and byte length are observed.",
+        "md5sums cross-check compares listed paths to the data inventory and does not hash file contents."
+      ]
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "This workflow reads the .deb ar container and its control/data tars without installing the package or running maintainer scripts.",
+      "Package signatures (debsig/dpkg-sig) are not verified.",
+      "Maintainer-script text is not returned; only the interpreter line and byte length are observed.",
+      "md5sums cross-check compares listed paths to the data inventory and does not hash file contents."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb"
+      },
+      {
+        "kind": "file-offset-range",
+        "start": 0,
+        "end": 69834
+      }
+    ],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_01547833d44c5b529862d71bb055901f405024bd5c56c1ea43b4dad19611408a",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "file",
+          "sha256": "f96a115276765bc0bce5348e5ed1727b250e1d3c9a6f1274bc9edb114969c6b7",
+          "selection": null,
+          "format": "file",
+          "architecture": null
+        },
+        "name": "nftables_1.0.9-1ubuntu0.2_amd64.deb",
+        "local_path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb"
+      },
+      "provider": {
+        "id": "rea-deb-package",
+        "name": "REA Debian package reader",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis",
+      "operation": "inspect_deb_package",
+      "parameters": {
+        "path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb"
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "artifact": {
+          "path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb",
+          "sha256": "f96a115276765bc0bce5348e5ed1727b250e1d3c9a6f1274bc9edb114969c6b7",
+          "bytes": 69834
+        },
+        "ar": {
+          "magic": "!<arch>\n",
+          "format_version": "2.0",
+          "members": [
+            {
+              "name": "debian-binary",
+              "role": "debian-binary",
+              "size": 4,
+              "offset": 68,
+              "compression": "unknown"
+            },
+            {
+              "name": "control.tar.zst",
+              "role": "control",
+              "size": 2340,
+              "offset": 132,
+              "compression": "zstd"
+            },
+            {
+              "name": "data.tar.zst",
+              "role": "data",
+              "size": 67301,
+              "offset": 2532,
+              "compression": "zstd"
+            }
+          ],
+          "extra_member_names": []
+        },
+        "control": {
+          "package": "nftables",
+          "version": {
+            "raw": "1.0.9-1ubuntu0.2",
+            "epoch": null,
+            "upstream": "1.0.9",
+            "revision": "1ubuntu0.2"
+          },
+          "architecture": "amd64",
+          "maintainer": "Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>",
+          "installed_size": 181,
+          "section": "net",
+          "priority": "important",
+          "homepage": "https://www.netfilter.org/",
+          "description_summary": "Program to control packet filtering rules by Netfilter project",
+          "source": null,
+          "multi_arch": null,
+          "essential": null,
+          "relationships": {
+            "depends": [
+              [
+                {
+                  "name": "libnftables1",
+                  "arch_qualifier": null,
+                  "operator": "=",
+                  "version": "1.0.9-1ubuntu0.2",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libc6",
+                  "arch_qualifier": null,
+                  "operator": ">=",
+                  "version": "2.34",
+                  "arch_restriction": null
+                }
+              ],
+              [
+                {
+                  "name": "libedit2",
+                  "arch_qualifier": null,
+                  "operator": ">=",
+                  "version": "3.1-20130611-0",
+                  "arch_restriction": null
+                }
+              ]
+            ],
+            "pre_depends": null,
+            "recommends": [
+              [
+                {
+                  "name": "netbase",
+                  "arch_qualifier": null,
+                  "operator": null,
+                  "version": null,
+                  "arch_restriction": null
+                }
+              ]
+            ],
+            "suggests": [
+              [
+                {
+                  "name": "firewalld",
+                  "arch_qualifier": null,
+                  "operator": null,
+                  "version": null,
+                  "arch_restriction": null
+                }
+              ]
+            ],
+            "conflicts": null,
+            "breaks": null,
+            "replaces": null,
+            "provides": null,
+            "enhances": null
+          },
+          "conffiles": {
+            "present": true,
+            "count": 1
+          },
+          "md5sums": {
+            "present": true,
+            "count": 31
+          },
+          "maintainer_scripts": [
+            {
+              "name": "postinst",
+              "interpreter": "/bin/sh",
+              "bytes": 1248
+            },
+            {
+              "name": "postrm",
+              "interpreter": "/bin/sh",
+              "bytes": 462
+            }
+          ]
+        },
+        "data_entries": [
+          {
+            "path": ".",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "etc",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "etc/nftables.conf",
+            "type": "file",
+            "mode": "0755",
+            "size": 243,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/systemd",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/systemd/system",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/lib/systemd/system/nftables.service",
+            "type": "file",
+            "mode": "0644",
+            "size": 458,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/sbin",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/sbin/nft",
+            "type": "file",
+            "mode": "0755",
+            "size": 26856,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/README.Debian",
+            "type": "file",
+            "mode": "0644",
+            "size": 1393,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/copyright",
+            "type": "file",
+            "mode": "0644",
+            "size": 22858,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/README",
+            "type": "file",
+            "mode": "0644",
+            "size": 475,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/all-in-one.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 1016,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/arp-filter.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 129,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/bridge-filter.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 197,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ct_helpers.nft",
+            "type": "file",
+            "mode": "0755",
+            "size": 1263,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/inet-filter.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 187,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/inet-nat.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 251,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ipv4-filter.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 182,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ipv4-mangle.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 74,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ipv4-nat.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 246,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ipv4-raw.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 137,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ipv6-filter.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 186,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ipv6-mangle.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 78,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ipv6-nat.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 253,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/ipv6-raw.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 141,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/load_balancing.nft",
+            "type": "file",
+            "mode": "0755",
+            "size": 1858,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/nat.nft",
+            "type": "file",
+            "mode": "0755",
+            "size": 1165,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/netdev-ingress.nft",
+            "type": "file",
+            "mode": "0644",
+            "size": 128,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/overview.nft",
+            "type": "file",
+            "mode": "0755",
+            "size": 1077,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/pf.os",
+            "type": "file",
+            "mode": "0644",
+            "size": 28884,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/secmark.nft",
+            "type": "file",
+            "mode": "0755",
+            "size": 2404,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/sets_and_maps.nft",
+            "type": "file",
+            "mode": "0755",
+            "size": 1278,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/sysvinit",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/sysvinit/README",
+            "type": "file",
+            "mode": "0644",
+            "size": 579,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/sysvinit/nftables.init",
+            "type": "file",
+            "mode": "0644",
+            "size": 2582,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/examples/workstation.nft",
+            "type": "file",
+            "mode": "0755",
+            "size": 817,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/lintian",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/lintian/overrides",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/lintian/overrides/nftables",
+            "type": "file",
+            "mode": "0644",
+            "size": 59,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8",
+            "type": "directory",
+            "mode": "0755",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/man/man8/nft.8.gz",
+            "type": "file",
+            "mode": "0644",
+            "size": 38831,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": null
+          },
+          {
+            "path": "usr/share/doc/nftables/changelog.Debian.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "../libnftables1/changelog.Debian.gz"
+          },
+          {
+            "path": "usr/share/man/man8/nftables.8.gz",
+            "type": "symlink",
+            "mode": "0777",
+            "size": 0,
+            "uid": 0,
+            "gid": 0,
+            "user": "root",
+            "group": "root",
+            "link_target": "nft.8.gz"
+          }
+        ],
+        "md5sums_cross_check": {
+          "listed": 31,
+          "present": 31,
+          "missing_from_inventory": 0,
+          "missing_from_md5sums": 1
+        },
+        "issues": [],
+        "coverage": {
+          "status": "complete",
+          "ar_members": 3,
+          "control_entries": 6,
+          "data_entries": 50,
+          "examined_control_bytes": 20480,
+          "examined_data_bytes": 174080
+        },
+        "limitations": [
+          "This workflow reads the .deb ar container and its control/data tars without installing the package or running maintainer scripts.",
+          "Package signatures (debsig/dpkg-sig) are not verified.",
+          "Maintainer-script text is not returned; only the interpreter line and byte length are observed.",
+          "md5sums cross-check compares listed paths to the data inventory and does not hash file contents."
+        ]
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "This workflow reads the .deb ar container and its control/data tars without installing the package or running maintainer scripts.",
+        "Package signatures (debsig/dpkg-sig) are not verified.",
+        "Maintainer-script text is not returned; only the interpreter line and byte length are observed.",
+        "md5sums cross-check compares listed paths to the data inventory and does not hash file contents."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/home/user/upstream/artifacts/nftables_1.0.9-1ubuntu0.2_amd64.deb"
+        },
+        {
+          "kind": "file-offset-range",
+          "start": 0,
+          "end": 69834
+        }
+      ],
+      "evidence_links": []
+    }
+  ]
+}

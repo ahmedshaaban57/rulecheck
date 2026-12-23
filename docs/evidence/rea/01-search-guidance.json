@@ -1,0 +1,277 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T01:29:23+00:00"
+  },
+  "request": {
+    "tool": "search_guidance",
+    "arguments": {
+      "query": "process capture"
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "status": "matches",
+    "source": "installed_rea_guidance",
+    "content_kind": "documentation",
+    "package": "rea-agents@7.1.0",
+    "bundle_sha256": "9a338e50273e478e79d53c8903579fa9ada3a8be1818edfdf9d49b8d666c8488",
+    "query": "process capture",
+    "matches": [
+      {
+        "guide": "SKILL.md",
+        "heading": "Read only the relevant guide",
+        "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJTS0lMTC5tZCIsIm9yZGluYWwiOjYsInNlY3Rpb24iOiJmMThiMjMyYWZjYTI1NWU3MzQwMjI2OGRkNDI0MmYxNmVlZDU1ZmE3OGY0YmFiM2FhYzU1OWE0MDk3MjYwMmFiIn0",
+        "match_scope": "section",
+        "matched_terms": [
+          "process",
+          "capture"
+        ],
+        "relevance": "Matched process, capture in this section's own text.",
+        "context": "## Read only the relevant guide [references/android-applications.md](references/android-applications.md) - Native instrumentation, debugger and process capture; browser/Electron observation; static/runtime comparison:",
+        "content_length": 1266
+      },
+      {
+        "guide": "SKILL.md",
+        "heading": "Plan broader investigations",
+        "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJTS0lMTC5tZCIsIm9yZGluYWwiOjUsInNlY3Rpb24iOiI3MzQ5ZGU0NGU1Y2ExOTU3MjM0YjVlNmU4ODdlNWE5NzZhMGQxODEzNzZjMzZiZTQ0ZTUzMmQ3ODQ2MDkzNzJmIn0",
+        "match_scope": "section",
+        "matched_terms": [
+          "process",
+          "capture"
+        ],
+        "relevance": "Matched process, capture in this section's own text.",
+        "context": "## Plan broader investigations and OS access are available, and probe JavaScript behavior against the actual app through the browser, Electron, or process capture workflow. ",
+        "content_length": 1269
+      },
+      {
+        "guide": "references/javascript-applications.md",
+        "heading": "Recover an oversized display",
+        "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL2phdmFzY3JpcHQtYXBwbGljYXRpb25zLm1kIiwib3JkaW5hbCI6NCwic2VjdGlvbiI6IjlhZDViMGFkOGZlNTllNzhmMTBiZDUxN2NjM2ZkYmY1NTEyNGIzMDg2ZTFkMzE5ZDk2NGRjMWI4NDYxYzE3ZWYifQ",
+        "match_scope": "section",
+        "matched_terms": [
+          "process",
+          "capture"
+        ],
+        "relevance": "Matched process, capture in this section's own text.",
+        "context": "## Recover an oversized display inference, not runtime behavior. When runtime semantics are needed, run behavioral probes against the relevant application versions and capture them through the available browser, Electron, or process workflows.",
+        "content_length": 2979
+      },
+      {
+        "guide": "references/runtime-observation.md",
+        "heading": "Native runtime questions",
+        "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL3J1bnRpbWUtb2JzZXJ2YXRpb24ubWQiLCJvcmRpbmFsIjoxLCJzZWN0aW9uIjoiZGNiNDQxMzgzMDAxYjJlMmUxYjUxOGQ4MTFhMzM2ZTY1OTExOWExNzkxM2U1ZWI2ZGRjN2UyOTcyNTQ1ODEyNSJ9",
+        "match_scope": "section",
+        "matched_terms": [
+          "process",
+          "capture"
+        ],
+        "relevance": "Matched process, capture in this section's own text.",
+        "context": "## Native runtime questions | Which debugger state or controlled execution explains the behavior? | `start_gdb_session` and `gdb_console`, or `start_rizin_debug_session` and `rizin_debug_command` | Persistent debugger workflows are Linux-only. GDB can hash/load an initial `executable` without running it; select it at startup when initial file identity matters. Console commands can load/attach/run other targets without rebinding that initial identity. Rizin debug start launches the selected targe",
+        "content_length": 7988
+      },
+      {
+        "guide": "references/desktop-build.md",
+        "heading": "Drive the app",
+        "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL2Rlc2t0b3AtYnVpbGQubWQiLCJvcmRpbmFsIjo1LCJzZWN0aW9uIjoiNDYyNmU1MzNmN2QzMDE1MDNmZTNkOGU5MGFjNWExZDc3YmJlZDI0ZjBlNDMyMDY2NDU2NTQ0ZTY3MjE5Y2Q0NyJ9",
+        "match_scope": "section",
+        "matched_terms": [
+          "process",
+          "capture"
+        ],
+        "relevance": "Matched process, capture in this section's own text.",
+        "context": "## Drive the app frame. If a response is too large, ask for a `region`, or `jpeg` with a lower `quality`. A screenshot with `region` does not capture the screen again; it crops the latest frame, so take a full screenshot, or a `wait`",
+        "content_length": 11802
+      },
+      {
+        "guide": "references/evidence-workflows.md",
+        "heading": "Evidence, comparison, and verification workflows",
+        "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL2V2aWRlbmNlLXdvcmtmbG93cy5tZCIsIm9yZGluYWwiOjAsInNlY3Rpb24iOiJmYTQ5Y2FjMTY2NTYyODljNTA0NDg1ZjI2ZTBhYmE1N2U5Mzg1Y2QxZmFkMGM5NmU4MjgyNzU0OGI5MjM2ODlmIn0",
+        "match_scope": "section",
+        "matched_terms": [
+          "process",
+          "capture"
+        ],
+        "relevance": "Matched process, capture in this section's own text.",
+        "context": "# Evidence, comparison, and verification workflows record back into a call. The same contract covers individual, optional, array and nested sources across native, process, JavaScript, managed, mobile and WASM workflows. Sources can independently mix inline records and exact references.",
+        "content_length": 12417
+      },
+      {
+        "guide": "SKILL.md",
+        "heading": "Route the target first",
+        "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJTS0lMTC5tZCIsIm9yZGluYWwiOjIsInNlY3Rpb24iOiI2M2UxNGRiYjE4NGVlZTg1ZDlkNzNlMDllMDQ2OWYzZGVjYjA4MDQwMGJhMWFjYWZlZDVlODAxMjI5M2Q5MWIxIn0",
+        "match_scope": "section",
+        "matched_terms": [
+          "process",
+          "capture"
+        ],
+        "relevance": "Matched process, capture in this section's own text.",
+        "context": "## Route the target first that references Google.Protobuf: `recover_protobuf_descriptors` returns its `.proto` files and a FileDescriptorSet for capture decoding. To map an application's features, `inventory_managed_features` lists its enums,",
+        "content_length": 23600
+      },
+      {
+        "guide": "references/native-and-artifacts.md",
+        "heading": "Native, managed, and packaged artifacts",
+        "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL25hdGl2ZS1hbmQtYXJ0aWZhY3RzLm1kIiwib3JkaW5hbCI6MCwic2VjdGlvbiI6IjY5ZjRiMDY5Y2MzMWI4NmEyYTQ4NTc4ODkxODIxNDQ5N2M1OTYxNzg5NTU1ZjRlNzA4OTYyOWMzNTEyMTQ0MzkifQ",
+        "match_scope": "subsections",
+        "matched_terms": [
+          "process",
+          "capture"
+        ],
+        "relevance": "Matched process, capture only across different subsections; no single subsection contains every term.",
+        "context": "# Native, managed, and packaged artifacts from each target and reuse its exact IDs after target switches or `close_binary`. For a handoff or new process, export the complete bundle and import it there, including its source closure. `reset_investigation` explicitly clears retained",
+        "content_length": 97698,
+        "own_text_terms": [
+          "process"
+        ],
+        "subsections": [
+          {
+            "heading": ".NET resource sets",
+            "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL25hdGl2ZS1hbmQtYXJ0aWZhY3RzLm1kIiwib3JkaW5hbCI6NDcsInNlY3Rpb24iOiJlM2MzNDQ2NGU4NWY2MDFlZWMwYjRmOGY4MGU2NzYzNGI5OWJiNjBlNTkzZWEyZjBmNjJhNDc1MWE1NjI1MmQyIn0",
+            "matched_terms": [
+              "capture"
+            ]
+          }
+        ]
+      }
+    ],
+    "total_matches": 8,
+    "offset": 0,
+    "limit": 8,
+    "has_more": false
+  },
+  "content": [
+    {
+      "status": "matches",
+      "source": "installed_rea_guidance",
+      "content_kind": "documentation",
+      "package": "rea-agents@7.1.0",
+      "bundle_sha256": "9a338e50273e478e79d53c8903579fa9ada3a8be1818edfdf9d49b8d666c8488",
+      "query": "process capture",
+      "matches": [
+        {
+          "guide": "SKILL.md",
+          "heading": "Read only the relevant guide",
+          "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJTS0lMTC5tZCIsIm9yZGluYWwiOjYsInNlY3Rpb24iOiJmMThiMjMyYWZjYTI1NWU3MzQwMjI2OGRkNDI0MmYxNmVlZDU1ZmE3OGY0YmFiM2FhYzU1OWE0MDk3MjYwMmFiIn0",
+          "match_scope": "section",
+          "matched_terms": [
+            "process",
+            "capture"
+          ],
+          "relevance": "Matched process, capture in this section's own text.",
+          "context": "## Read only the relevant guide [references/android-applications.md](references/android-applications.md) - Native instrumentation, debugger and process capture; browser/Electron observation; static/runtime comparison:",
+          "content_length": 1266
+        },
+        {
+          "guide": "SKILL.md",
+          "heading": "Plan broader investigations",
+          "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJTS0lMTC5tZCIsIm9yZGluYWwiOjUsInNlY3Rpb24iOiI3MzQ5ZGU0NGU1Y2ExOTU3MjM0YjVlNmU4ODdlNWE5NzZhMGQxODEzNzZjMzZiZTQ0ZTUzMmQ3ODQ2MDkzNzJmIn0",
+          "match_scope": "section",
+          "matched_terms": [
+            "process",
+            "capture"
+          ],
+          "relevance": "Matched process, capture in this section's own text.",
+          "context": "## Plan broader investigations and OS access are available, and probe JavaScript behavior against the actual app through the browser, Electron, or process capture workflow. ",
+          "content_length": 1269
+        },
+        {
+          "guide": "references/javascript-applications.md",
+          "heading": "Recover an oversized display",
+          "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL2phdmFzY3JpcHQtYXBwbGljYXRpb25zLm1kIiwib3JkaW5hbCI6NCwic2VjdGlvbiI6IjlhZDViMGFkOGZlNTllNzhmMTBiZDUxN2NjM2ZkYmY1NTEyNGIzMDg2ZTFkMzE5ZDk2NGRjMWI4NDYxYzE3ZWYifQ",
+          "match_scope": "section",
+          "matched_terms": [
+            "process",
+            "capture"
+          ],
+          "relevance": "Matched process, capture in this section's own text.",
+          "context": "## Recover an oversized display inference, not runtime behavior. When runtime semantics are needed, run behavioral probes against the relevant application versions and capture them through the available browser, Electron, or process workflows.",
+          "content_length": 2979
+        },
+        {
+          "guide": "references/runtime-observation.md",
+          "heading": "Native runtime questions",
+          "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL3J1bnRpbWUtb2JzZXJ2YXRpb24ubWQiLCJvcmRpbmFsIjoxLCJzZWN0aW9uIjoiZGNiNDQxMzgzMDAxYjJlMmUxYjUxOGQ4MTFhMzM2ZTY1OTExOWExNzkxM2U1ZWI2ZGRjN2UyOTcyNTQ1ODEyNSJ9",
+          "match_scope": "section",
+          "matched_terms": [
+            "process",
+            "capture"
+          ],
+          "relevance": "Matched process, capture in this section's own text.",
+          "context": "## Native runtime questions | Which debugger state or controlled execution explains the behavior? | `start_gdb_session` and `gdb_console`, or `start_rizin_debug_session` and `rizin_debug_command` | Persistent debugger workflows are Linux-only. GDB can hash/load an initial `executable` without running it; select it at startup when initial file identity matters. Console commands can load/attach/run other targets without rebinding that initial identity. Rizin debug start launches the selected targe",
+          "content_length": 7988
+        },
+        {
+          "guide": "references/desktop-build.md",
+          "heading": "Drive the app",
+          "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL2Rlc2t0b3AtYnVpbGQubWQiLCJvcmRpbmFsIjo1LCJzZWN0aW9uIjoiNDYyNmU1MzNmN2QzMDE1MDNmZTNkOGU5MGFjNWExZDc3YmJlZDI0ZjBlNDMyMDY2NDU2NTQ0ZTY3MjE5Y2Q0NyJ9",
+          "match_scope": "section",
+          "matched_terms": [
+            "process",
+            "capture"
+          ],
+          "relevance": "Matched process, capture in this section's own text.",
+          "context": "## Drive the app frame. If a response is too large, ask for a `region`, or `jpeg` with a lower `quality`. A screenshot with `region` does not capture the screen again; it crops the latest frame, so take a full screenshot, or a `wait`",
+          "content_length": 11802
+        },
+        {
+          "guide": "references/evidence-workflows.md",
+          "heading": "Evidence, comparison, and verification workflows",
+          "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL2V2aWRlbmNlLXdvcmtmbG93cy5tZCIsIm9yZGluYWwiOjAsInNlY3Rpb24iOiJmYTQ5Y2FjMTY2NTYyODljNTA0NDg1ZjI2ZTBhYmE1N2U5Mzg1Y2QxZmFkMGM5NmU4MjgyNzU0OGI5MjM2ODlmIn0",
+          "match_scope": "section",
+          "matched_terms": [
+            "process",
+            "capture"
+          ],
+          "relevance": "Matched process, capture in this section's own text.",
+          "context": "# Evidence, comparison, and verification workflows record back into a call. The same contract covers individual, optional, array and nested sources across native, process, JavaScript, managed, mobile and WASM workflows. Sources can independently mix inline records and exact references.",
+          "content_length": 12417
+        },
+        {
+          "guide": "SKILL.md",
+          "heading": "Route the target first",
+          "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJTS0lMTC5tZCIsIm9yZGluYWwiOjIsInNlY3Rpb24iOiI2M2UxNGRiYjE4NGVlZTg1ZDlkNzNlMDllMDQ2OWYzZGVjYjA4MDQwMGJhMWFjYWZlZDVlODAxMjI5M2Q5MWIxIn0",
+          "match_scope": "section",
+          "matched_terms": [
+            "process",
+            "capture"
+          ],
+          "relevance": "Matched process, capture in this section's own text.",
+          "context": "## Route the target first that references Google.Protobuf: `recover_protobuf_descriptors` returns its `.proto` files and a FileDescriptorSet for capture decoding. To map an application's features, `inventory_managed_features` lists its enums,",
+          "content_length": 23600
+        },
+        {
+          "guide": "references/native-and-artifacts.md",
+          "heading": "Native, managed, and packaged artifacts",
+          "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL25hdGl2ZS1hbmQtYXJ0aWZhY3RzLm1kIiwib3JkaW5hbCI6MCwic2VjdGlvbiI6IjY5ZjRiMDY5Y2MzMWI4NmEyYTQ4NTc4ODkxODIxNDQ5N2M1OTYxNzg5NTU1ZjRlNzA4OTYyOWMzNTEyMTQ0MzkifQ",
+          "match_scope": "subsections",
+          "matched_terms": [
+            "process",
+            "capture"
+          ],
+          "relevance": "Matched process, capture only across different subsections; no single subsection contains every term.",
+          "context": "# Native, managed, and packaged artifacts from each target and reuse its exact IDs after target switches or `close_binary`. For a handoff or new process, export the complete bundle and import it there, including its source closure. `reset_investigation` explicitly clears retained",
+          "content_length": 97698,
+          "own_text_terms": [
+            "process"
+          ],
+          "subsections": [
+            {
+              "heading": ".NET resource sets",
+              "locator": "rea-guide-v1.eyJ2IjoxLCJidW5kbGUiOiI5YTMzOGU1MDI3M2U0NzhlNzlkNTNjODkwMzU3OWZhOWFkYTNhOGJlMTgxOGVkZmRmOWQ0OWI4ZDY2NmM4NDg4IiwiZ3VpZGUiOiJyZWZlcmVuY2VzL25hdGl2ZS1hbmQtYXJ0aWZhY3RzLm1kIiwib3JkaW5hbCI6NDcsInNlY3Rpb24iOiJlM2MzNDQ2NGU4NWY2MDFlZWMwYjRmOGY4MGU2NzYzNGI5OWJiNjBlNTkzZWEyZjBmNjJhNDc1MWE1NjI1MmQyIn0",
+              "matched_terms": [
+                "capture"
+              ]
+            }
+          ]
+        }
+      ],
+      "total_matches": 8,
+      "offset": 0,
+      "limit": 8,
+      "has_more": false
+    }
+  ]
+}

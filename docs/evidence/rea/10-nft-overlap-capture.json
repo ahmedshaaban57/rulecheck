@@ -1,0 +1,3255 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T01:35:53+00:00"
+  },
+  "request": {
+    "tool": "capture_process_scenario",
+    "arguments": {
+      "executable": "/bin/sh",
+      "arguments": [
+        "/home/user/netsim/study/scenarios/nft_overlap.sh",
+        "/home/user/netsim/evidence/captures/nft_overlap.pcap"
+      ],
+      "working_directory": "/home/user/netsim/study/scenarios",
+      "timeout_ms": 60000
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_82b224d46241ec55c301ed27e637842b59c815209a9e3ddc314c313348167ca7",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "unknown",
+        "reason": "withheld-by-caller"
+      },
+      "name": null,
+      "local_path": null
+    },
+    "provider": {
+      "id": "rea-process",
+      "name": "REA process capture",
+      "version": "3"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.process-capture",
+    "operation": "capture_process_scenario",
+    "parameters": {
+      "executable_name": "sh",
+      "argument_count": 2,
+      "event_count": 0,
+      "filesystem_observation_path_count": 0,
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": true,
+        "time_bucket_ms": 10,
+        "patterns": []
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "manifest": {
+        "rea_version": "7.1.0",
+        "provider_version": "3",
+        "platform": "linux",
+        "architecture": "x64",
+        "pty_backend": "node-pty",
+        "started_at": "2026-12-12T01:35:55.493Z",
+        "completed_at": "2026-12-12T01:36:00.833Z",
+        "scenario": {
+          "executable": "/bin/sh",
+          "arguments": [
+            "/home/user/netsim/study/scenarios/nft_overlap.sh",
+            "/home/user/netsim/evidence/captures/nft_overlap.pcap"
+          ],
+          "working_directory": "/home/user/netsim/study/scenarios",
+          "environment": {},
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 60000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": true,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+        },
+        "comparison_contract": {
+          "working_directory": "/home/user/netsim/study/scenarios",
+          "environment": {},
+          "ambient_environment": "unknown",
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 60000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": true,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "terminal_observation_version": "deferred-rendered-journal-v1",
+          "pid_normalization_version": "sampled-identifiers-v2",
+          "port_normalization_version": "contextual-endpoints-v3",
+          "rendered_line_format": "trailing-spaces-trimmed-v1"
+        },
+        "full_scenario_sha256": "3561a484a034db895829f456db98410c1f5326f895122e8d9c7332657ca68b80",
+        "comparison_contract_sha256": "597c5eee513f09b9aa57eb53b929fd259fbe8f71a63fa511a39771a8b07b4f7a",
+        "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_identity": {
+          "state": "path_metadata_unchanged",
+          "reason": null
+        },
+        "root_process": {
+          "state": "withheld-by-caller"
+        },
+        "normalization_sha256": "5c58aa1aa890197f15f9c59ef755d01120e6e07f356fa1ef2f20787e63b6fa87"
+      },
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": true,
+        "time_bucket_ms": 10,
+        "patterns": []
+      },
+      "frames": [
+        {
+          "sequence": 0,
+          "at_ms": 350,
+          "data": "== nft --version\r\n"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 350,
+          "data": "nftables v1.0.9 (Old Doc Yak #3)\r\n"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 860,
+          "data": "== scenario: deny-first\r\n"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 2180,
+          "data": "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n",
+          "raw_data": "probe 10.10.0.25 -> 10.30.0.10:443 = TIMEOUT\r\n"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 2490,
+          "data": "-- ruleset with counters\r\n"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 2490,
+          "data": "   table inet t {\r\n   \tchain forward { # handle 2\r\n   \t\ttype filter hook forward priority filter; policy drop;\r\n   \t\tct state established,related accept # handle 4\r\n   \t\tip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \t\tip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \t}\r\n   }\r\n"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 2490,
+          "data": "-- trace (first verdict lines)\r\n"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 2490,
+          "data": "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n"
+        },
+        {
+          "sequence": 8,
+          "at_ms": 2520,
+          "data": "== scenario: allow-first\r\n"
+        },
+        {
+          "sequence": 9,
+          "at_ms": 2840,
+          "data": "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n",
+          "raw_data": "probe 10.10.0.25 -> 10.30.0.10:443 = CONNECTED\r\n"
+        },
+        {
+          "sequence": 10,
+          "at_ms": 3150,
+          "data": "-- ruleset with counters\r\n"
+        },
+        {
+          "sequence": 11,
+          "at_ms": 3150,
+          "data": "   table inet t {\r\n   \tchain forward { # handle 2\r\n   \t\ttype filter hook forward priority filter; policy drop;\r\n   \t\tct state established,related accept # handle 4\r\n   \t\tip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \t\tip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \t}\r\n   }\r\n"
+        },
+        {
+          "sequence": 12,
+          "at_ms": 3150,
+          "data": "-- trace (first verdict lines)\r\n"
+        },
+        {
+          "sequence": 13,
+          "at_ms": 3160,
+          "data": "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n"
+        },
+        {
+          "sequence": 14,
+          "at_ms": 3170,
+          "data": "== scenario: neither\r\n"
+        },
+        {
+          "sequence": 15,
+          "at_ms": 4500,
+          "data": "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n",
+          "raw_data": "probe 10.10.0.25 -> 10.30.0.10:443 = TIMEOUT\r\n"
+        },
+        {
+          "sequence": 16,
+          "at_ms": 4810,
+          "data": "-- ruleset with counters\r\n"
+        },
+        {
+          "sequence": 17,
+          "at_ms": 4810,
+          "data": "   table inet t {\r\n   \tchain forward { # handle 2\r\n   \t\ttype filter hook forward priority filter; policy drop;\r\n   \t\tct state established,related accept # handle 4\r\n   \t}\r\n   }\r\n"
+        },
+        {
+          "sequence": 18,
+          "at_ms": 4810,
+          "data": "-- trace (first verdict lines)\r\n"
+        },
+        {
+          "sequence": 19,
+          "at_ms": 4820,
+          "data": "   trace id 2e173344 inet t forward policy drop \r\n   trace id f3e1c574 inet t forward policy drop \r\n"
+        },
+        {
+          "sequence": 20,
+          "at_ms": 5150,
+          "data": "== pcap written: /home/user/netsim/evidence/captures/nft_overlap.pcap\r\n"
+        }
+      ],
+      "rendered_frames": [
+        {
+          "sequence": 0,
+          "at_ms": 350,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 1,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\u001b[1B\u001b[16D"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 350,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 2,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\u001b[1B\u001b[32D"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 860,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 3,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\u001b[1B\u001b[23D"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 2180,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 4,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\u001b[1B\u001b[44D"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 2490,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 5,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\u001b[1B\u001b[24D"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 2490,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 15,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+            "road-deny\" # handle 5",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+            "        }",
+            "   }",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\u001b[1B\u001b[4D"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 2490,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 16,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+            "road-deny\" # handle 5",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\u001b[1B\u001b[30D"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 2490,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 18,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+            "road-deny\" # handle 5",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+            " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\u001b[1B\u001b[49D"
+        },
+        {
+          "sequence": 8,
+          "at_ms": 2520,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 19,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+            "road-deny\" # handle 5",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+            " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+            "== scenario: allow-first",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\u001b[1B\u001b[24D"
+        },
+        {
+          "sequence": 9,
+          "at_ms": 2840,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 20,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+            "road-deny\" # handle 5",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+            " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+            "== scenario: allow-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\u001b[1B\u001b[46D"
+        },
+        {
+          "sequence": 10,
+          "at_ms": 3150,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 21,
+          "active_buffer": "normal",
+          "lines": [
+            "== nft --version",
+            "nftables v1.0.9 (Old Doc Yak #3)",
+            "== scenario: deny-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+            "road-deny\" # handle 5",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+            " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+            "== scenario: allow-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+            "-- ruleset with counters",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\u001b[1B\u001b[24D"
+        },
+        {
+          "sequence": 11,
+          "at_ms": 3150,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "                ct state established,related accept # handle 4",
+            "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+            "road-deny\" # handle 5",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+            " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+            "== scenario: allow-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+            "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n"
+        },
+        {
+          "sequence": 12,
+          "at_ms": 3150,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+            "road-deny\" # handle 5",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+            " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+            "== scenario: allow-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+            "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n"
+        },
+        {
+          "sequence": 13,
+          "at_ms": 3160,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+            " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+            "== scenario: allow-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+            "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+            "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+            "ct accept)",
+            "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n"
+        },
+        {
+          "sequence": 14,
+          "at_ms": 3170,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+            "== scenario: allow-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+            "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+            "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+            "ct accept)",
+            "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "== scenario: neither",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\n"
+        },
+        {
+          "sequence": 15,
+          "at_ms": 4500,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "== scenario: allow-first",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+            "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+            "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+            "ct accept)",
+            "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "== scenario: neither",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n"
+        },
+        {
+          "sequence": 16,
+          "at_ms": 4810,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+            "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+            "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+            "ct accept)",
+            "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "== scenario: neither",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n"
+        },
+        {
+          "sequence": 17,
+          "at_ms": 4810,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+            "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+            "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+            "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+            "ct accept)",
+            "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "== scenario: neither",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "        }",
+            "   }",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[5C}\r\n   }\r\n"
+        },
+        {
+          "sequence": 18,
+          "at_ms": 4810,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+            "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+            "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+            "ct accept)",
+            "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "== scenario: neither",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n"
+        },
+        {
+          "sequence": 19,
+          "at_ms": 4820,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "oad-deny\" # handle 6",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+            "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+            "ct accept)",
+            "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "== scenario: neither",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 2e173344 inet t forward policy drop",
+            "   trace id f3e1c574 inet t forward policy drop",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 2e173344 inet t forward policy drop \r\n   trace id f3e1c574 inet t forward policy drop \r\n"
+        },
+        {
+          "sequence": 20,
+          "at_ms": 5150,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+            "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+            "ct accept)",
+            "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+            "rdict accept)",
+            "== scenario: neither",
+            "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+            "-- ruleset with counters",
+            "   table inet t {",
+            "        chain forward { # handle 2",
+            "                type filter hook forward priority filter; policy drop;",
+            "                ct state established,related accept # handle 4",
+            "        }",
+            "   }",
+            "-- trace (first verdict lines)",
+            "   trace id 2e173344 inet t forward policy drop",
+            "   trace id f3e1c574 inet t forward policy drop",
+            "== pcap written: /home/user/netsim/evidence/captures/nft_overlap.pcap",
+            ""
+          ],
+          "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 2e173344 inet t forward policy drop \r\n   trace id f3e1c574 inet t forward policy drop \r\n== pcap written: /home/user/netsim/evidence/captures/nft_overlap.pcap\r\n"
+        }
+      ],
+      "interaction_events": [],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 97,
+        "cleanup_outcome": "not_required"
+      },
+      "process_samples": [
+        {
+          "at_ms": 20,
+          "pid": 1,
+          "parent_pid": 2,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/nft_overlap.sh /home/user/netsim/evidence/captures/nft_overlap.pcap",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 60,
+          "pid": 3,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket;s=socket.socket();s.setsockopt(1,2,1);s.bind((\"10.30.0.10\",443));s.listen(8)\nwhile 1: s.accept()[0].close()",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 60,
+          "pid": 4,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 360,
+          "pid": 5,
+          "parent_pid": 1,
+          "command": "tcpdump -i fs -w /home/user/netsim/evidence/captures/nft_overlap.pcap -U -q tcp port 443",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 360,
+          "pid": 6,
+          "parent_pid": 1,
+          "command": "sleep 0.5",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 860,
+          "pid": 7,
+          "parent_pid": 1,
+          "command": "nft monitor trace",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 860,
+          "pid": 8,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1160,
+          "pid": 9,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket;s=socket.socket();s.settimeout(1.0)\ntry: s.connect((\"10.30.0.10\",443)); print(\"probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\")\nexcept socket.timeout: print(\"probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\")",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2210,
+          "pid": 10,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2510,
+          "pid": 11,
+          "parent_pid": 1,
+          "command": "nft -f -",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2560,
+          "pid": 12,
+          "parent_pid": 1,
+          "command": "nft monitor trace",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2560,
+          "pid": 13,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2870,
+          "pid": 14,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 3170,
+          "pid": 15,
+          "parent_pid": 1,
+          "command": "nft -f -",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 3220,
+          "pid": 16,
+          "parent_pid": 1,
+          "command": "nft monitor trace",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 3220,
+          "pid": 17,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 3520,
+          "pid": 18,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket;s=socket.socket();s.settimeout(1.0)\ntry: s.connect((\"10.30.0.10\",443)); print(\"probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\")\nexcept socket.timeout: print(\"probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\")",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 4520,
+          "pid": 19,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 4830,
+          "pid": 20,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        }
+      ],
+      "filesystem_checkpoints": [
+        {
+          "name": "before",
+          "at_ms": 0,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        },
+        {
+          "name": "after_settlement",
+          "at_ms": 5340,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        }
+      ],
+      "event_journal": [
+        {
+          "capture_order": 0,
+          "collection": "filesystem_checkpoints",
+          "index": 0
+        },
+        {
+          "capture_order": 1,
+          "collection": "process_samples",
+          "index": 0
+        },
+        {
+          "capture_order": 2,
+          "collection": "process_samples",
+          "index": 1
+        },
+        {
+          "capture_order": 3,
+          "collection": "process_samples",
+          "index": 2
+        },
+        {
+          "capture_order": 4,
+          "collection": "frames",
+          "index": 0
+        },
+        {
+          "capture_order": 5,
+          "collection": "frames",
+          "index": 1
+        },
+        {
+          "capture_order": 6,
+          "collection": "process_samples",
+          "index": 3
+        },
+        {
+          "capture_order": 7,
+          "collection": "process_samples",
+          "index": 4
+        },
+        {
+          "capture_order": 8,
+          "collection": "frames",
+          "index": 2
+        },
+        {
+          "capture_order": 9,
+          "collection": "process_samples",
+          "index": 5
+        },
+        {
+          "capture_order": 10,
+          "collection": "process_samples",
+          "index": 6
+        },
+        {
+          "capture_order": 11,
+          "collection": "process_samples",
+          "index": 7
+        },
+        {
+          "capture_order": 12,
+          "collection": "frames",
+          "index": 3
+        },
+        {
+          "capture_order": 13,
+          "collection": "process_samples",
+          "index": 8
+        },
+        {
+          "capture_order": 14,
+          "collection": "frames",
+          "index": 4
+        },
+        {
+          "capture_order": 15,
+          "collection": "frames",
+          "index": 5
+        },
+        {
+          "capture_order": 16,
+          "collection": "frames",
+          "index": 6
+        },
+        {
+          "capture_order": 17,
+          "collection": "frames",
+          "index": 7
+        },
+        {
+          "capture_order": 18,
+          "collection": "process_samples",
+          "index": 9
+        },
+        {
+          "capture_order": 19,
+          "collection": "frames",
+          "index": 8
+        },
+        {
+          "capture_order": 20,
+          "collection": "process_samples",
+          "index": 10
+        },
+        {
+          "capture_order": 21,
+          "collection": "process_samples",
+          "index": 11
+        },
+        {
+          "capture_order": 22,
+          "collection": "frames",
+          "index": 9
+        },
+        {
+          "capture_order": 23,
+          "collection": "process_samples",
+          "index": 12
+        },
+        {
+          "capture_order": 24,
+          "collection": "frames",
+          "index": 10
+        },
+        {
+          "capture_order": 25,
+          "collection": "frames",
+          "index": 11
+        },
+        {
+          "capture_order": 26,
+          "collection": "frames",
+          "index": 12
+        },
+        {
+          "capture_order": 27,
+          "collection": "frames",
+          "index": 13
+        },
+        {
+          "capture_order": 28,
+          "collection": "process_samples",
+          "index": 13
+        },
+        {
+          "capture_order": 29,
+          "collection": "frames",
+          "index": 14
+        },
+        {
+          "capture_order": 30,
+          "collection": "process_samples",
+          "index": 14
+        },
+        {
+          "capture_order": 31,
+          "collection": "process_samples",
+          "index": 15
+        },
+        {
+          "capture_order": 32,
+          "collection": "process_samples",
+          "index": 16
+        },
+        {
+          "capture_order": 33,
+          "collection": "frames",
+          "index": 15
+        },
+        {
+          "capture_order": 34,
+          "collection": "process_samples",
+          "index": 17
+        },
+        {
+          "capture_order": 35,
+          "collection": "frames",
+          "index": 16
+        },
+        {
+          "capture_order": 36,
+          "collection": "frames",
+          "index": 17
+        },
+        {
+          "capture_order": 37,
+          "collection": "frames",
+          "index": 18
+        },
+        {
+          "capture_order": 38,
+          "collection": "frames",
+          "index": 19
+        },
+        {
+          "capture_order": 39,
+          "collection": "process_samples",
+          "index": 18
+        },
+        {
+          "capture_order": 40,
+          "collection": "frames",
+          "index": 20
+        },
+        {
+          "capture_order": 41,
+          "collection": "lifecycle",
+          "index": 0
+        },
+        {
+          "capture_order": 42,
+          "collection": "lifecycle",
+          "index": 1
+        },
+        {
+          "capture_order": 43,
+          "collection": "filesystem_checkpoints",
+          "index": 1
+        },
+        {
+          "capture_order": 44,
+          "collection": "rendered_frames",
+          "index": 0
+        },
+        {
+          "capture_order": 45,
+          "collection": "rendered_frames",
+          "index": 1
+        },
+        {
+          "capture_order": 46,
+          "collection": "rendered_frames",
+          "index": 2
+        },
+        {
+          "capture_order": 47,
+          "collection": "rendered_frames",
+          "index": 3
+        },
+        {
+          "capture_order": 48,
+          "collection": "rendered_frames",
+          "index": 4
+        },
+        {
+          "capture_order": 49,
+          "collection": "rendered_frames",
+          "index": 5
+        },
+        {
+          "capture_order": 50,
+          "collection": "rendered_frames",
+          "index": 6
+        },
+        {
+          "capture_order": 51,
+          "collection": "rendered_frames",
+          "index": 7
+        },
+        {
+          "capture_order": 52,
+          "collection": "rendered_frames",
+          "index": 8
+        },
+        {
+          "capture_order": 53,
+          "collection": "rendered_frames",
+          "index": 9
+        },
+        {
+          "capture_order": 54,
+          "collection": "rendered_frames",
+          "index": 10
+        },
+        {
+          "capture_order": 55,
+          "collection": "rendered_frames",
+          "index": 11
+        },
+        {
+          "capture_order": 56,
+          "collection": "rendered_frames",
+          "index": 12
+        },
+        {
+          "capture_order": 57,
+          "collection": "rendered_frames",
+          "index": 13
+        },
+        {
+          "capture_order": 58,
+          "collection": "rendered_frames",
+          "index": 14
+        },
+        {
+          "capture_order": 59,
+          "collection": "rendered_frames",
+          "index": 15
+        },
+        {
+          "capture_order": 60,
+          "collection": "rendered_frames",
+          "index": 16
+        },
+        {
+          "capture_order": 61,
+          "collection": "rendered_frames",
+          "index": 17
+        },
+        {
+          "capture_order": 62,
+          "collection": "rendered_frames",
+          "index": 18
+        },
+        {
+          "capture_order": 63,
+          "collection": "rendered_frames",
+          "index": 19
+        },
+        {
+          "capture_order": 64,
+          "collection": "rendered_frames",
+          "index": 20
+        }
+      ],
+      "files_before": [],
+      "files_after": [],
+      "filesystem_effects": [],
+      "truncated": false,
+      "truncation_details": {
+        "raw_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 2081,
+          "retained_bytes": 2081,
+          "observed_frames": 21,
+          "retained_frames": 21
+        },
+        "rendered_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 36464,
+          "retained_bytes": 36464,
+          "observed_frames": 21,
+          "retained_frames": 21
+        },
+        "normalized_terminal": {
+          "budget_bytes": 1000000,
+          "retained_bytes": 2090,
+          "omitted_frames": 0
+        },
+        "filesystem_before": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "filesystem_after": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "process": {
+          "sample_limit": 1000,
+          "sampling_partial": false,
+          "retained_samples": 19,
+          "sample_limit_reached": false,
+          "sampling_failures": 0,
+          "first_sampling_failure": null,
+          "coverage": "sampled"
+        }
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "residual_unknowns": [
+        {
+          "scope": "process",
+          "reason": "Process trees are sampled and may omit short-lived descendants."
+        },
+        {
+          "scope": "process",
+          "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+        },
+        {
+          "scope": "environment",
+          "reason": "Inherited host environment variables are not recorded."
+        },
+        {
+          "scope": "network",
+          "reason": "Network activity is not observed by this capture."
+        },
+        {
+          "scope": "filesystem",
+          "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    "confidence": "observed",
+    "authority": "controlled-replay",
+    "environment": {
+      "id": "linux-x64",
+      "platform": "linux",
+      "architecture": "x64",
+      "isolation": "process"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "relationship_coverage": null,
+    "locations": [],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_82b224d46241ec55c301ed27e637842b59c815209a9e3ddc314c313348167ca7",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "unknown",
+          "reason": "withheld-by-caller"
+        },
+        "name": null,
+        "local_path": null
+      },
+      "provider": {
+        "id": "rea-process",
+        "name": "REA process capture",
+        "version": "3"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.process-capture",
+      "operation": "capture_process_scenario",
+      "parameters": {
+        "executable_name": "sh",
+        "argument_count": 2,
+        "event_count": 0,
+        "filesystem_observation_path_count": 0,
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": true,
+          "time_bucket_ms": 10,
+          "patterns": []
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "manifest": {
+          "rea_version": "7.1.0",
+          "provider_version": "3",
+          "platform": "linux",
+          "architecture": "x64",
+          "pty_backend": "node-pty",
+          "started_at": "2026-12-12T01:35:55.493Z",
+          "completed_at": "2026-12-12T01:36:00.833Z",
+          "scenario": {
+            "executable": "/bin/sh",
+            "arguments": [
+              "/home/user/netsim/study/scenarios/nft_overlap.sh",
+              "/home/user/netsim/evidence/captures/nft_overlap.pcap"
+            ],
+            "working_directory": "/home/user/netsim/study/scenarios",
+            "environment": {},
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 60000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": true,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+          },
+          "comparison_contract": {
+            "working_directory": "/home/user/netsim/study/scenarios",
+            "environment": {},
+            "ambient_environment": "unknown",
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 60000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": true,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "terminal_observation_version": "deferred-rendered-journal-v1",
+            "pid_normalization_version": "sampled-identifiers-v2",
+            "port_normalization_version": "contextual-endpoints-v3",
+            "rendered_line_format": "trailing-spaces-trimmed-v1"
+          },
+          "full_scenario_sha256": "3561a484a034db895829f456db98410c1f5326f895122e8d9c7332657ca68b80",
+          "comparison_contract_sha256": "597c5eee513f09b9aa57eb53b929fd259fbe8f71a63fa511a39771a8b07b4f7a",
+          "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_identity": {
+            "state": "path_metadata_unchanged",
+            "reason": null
+          },
+          "root_process": {
+            "state": "withheld-by-caller"
+          },
+          "normalization_sha256": "5c58aa1aa890197f15f9c59ef755d01120e6e07f356fa1ef2f20787e63b6fa87"
+        },
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": true,
+          "time_bucket_ms": 10,
+          "patterns": []
+        },
+        "frames": [
+          {
+            "sequence": 0,
+            "at_ms": 350,
+            "data": "== nft --version\r\n"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 350,
+            "data": "nftables v1.0.9 (Old Doc Yak #3)\r\n"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 860,
+            "data": "== scenario: deny-first\r\n"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 2180,
+            "data": "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n",
+            "raw_data": "probe 10.10.0.25 -> 10.30.0.10:443 = TIMEOUT\r\n"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 2490,
+            "data": "-- ruleset with counters\r\n"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 2490,
+            "data": "   table inet t {\r\n   \tchain forward { # handle 2\r\n   \t\ttype filter hook forward priority filter; policy drop;\r\n   \t\tct state established,related accept # handle 4\r\n   \t\tip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \t\tip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \t}\r\n   }\r\n"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 2490,
+            "data": "-- trace (first verdict lines)\r\n"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 2490,
+            "data": "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n"
+          },
+          {
+            "sequence": 8,
+            "at_ms": 2520,
+            "data": "== scenario: allow-first\r\n"
+          },
+          {
+            "sequence": 9,
+            "at_ms": 2840,
+            "data": "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n",
+            "raw_data": "probe 10.10.0.25 -> 10.30.0.10:443 = CONNECTED\r\n"
+          },
+          {
+            "sequence": 10,
+            "at_ms": 3150,
+            "data": "-- ruleset with counters\r\n"
+          },
+          {
+            "sequence": 11,
+            "at_ms": 3150,
+            "data": "   table inet t {\r\n   \tchain forward { # handle 2\r\n   \t\ttype filter hook forward priority filter; policy drop;\r\n   \t\tct state established,related accept # handle 4\r\n   \t\tip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \t\tip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \t}\r\n   }\r\n"
+          },
+          {
+            "sequence": 12,
+            "at_ms": 3150,
+            "data": "-- trace (first verdict lines)\r\n"
+          },
+          {
+            "sequence": 13,
+            "at_ms": 3160,
+            "data": "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n"
+          },
+          {
+            "sequence": 14,
+            "at_ms": 3170,
+            "data": "== scenario: neither\r\n"
+          },
+          {
+            "sequence": 15,
+            "at_ms": 4500,
+            "data": "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n",
+            "raw_data": "probe 10.10.0.25 -> 10.30.0.10:443 = TIMEOUT\r\n"
+          },
+          {
+            "sequence": 16,
+            "at_ms": 4810,
+            "data": "-- ruleset with counters\r\n"
+          },
+          {
+            "sequence": 17,
+            "at_ms": 4810,
+            "data": "   table inet t {\r\n   \tchain forward { # handle 2\r\n   \t\ttype filter hook forward priority filter; policy drop;\r\n   \t\tct state established,related accept # handle 4\r\n   \t}\r\n   }\r\n"
+          },
+          {
+            "sequence": 18,
+            "at_ms": 4810,
+            "data": "-- trace (first verdict lines)\r\n"
+          },
+          {
+            "sequence": 19,
+            "at_ms": 4820,
+            "data": "   trace id 2e173344 inet t forward policy drop \r\n   trace id f3e1c574 inet t forward policy drop \r\n"
+          },
+          {
+            "sequence": 20,
+            "at_ms": 5150,
+            "data": "== pcap written: /home/user/netsim/evidence/captures/nft_overlap.pcap\r\n"
+          }
+        ],
+        "rendered_frames": [
+          {
+            "sequence": 0,
+            "at_ms": 350,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 1,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\u001b[1B\u001b[16D"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 350,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 2,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\u001b[1B\u001b[32D"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 860,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 3,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\u001b[1B\u001b[23D"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 2180,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 4,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\u001b[1B\u001b[44D"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 2490,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 5,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\u001b[1B\u001b[24D"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 2490,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 15,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+              "road-deny\" # handle 5",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+              "        }",
+              "   }",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\u001b[1B\u001b[4D"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 2490,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 16,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+              "road-deny\" # handle 5",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\u001b[1B\u001b[30D"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 2490,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 18,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+              "road-deny\" # handle 5",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+              " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\u001b[1B\u001b[49D"
+          },
+          {
+            "sequence": 8,
+            "at_ms": 2520,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 19,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+              "road-deny\" # handle 5",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+              " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+              "== scenario: allow-first",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\u001b[1B\u001b[24D"
+          },
+          {
+            "sequence": 9,
+            "at_ms": 2840,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 20,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+              "road-deny\" # handle 5",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+              " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+              "== scenario: allow-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\u001b[1B\u001b[46D"
+          },
+          {
+            "sequence": 10,
+            "at_ms": 3150,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 21,
+            "active_buffer": "normal",
+            "lines": [
+              "== nft --version",
+              "nftables v1.0.9 (Old Doc Yak #3)",
+              "== scenario: deny-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+              "road-deny\" # handle 5",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+              " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+              "== scenario: allow-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+              "-- ruleset with counters",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\u001b[1B\u001b[24D"
+          },
+          {
+            "sequence": 11,
+            "at_ms": 3150,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "                ct state established,related accept # handle 4",
+              "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+              "road-deny\" # handle 5",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+              " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+              "== scenario: allow-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+              "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n"
+          },
+          {
+            "sequence": 12,
+            "at_ms": 3150,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "                ip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"b",
+              "road-deny\" # handle 5",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 0 bytes 0 accept comment \"staff-allow\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+              " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+              "== scenario: allow-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+              "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n"
+          },
+          {
+            "sequence": 13,
+            "at_ms": 3160,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0",
+              " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+              "== scenario: allow-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+              "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+              "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+              "ct accept)",
+              "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n"
+          },
+          {
+            "sequence": 14,
+            "at_ms": 3170,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              " bytes 0 drop comment \"broad-deny\" (verdict drop)",
+              "== scenario: allow-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+              "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+              "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+              "ct accept)",
+              "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "== scenario: neither",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\n"
+          },
+          {
+            "sequence": 15,
+            "at_ms": 4500,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "== scenario: allow-first",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+              "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+              "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+              "ct accept)",
+              "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "== scenario: neither",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n"
+          },
+          {
+            "sequence": 16,
+            "at_ms": 4810,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+              "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+              "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+              "ct accept)",
+              "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "== scenario: neither",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n"
+          },
+          {
+            "sequence": 17,
+            "at_ms": 4810,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "                ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counte",
+              "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+              "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+              "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+              "ct accept)",
+              "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "== scenario: neither",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "        }",
+              "   }",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[5C}\r\n   }\r\n"
+          },
+          {
+            "sequence": 18,
+            "at_ms": 4810,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "r packets 1 bytes 60 accept comment \"staff-allow\" # handle 5",
+              "                ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"br",
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+              "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+              "ct accept)",
+              "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "== scenario: neither",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n"
+          },
+          {
+            "sequence": 19,
+            "at_ms": 4820,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "oad-deny\" # handle 6",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+              "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+              "ct accept)",
+              "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "== scenario: neither",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 2e173344 inet t forward policy drop",
+              "   trace id f3e1c574 inet t forward policy drop",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 2e173344 inet t forward policy drop \r\n   trace id f3e1c574 inet t forward policy drop \r\n"
+          },
+          {
+            "sequence": 20,
+            "at_ms": 5150,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.",
+              "0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdi",
+              "ct accept)",
+              "   trace id ede2a720 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "   trace id 3faebe94 inet t forward rule ct state established,related accept (ve",
+              "rdict accept)",
+              "== scenario: neither",
+              "probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT",
+              "-- ruleset with counters",
+              "   table inet t {",
+              "        chain forward { # handle 2",
+              "                type filter hook forward priority filter; policy drop;",
+              "                ct state established,related accept # handle 4",
+              "        }",
+              "   }",
+              "-- trace (first verdict lines)",
+              "   trace id 2e173344 inet t forward policy drop",
+              "   trace id f3e1c574 inet t forward policy drop",
+              "== pcap written: /home/user/netsim/evidence/captures/nft_overlap.pcap",
+              ""
+            ],
+            "serialized_state": "== nft --version\r\nnftables v1.0.9 (Old Doc Yak #3)\r\n== scenario: deny-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 1 bytes 60 drop comment \"broad-deny\" # handle 5\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id aea7e83a inet t forward rule ip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" (verdict drop)\r\n== scenario: allow-first\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[13Cip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 1 bytes 60 accept comment \"staff-allow\" # handle 5\r\n   \u001b[13Cip daddr 10.30.0.0/28 counter packets 0 bytes 0 drop comment \"broad-deny\" # handle 6\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 3faebe94 inet t forward rule ip saddr 10.10.0.0/24 ip daddr 10.30.0.0/28 tcp dport 443 counter packets 0 bytes 0 accept comment \"staff-allow\" (verdict accept)\r\n   trace id ede2a720 inet t forward rule ct state established,related accept (verdict accept)\r\n   trace id 3faebe94 inet t forward rule ct state established,related accept (verdict accept)\r\n== scenario: neither\r\nprobe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\r\n-- ruleset with counters\r\n   table inet t {\r\n   \u001b[5Cchain forward { # handle 2\r\n   \u001b[13Ctype filter hook forward priority filter; policy drop;\r\n   \u001b[13Cct state established,related accept # handle 4\r\n   \u001b[5C}\r\n   }\r\n-- trace (first verdict lines)\r\n   trace id 2e173344 inet t forward policy drop \r\n   trace id f3e1c574 inet t forward policy drop \r\n== pcap written: /home/user/netsim/evidence/captures/nft_overlap.pcap\r\n"
+          }
+        ],
+        "interaction_events": [],
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "settlement": {
+          "state": "quiesced",
+          "elapsed_ms": 97,
+          "cleanup_outcome": "not_required"
+        },
+        "process_samples": [
+          {
+            "at_ms": 20,
+            "pid": 1,
+            "parent_pid": 2,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/nft_overlap.sh /home/user/netsim/evidence/captures/nft_overlap.pcap",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 60,
+            "pid": 3,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket;s=socket.socket();s.setsockopt(1,2,1);s.bind((\"10.30.0.10\",443));s.listen(8)\nwhile 1: s.accept()[0].close()",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 60,
+            "pid": 4,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 360,
+            "pid": 5,
+            "parent_pid": 1,
+            "command": "tcpdump -i fs -w /home/user/netsim/evidence/captures/nft_overlap.pcap -U -q tcp port 443",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 360,
+            "pid": 6,
+            "parent_pid": 1,
+            "command": "sleep 0.5",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 860,
+            "pid": 7,
+            "parent_pid": 1,
+            "command": "nft monitor trace",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 860,
+            "pid": 8,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1160,
+            "pid": 9,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket;s=socket.socket();s.settimeout(1.0)\ntry: s.connect((\"10.30.0.10\",443)); print(\"probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\")\nexcept socket.timeout: print(\"probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\")",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2210,
+            "pid": 10,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2510,
+            "pid": 11,
+            "parent_pid": 1,
+            "command": "nft -f -",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2560,
+            "pid": 12,
+            "parent_pid": 1,
+            "command": "nft monitor trace",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2560,
+            "pid": 13,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2870,
+            "pid": 14,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 3170,
+            "pid": 15,
+            "parent_pid": 1,
+            "command": "nft -f -",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 3220,
+            "pid": 16,
+            "parent_pid": 1,
+            "command": "nft monitor trace",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 3220,
+            "pid": 17,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 3520,
+            "pid": 18,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket;s=socket.socket();s.settimeout(1.0)\ntry: s.connect((\"10.30.0.10\",443)); print(\"probe 10.10.0.25 -> 10.30.0.10:<port> = CONNECTED\")\nexcept socket.timeout: print(\"probe 10.10.0.25 -> 10.30.0.10:<port> = TIMEOUT\")",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 4520,
+            "pid": 19,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 4830,
+            "pid": 20,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          }
+        ],
+        "filesystem_checkpoints": [
+          {
+            "name": "before",
+            "at_ms": 0,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          },
+          {
+            "name": "after_settlement",
+            "at_ms": 5340,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          }
+        ],
+        "event_journal": [
+          {
+            "capture_order": 0,
+            "collection": "filesystem_checkpoints",
+            "index": 0
+          },
+          {
+            "capture_order": 1,
+            "collection": "process_samples",
+            "index": 0
+          },
+          {
+            "capture_order": 2,
+            "collection": "process_samples",
+            "index": 1
+          },
+          {
+            "capture_order": 3,
+            "collection": "process_samples",
+            "index": 2
+          },
+          {
+            "capture_order": 4,
+            "collection": "frames",
+            "index": 0
+          },
+          {
+            "capture_order": 5,
+            "collection": "frames",
+            "index": 1
+          },
+          {
+            "capture_order": 6,
+            "collection": "process_samples",
+            "index": 3
+          },
+          {
+            "capture_order": 7,
+            "collection": "process_samples",
+            "index": 4
+          },
+          {
+            "capture_order": 8,
+            "collection": "frames",
+            "index": 2
+          },
+          {
+            "capture_order": 9,
+            "collection": "process_samples",
+            "index": 5
+          },
+          {
+            "capture_order": 10,
+            "collection": "process_samples",
+            "index": 6
+          },
+          {
+            "capture_order": 11,
+            "collection": "process_samples",
+            "index": 7
+          },
+          {
+            "capture_order": 12,
+            "collection": "frames",
+            "index": 3
+          },
+          {
+            "capture_order": 13,
+            "collection": "process_samples",
+            "index": 8
+          },
+          {
+            "capture_order": 14,
+            "collection": "frames",
+            "index": 4
+          },
+          {
+            "capture_order": 15,
+            "collection": "frames",
+            "index": 5
+          },
+          {
+            "capture_order": 16,
+            "collection": "frames",
+            "index": 6
+          },
+          {
+            "capture_order": 17,
+            "collection": "frames",
+            "index": 7
+          },
+          {
+            "capture_order": 18,
+            "collection": "process_samples",
+            "index": 9
+          },
+          {
+            "capture_order": 19,
+            "collection": "frames",
+            "index": 8
+          },
+          {
+            "capture_order": 20,
+            "collection": "process_samples",
+            "index": 10
+          },
+          {
+            "capture_order": 21,
+            "collection": "process_samples",
+            "index": 11
+          },
+          {
+            "capture_order": 22,
+            "collection": "frames",
+            "index": 9
+          },
+          {
+            "capture_order": 23,
+            "collection": "process_samples",
+            "index": 12
+          },
+          {
+            "capture_order": 24,
+            "collection": "frames",
+            "index": 10
+          },
+          {
+            "capture_order": 25,
+            "collection": "frames",
+            "index": 11
+          },
+          {
+            "capture_order": 26,
+            "collection": "frames",
+            "index": 12
+          },
+          {
+            "capture_order": 27,
+            "collection": "frames",
+            "index": 13
+          },
+          {
+            "capture_order": 28,
+            "collection": "process_samples",
+            "index": 13
+          },
+          {
+            "capture_order": 29,
+            "collection": "frames",
+            "index": 14
+          },
+          {
+            "capture_order": 30,
+            "collection": "process_samples",
+            "index": 14
+          },
+          {
+            "capture_order": 31,
+            "collection": "process_samples",
+            "index": 15
+          },
+          {
+            "capture_order": 32,
+            "collection": "process_samples",
+            "index": 16
+          },
+          {
+            "capture_order": 33,
+            "collection": "frames",
+            "index": 15
+          },
+          {
+            "capture_order": 34,
+            "collection": "process_samples",
+            "index": 17
+          },
+          {
+            "capture_order": 35,
+            "collection": "frames",
+            "index": 16
+          },
+          {
+            "capture_order": 36,
+            "collection": "frames",
+            "index": 17
+          },
+          {
+            "capture_order": 37,
+            "collection": "frames",
+            "index": 18
+          },
+          {
+            "capture_order": 38,
+            "collection": "frames",
+            "index": 19
+          },
+          {
+            "capture_order": 39,
+            "collection": "process_samples",
+            "index": 18
+          },
+          {
+            "capture_order": 40,
+            "collection": "frames",
+            "index": 20
+          },
+          {
+            "capture_order": 41,
+            "collection": "lifecycle",
+            "index": 0
+          },
+          {
+            "capture_order": 42,
+            "collection": "lifecycle",
+            "index": 1
+          },
+          {
+            "capture_order": 43,
+            "collection": "filesystem_checkpoints",
+            "index": 1
+          },
+          {
+            "capture_order": 44,
+            "collection": "rendered_frames",
+            "index": 0
+          },
+          {
+            "capture_order": 45,
+            "collection": "rendered_frames",
+            "index": 1
+          },
+          {
+            "capture_order": 46,
+            "collection": "rendered_frames",
+            "index": 2
+          },
+          {
+            "capture_order": 47,
+            "collection": "rendered_frames",
+            "index": 3
+          },
+          {
+            "capture_order": 48,
+            "collection": "rendered_frames",
+            "index": 4
+          },
+          {
+            "capture_order": 49,
+            "collection": "rendered_frames",
+            "index": 5
+          },
+          {
+            "capture_order": 50,
+            "collection": "rendered_frames",
+            "index": 6
+          },
+          {
+            "capture_order": 51,
+            "collection": "rendered_frames",
+            "index": 7
+          },
+          {
+            "capture_order": 52,
+            "collection": "rendered_frames",
+            "index": 8
+          },
+          {
+            "capture_order": 53,
+            "collection": "rendered_frames",
+            "index": 9
+          },
+          {
+            "capture_order": 54,
+            "collection": "rendered_frames",
+            "index": 10
+          },
+          {
+            "capture_order": 55,
+            "collection": "rendered_frames",
+            "index": 11
+          },
+          {
+            "capture_order": 56,
+            "collection": "rendered_frames",
+            "index": 12
+          },
+          {
+            "capture_order": 57,
+            "collection": "rendered_frames",
+            "index": 13
+          },
+          {
+            "capture_order": 58,
+            "collection": "rendered_frames",
+            "index": 14
+          },
+          {
+            "capture_order": 59,
+            "collection": "rendered_frames",
+            "index": 15
+          },
+          {
+            "capture_order": 60,
+            "collection": "rendered_frames",
+            "index": 16
+          },
+          {
+            "capture_order": 61,
+            "collection": "rendered_frames",
+            "index": 17
+          },
+          {
+            "capture_order": 62,
+            "collection": "rendered_frames",
+            "index": 18
+          },
+          {
+            "capture_order": 63,
+            "collection": "rendered_frames",
+            "index": 19
+          },
+          {
+            "capture_order": 64,
+            "collection": "rendered_frames",
+            "index": 20
+          }
+        ],
+        "files_before": [],
+        "files_after": [],
+        "filesystem_effects": [],
+        "truncated": false,
+        "truncation_details": {
+          "raw_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 2081,
+            "retained_bytes": 2081,
+            "observed_frames": 21,
+            "retained_frames": 21
+          },
+          "rendered_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 36464,
+            "retained_bytes": 36464,
+            "observed_frames": 21,
+            "retained_frames": 21
+          },
+          "normalized_terminal": {
+            "budget_bytes": 1000000,
+            "retained_bytes": 2090,
+            "omitted_frames": 0
+          },
+          "filesystem_before": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "filesystem_after": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "process": {
+            "sample_limit": 1000,
+            "sampling_partial": false,
+            "retained_samples": 19,
+            "sample_limit_reached": false,
+            "sampling_failures": 0,
+            "first_sampling_failure": null,
+            "coverage": "sampled"
+          }
+        },
+        "limitations": [
+          "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+          "Process trees are sampled and may omit short-lived descendants.",
+          "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+          "Filesystem observations are before/after snapshots, not syscall traces.",
+          "Inherited host environment variables are not recorded and may affect results.",
+          "No filesystem observation paths were selected; filesystem effects remain unknown."
+        ],
+        "residual_unknowns": [
+          {
+            "scope": "process",
+            "reason": "Process trees are sampled and may omit short-lived descendants."
+          },
+          {
+            "scope": "process",
+            "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+          },
+          {
+            "scope": "environment",
+            "reason": "Inherited host environment variables are not recorded."
+          },
+          {
+            "scope": "network",
+            "reason": "Network activity is not observed by this capture."
+          },
+          {
+            "scope": "filesystem",
+            "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+          }
+        ],
+        "cleanup": {
+          "owned_process_group": "verified",
+          "temporary_root": "removed"
+        }
+      },
+      "confidence": "observed",
+      "authority": "controlled-replay",
+      "environment": {
+        "id": "linux-x64",
+        "platform": "linux",
+        "architecture": "x64",
+        "isolation": "process"
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  ]
+}

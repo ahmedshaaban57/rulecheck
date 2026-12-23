@@ -1,0 +1,8 @@
+! $Id:$
+! $Date:$
+! $Revision:$
+no ip access-list extended VPNEXCL
+ip access-list extended VPNEXCL
+ remark $Id:$
+
+exit

@@ -1,0 +1,12 @@
+networks:
+  GUESTS:
+    values:
+      - address: 10.20.0.0/24
+      - address: 2001:db8:20::/64
+  INTERNAL:
+    values:
+      - address: 10.0.0.0/8
+      - address: 2001:db8::/32
+  V6ONLY:
+    values:
+      - address: 2001:db8:30::/64

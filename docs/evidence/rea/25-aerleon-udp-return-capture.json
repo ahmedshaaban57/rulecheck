@@ -1,0 +1,2095 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T19:38:19+00:00"
+  },
+  "request": {
+    "tool": "capture_process_scenario",
+    "arguments": {
+      "executable": "/bin/sh",
+      "arguments": [
+        "/home/user/netsim/study/scenarios/aerleon_udp_return.sh"
+      ],
+      "working_directory": "/home/user/netsim",
+      "timeout_ms": 120000,
+      "normalization": {
+        "ports": false
+      }
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_29bc6e4cad5bf099b65394e9ee001b42d0b1ae8f2e7f6067b3fa52e4b67dac9c",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "unknown",
+        "reason": "withheld-by-caller"
+      },
+      "name": null,
+      "local_path": null
+    },
+    "provider": {
+      "id": "rea-process",
+      "name": "REA process capture",
+      "version": "3"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.process-capture",
+    "operation": "capture_process_scenario",
+    "parameters": {
+      "executable_name": "sh",
+      "argument_count": 1,
+      "event_count": 0,
+      "filesystem_observation_path_count": 0,
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": []
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "manifest": {
+        "rea_version": "7.1.0",
+        "provider_version": "3",
+        "platform": "linux",
+        "architecture": "x64",
+        "pty_backend": "node-pty",
+        "started_at": "2026-12-12T19:38:22.860Z",
+        "completed_at": "2026-12-12T19:38:25.896Z",
+        "scenario": {
+          "executable": "/bin/sh",
+          "arguments": [
+            "/home/user/netsim/study/scenarios/aerleon_udp_return.sh"
+          ],
+          "working_directory": "/home/user/netsim",
+          "environment": {},
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 120000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+        },
+        "comparison_contract": {
+          "working_directory": "/home/user/netsim",
+          "environment": {},
+          "ambient_environment": "unknown",
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 120000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "terminal_observation_version": "deferred-rendered-journal-v1",
+          "pid_normalization_version": "sampled-identifiers-v2",
+          "rendered_line_format": "trailing-spaces-trimmed-v1"
+        },
+        "full_scenario_sha256": "f83f7ea7a7bff70787e1168f90df6f57c3e4c49e6d38257ca63e07a02ede6359",
+        "comparison_contract_sha256": "e7e7f34a60abf61224722c19180f44567ebb9b8304f483bd7bc2aba12eaa435e",
+        "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_identity": {
+          "state": "path_metadata_unchanged",
+          "reason": null
+        },
+        "root_process": {
+          "state": "withheld-by-caller"
+        },
+        "normalization_sha256": "a5ccb2837bee7e53d19531007356227829deab9c3960991ae0a4bc86b0727a59"
+      },
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": []
+      },
+      "frames": [
+        {
+          "sequence": 0,
+          "at_ms": 830,
+          "data": "== aerleon version: Version: 1.18.0\r\n"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 2220,
+          "data": "== iptables, return term tcp-established only\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeout; 1 UDP datagram(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 2570,
+          "data": "== iptables, plus udp term with option established\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 2860,
+          "data": "== nftables, return term tcp-established only\r\n   stateful lines: ['ct state established,related accept']\r\n   dns lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.2/32 udp dport 53 ct state new accept']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n"
+        }
+      ],
+      "rendered_frames": [
+        {
+          "sequence": 0,
+          "at_ms": 830,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 1,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version: Version: 1.18.0",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version: Version: 1.18.0\u001b[1B\u001b[35D"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 2220,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 13,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version: Version: 1.18.0",
+            "== iptables, return term tcp-established only",
+            "   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELAT",
+            "ED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -",
+            "d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-",
+            "guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state",
+            "NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 1",
+            "0.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+            "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeo",
+            "ut; 1 UDP datagram(s) reached the destination, so the request was forwarded but",
+            "the reply was blocked (return traffic not permitted))",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version: Version: 1.18.0\r\n== iptables, return term tcp-established only\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeout; 1 UDP datagram(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\u001b[1B\u001b[53D"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 2570,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELAT",
+            "ED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -",
+            "d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-",
+            "guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state",
+            "NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 1",
+            "0.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+            "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeo",
+            "ut; 1 UDP datagram(s) reached the destination, so the request was forwarded but",
+            "the reply was blocked (return traffic not permitted))",
+            "== iptables, plus udp term with option established",
+            "   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELAT",
+            "ED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATE",
+            "D -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d",
+            " 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-g",
+            "uests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state N",
+            "EW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10",
+            ".10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+            "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: conn",
+            "ected)",
+            ""
+          ],
+          "serialized_state": "== aerleon version: Version: 1.18.0\r\n== iptables, return term tcp-established only\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeout; 1 UDP datagram(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== iptables, plus udp term with option established\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 2860,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+            "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeo",
+            "ut; 1 UDP datagram(s) reached the destination, so the request was forwarded but",
+            "the reply was blocked (return traffic not permitted))",
+            "== iptables, plus udp term with option established",
+            "   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELAT",
+            "ED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATE",
+            "D -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d",
+            " 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-g",
+            "uests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state N",
+            "EW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10",
+            ".10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+            "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+            "   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: conn",
+            "ected)",
+            "== nftables, return term tcp-established only",
+            "   stateful lines: ['ct state established,related accept']",
+            "   dns lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.2/32 udp dport 53 ct stat",
+            "e new accept']",
+            "   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: conn",
+            "ected)",
+            ""
+          ],
+          "serialized_state": "== aerleon version: Version: 1.18.0\r\n== iptables, return term tcp-established only\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeout; 1 UDP datagram(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== iptables, plus udp term with option established\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n== nftables, return term tcp-established only\r\n   stateful lines: ['ct state established,related accept']\r\n   dns lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.2/32 udp dport 53 ct state new accept']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n"
+        }
+      ],
+      "interaction_events": [],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 108,
+        "cleanup_outcome": "not_required"
+      },
+      "process_samples": [
+        {
+          "at_ms": 20,
+          "pid": 1,
+          "parent_pid": 2,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_udp_return.sh",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 20,
+          "pid": 3,
+          "parent_pid": 1,
+          "command": "python3 - /tmp/tmp.4yqbg68q2r",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 60,
+          "pid": 4,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 5,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 6,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 7,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 8,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 9,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 10,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 11,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 12,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 13,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 14,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 210,
+          "pid": 15,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 320,
+          "pid": 16,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 17,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 18,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 19,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 20,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 21,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 22,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 23,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 24,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 25,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 26,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 27,
+          "parent_pid": 16,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 620,
+          "pid": 28,
+          "parent_pid": 1,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_udp_return.sh",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 620,
+          "pid": 29,
+          "parent_pid": 28,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/pip show aerleon",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 620,
+          "pid": 30,
+          "parent_pid": 28,
+          "command": "grep ^Version",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 870,
+          "pid": 31,
+          "parent_pid": 1,
+          "command": "python3 - /tmp/tmp.4yqbg68q2r",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 920,
+          "pid": 32,
+          "parent_pid": 31,
+          "command": "ip netns exec netsim-08f0b8-fw ip link set fd up",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 970,
+          "pid": 33,
+          "parent_pid": 31,
+          "command": "iptables -F FORWARD",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1070,
+          "pid": 34,
+          "parent_pid": 31,
+          "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.bind((sys.argv[1], int(sys.argv[2]))); print(\"ready\", flush=True)\nwhile True:\n    data, peer = s.recvfrom(2048); s.sendto(data, peer)\n 10.30.0.2 53",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1120,
+          "pid": 35,
+          "parent_pid": 31,
+          "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(float(sys.argv[4]))\ns.bind((sys.argv[1], 0))\ntry:\n    s.sendto(b\"netsim-probe\", (sys.argv[2], int(sys.argv[3])))\n    s.recvfrom(2048); print(\"connected\")\nexcept socket.timeout:\n    print(\"timeout\")\nexcept OSError as e:\n    print(\"error:\" + (e.strerror or str(e)))\n 10.10.0.25 10.30.0.2 53 1.0",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2220,
+          "pid": 36,
+          "parent_pid": 31,
+          "command": "ip netns add netsim-225e1f-fw",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2420,
+          "pid": 37,
+          "parent_pid": 31,
+          "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.bind((sys.argv[1], int(sys.argv[2]))); print(\"ready\", flush=True)\nwhile True:\n    data, peer = s.recvfrom(2048); s.sendto(data, peer)\n 10.30.0.2 53",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2520,
+          "pid": 38,
+          "parent_pid": 31,
+          "command": "ip netns exec netsim-225e1f-dst cat /proc/net/snmp",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2670,
+          "pid": 39,
+          "parent_pid": 31,
+          "command": "ip route add 10.10.0.25/32 via 169.254.1.2",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2720,
+          "pid": 40,
+          "parent_pid": 31,
+          "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.bind((sys.argv[1], int(sys.argv[2]))); print(\"ready\", flush=True)\nwhile True:\n    data, peer = s.recvfrom(2048); s.sendto(data, peer)\n 10.30.0.2 53",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2720,
+          "pid": 41,
+          "parent_pid": 31,
+          "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(float(sys.argv[4]))\ns.bind((sys.argv[1], 0))\ntry:\n    s.sendto(b\"netsim-probe\", (sys.argv[2], int(sys.argv[3])))\n    s.recvfrom(2048); print(\"connected\")\nexcept socket.timeout:\n    print(\"timeout\")\nexcept OSError as e:\n    print(\"error:\" + (e.strerror or str(e)))\n 10.10.0.25 10.30.0.2 53 1.0",
+          "process_group_id": 1,
+          "session_id": 1
+        }
+      ],
+      "filesystem_checkpoints": [
+        {
+          "name": "before",
+          "at_ms": 0,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        },
+        {
+          "name": "after_settlement",
+          "at_ms": 3036,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        }
+      ],
+      "event_journal": [
+        {
+          "capture_order": 0,
+          "collection": "filesystem_checkpoints",
+          "index": 0
+        },
+        {
+          "capture_order": 1,
+          "collection": "process_samples",
+          "index": 0
+        },
+        {
+          "capture_order": 2,
+          "collection": "process_samples",
+          "index": 1
+        },
+        {
+          "capture_order": 3,
+          "collection": "process_samples",
+          "index": 2
+        },
+        {
+          "capture_order": 4,
+          "collection": "process_samples",
+          "index": 3
+        },
+        {
+          "capture_order": 5,
+          "collection": "process_samples",
+          "index": 4
+        },
+        {
+          "capture_order": 6,
+          "collection": "process_samples",
+          "index": 5
+        },
+        {
+          "capture_order": 7,
+          "collection": "process_samples",
+          "index": 6
+        },
+        {
+          "capture_order": 8,
+          "collection": "process_samples",
+          "index": 7
+        },
+        {
+          "capture_order": 9,
+          "collection": "process_samples",
+          "index": 8
+        },
+        {
+          "capture_order": 10,
+          "collection": "process_samples",
+          "index": 9
+        },
+        {
+          "capture_order": 11,
+          "collection": "process_samples",
+          "index": 10
+        },
+        {
+          "capture_order": 12,
+          "collection": "process_samples",
+          "index": 11
+        },
+        {
+          "capture_order": 13,
+          "collection": "process_samples",
+          "index": 12
+        },
+        {
+          "capture_order": 14,
+          "collection": "process_samples",
+          "index": 13
+        },
+        {
+          "capture_order": 15,
+          "collection": "process_samples",
+          "index": 14
+        },
+        {
+          "capture_order": 16,
+          "collection": "process_samples",
+          "index": 15
+        },
+        {
+          "capture_order": 17,
+          "collection": "process_samples",
+          "index": 16
+        },
+        {
+          "capture_order": 18,
+          "collection": "process_samples",
+          "index": 17
+        },
+        {
+          "capture_order": 19,
+          "collection": "process_samples",
+          "index": 18
+        },
+        {
+          "capture_order": 20,
+          "collection": "process_samples",
+          "index": 19
+        },
+        {
+          "capture_order": 21,
+          "collection": "process_samples",
+          "index": 20
+        },
+        {
+          "capture_order": 22,
+          "collection": "process_samples",
+          "index": 21
+        },
+        {
+          "capture_order": 23,
+          "collection": "process_samples",
+          "index": 22
+        },
+        {
+          "capture_order": 24,
+          "collection": "process_samples",
+          "index": 23
+        },
+        {
+          "capture_order": 25,
+          "collection": "process_samples",
+          "index": 24
+        },
+        {
+          "capture_order": 26,
+          "collection": "process_samples",
+          "index": 25
+        },
+        {
+          "capture_order": 27,
+          "collection": "process_samples",
+          "index": 26
+        },
+        {
+          "capture_order": 28,
+          "collection": "process_samples",
+          "index": 27
+        },
+        {
+          "capture_order": 29,
+          "collection": "process_samples",
+          "index": 28
+        },
+        {
+          "capture_order": 30,
+          "collection": "frames",
+          "index": 0
+        },
+        {
+          "capture_order": 31,
+          "collection": "process_samples",
+          "index": 29
+        },
+        {
+          "capture_order": 32,
+          "collection": "process_samples",
+          "index": 30
+        },
+        {
+          "capture_order": 33,
+          "collection": "process_samples",
+          "index": 31
+        },
+        {
+          "capture_order": 34,
+          "collection": "process_samples",
+          "index": 32
+        },
+        {
+          "capture_order": 35,
+          "collection": "process_samples",
+          "index": 33
+        },
+        {
+          "capture_order": 36,
+          "collection": "frames",
+          "index": 1
+        },
+        {
+          "capture_order": 37,
+          "collection": "process_samples",
+          "index": 34
+        },
+        {
+          "capture_order": 38,
+          "collection": "process_samples",
+          "index": 35
+        },
+        {
+          "capture_order": 39,
+          "collection": "process_samples",
+          "index": 36
+        },
+        {
+          "capture_order": 40,
+          "collection": "frames",
+          "index": 2
+        },
+        {
+          "capture_order": 41,
+          "collection": "process_samples",
+          "index": 37
+        },
+        {
+          "capture_order": 42,
+          "collection": "process_samples",
+          "index": 38
+        },
+        {
+          "capture_order": 43,
+          "collection": "process_samples",
+          "index": 39
+        },
+        {
+          "capture_order": 44,
+          "collection": "frames",
+          "index": 3
+        },
+        {
+          "capture_order": 45,
+          "collection": "lifecycle",
+          "index": 0
+        },
+        {
+          "capture_order": 46,
+          "collection": "lifecycle",
+          "index": 1
+        },
+        {
+          "capture_order": 47,
+          "collection": "filesystem_checkpoints",
+          "index": 1
+        },
+        {
+          "capture_order": 48,
+          "collection": "rendered_frames",
+          "index": 0
+        },
+        {
+          "capture_order": 49,
+          "collection": "rendered_frames",
+          "index": 1
+        },
+        {
+          "capture_order": 50,
+          "collection": "rendered_frames",
+          "index": 2
+        },
+        {
+          "capture_order": 51,
+          "collection": "rendered_frames",
+          "index": 3
+        }
+      ],
+      "files_before": [],
+      "files_after": [],
+      "filesystem_effects": [],
+      "truncated": false,
+      "truncation_details": {
+        "raw_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 2055,
+          "retained_bytes": 2055,
+          "observed_frames": 4,
+          "retained_frames": 4
+        },
+        "rendered_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 8869,
+          "retained_bytes": 8869,
+          "observed_frames": 4,
+          "retained_frames": 4
+        },
+        "normalized_terminal": {
+          "budget_bytes": 1000000,
+          "retained_bytes": 2055,
+          "omitted_frames": 0
+        },
+        "filesystem_before": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "filesystem_after": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "process": {
+          "sample_limit": 1000,
+          "sampling_partial": false,
+          "retained_samples": 40,
+          "sample_limit_reached": false,
+          "sampling_failures": 0,
+          "first_sampling_failure": null,
+          "coverage": "sampled"
+        }
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "residual_unknowns": [
+        {
+          "scope": "process",
+          "reason": "Process trees are sampled and may omit short-lived descendants."
+        },
+        {
+          "scope": "process",
+          "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+        },
+        {
+          "scope": "environment",
+          "reason": "Inherited host environment variables are not recorded."
+        },
+        {
+          "scope": "network",
+          "reason": "Network activity is not observed by this capture."
+        },
+        {
+          "scope": "filesystem",
+          "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+        },
+        {
+          "scope": "process",
+          "reason": "Ownership of unrelated process 9090 could not be verified; it was left untouched: ESRCH: no such process, open '/proc/9090/environ'"
+        },
+        {
+          "scope": "process",
+          "reason": "Ownership of unrelated process 9153 could not be verified; it was left untouched: ESRCH: no such process, open '/proc/9153/environ'"
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed",
+        "unverified_processes": [
+          {
+            "pid": 9090,
+            "reason": "ESRCH: no such process, open '/proc/9090/environ'"
+          },
+          {
+            "pid": 9153,
+            "reason": "ESRCH: no such process, open '/proc/9153/environ'"
+          }
+        ]
+      }
+    },
+    "confidence": "observed",
+    "authority": "controlled-replay",
+    "environment": {
+      "id": "linux-x64",
+      "platform": "linux",
+      "architecture": "x64",
+      "isolation": "process"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "relationship_coverage": null,
+    "locations": [],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_29bc6e4cad5bf099b65394e9ee001b42d0b1ae8f2e7f6067b3fa52e4b67dac9c",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "unknown",
+          "reason": "withheld-by-caller"
+        },
+        "name": null,
+        "local_path": null
+      },
+      "provider": {
+        "id": "rea-process",
+        "name": "REA process capture",
+        "version": "3"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.process-capture",
+      "operation": "capture_process_scenario",
+      "parameters": {
+        "executable_name": "sh",
+        "argument_count": 1,
+        "event_count": 0,
+        "filesystem_observation_path_count": 0,
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": []
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "manifest": {
+          "rea_version": "7.1.0",
+          "provider_version": "3",
+          "platform": "linux",
+          "architecture": "x64",
+          "pty_backend": "node-pty",
+          "started_at": "2026-12-12T19:38:22.860Z",
+          "completed_at": "2026-12-12T19:38:25.896Z",
+          "scenario": {
+            "executable": "/bin/sh",
+            "arguments": [
+              "/home/user/netsim/study/scenarios/aerleon_udp_return.sh"
+            ],
+            "working_directory": "/home/user/netsim",
+            "environment": {},
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 120000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+          },
+          "comparison_contract": {
+            "working_directory": "/home/user/netsim",
+            "environment": {},
+            "ambient_environment": "unknown",
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 120000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "terminal_observation_version": "deferred-rendered-journal-v1",
+            "pid_normalization_version": "sampled-identifiers-v2",
+            "rendered_line_format": "trailing-spaces-trimmed-v1"
+          },
+          "full_scenario_sha256": "f83f7ea7a7bff70787e1168f90df6f57c3e4c49e6d38257ca63e07a02ede6359",
+          "comparison_contract_sha256": "e7e7f34a60abf61224722c19180f44567ebb9b8304f483bd7bc2aba12eaa435e",
+          "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_identity": {
+            "state": "path_metadata_unchanged",
+            "reason": null
+          },
+          "root_process": {
+            "state": "withheld-by-caller"
+          },
+          "normalization_sha256": "a5ccb2837bee7e53d19531007356227829deab9c3960991ae0a4bc86b0727a59"
+        },
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": []
+        },
+        "frames": [
+          {
+            "sequence": 0,
+            "at_ms": 830,
+            "data": "== aerleon version: Version: 1.18.0\r\n"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 2220,
+            "data": "== iptables, return term tcp-established only\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeout; 1 UDP datagram(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 2570,
+            "data": "== iptables, plus udp term with option established\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 2860,
+            "data": "== nftables, return term tcp-established only\r\n   stateful lines: ['ct state established,related accept']\r\n   dns lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.2/32 udp dport 53 ct state new accept']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n"
+          }
+        ],
+        "rendered_frames": [
+          {
+            "sequence": 0,
+            "at_ms": 830,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 1,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version: Version: 1.18.0",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version: Version: 1.18.0\u001b[1B\u001b[35D"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 2220,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 13,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version: Version: 1.18.0",
+              "== iptables, return term tcp-established only",
+              "   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELAT",
+              "ED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -",
+              "d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-",
+              "guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state",
+              "NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 1",
+              "0.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+              "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeo",
+              "ut; 1 UDP datagram(s) reached the destination, so the request was forwarded but",
+              "the reply was blocked (return traffic not permitted))",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version: Version: 1.18.0\r\n== iptables, return term tcp-established only\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeout; 1 UDP datagram(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\u001b[1B\u001b[53D"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 2570,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELAT",
+              "ED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -",
+              "d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-",
+              "guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state",
+              "NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 1",
+              "0.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+              "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeo",
+              "ut; 1 UDP datagram(s) reached the destination, so the request was forwarded but",
+              "the reply was blocked (return traffic not permitted))",
+              "== iptables, plus udp term with option established",
+              "   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELAT",
+              "ED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATE",
+              "D -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d",
+              " 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-g",
+              "uests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state N",
+              "EW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10",
+              ".10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+              "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: conn",
+              "ected)",
+              ""
+            ],
+            "serialized_state": "== aerleon version: Version: 1.18.0\r\n== iptables, return term tcp-established only\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeout; 1 UDP datagram(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== iptables, plus udp term with option established\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 2860,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+              "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeo",
+              "ut; 1 UDP datagram(s) reached the destination, so the request was forwarded but",
+              "the reply was blocked (return traffic not permitted))",
+              "== iptables, plus udp term with option established",
+              "   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELAT",
+              "ED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATE",
+              "D -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d",
+              " 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-g",
+              "uests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state N",
+              "EW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10",
+              ".10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.",
+              "0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']",
+              "   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: conn",
+              "ected)",
+              "== nftables, return term tcp-established only",
+              "   stateful lines: ['ct state established,related accept']",
+              "   dns lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.2/32 udp dport 53 ct stat",
+              "e new accept']",
+              "   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: conn",
+              "ected)",
+              ""
+            ],
+            "serialized_state": "== aerleon version: Version: 1.18.0\r\n== iptables, return term tcp-established only\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: DENY; request forwarded=True (udp echo: timeout; 1 UDP datagram(s) reached the destination, so the request was forwarded but the reply was blocked (return traffic not permitted))\r\n== iptables, plus udp term with option established\r\n   stateful lines: ['-A F_allow-return -p tcp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-return-udp -p udp -m state --state ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-acct-https -p tcp --dport 443 -s 10.10.0.0/24 -d 10.30.0.0/28 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-guests-web -p tcp -m multiport --dports 80,443 -s 10.20.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT', '-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   dns lines: ['-A F_allow-staff-dns -p udp --dport 53 -s 10.10.0.0/24 -d 10.30.0.2/32 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n== nftables, return term tcp-established only\r\n   stateful lines: ['ct state established,related accept']\r\n   dns lines: ['ip saddr 10.10.0.0/24 ip daddr 10.30.0.2/32 udp dport 53 ct state new accept']\r\n   10.10.0.25 -> 10.30.0.2 udp/53: ALLOW; request forwarded=True (udp echo: connected)\r\n"
+          }
+        ],
+        "interaction_events": [],
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "settlement": {
+          "state": "quiesced",
+          "elapsed_ms": 108,
+          "cleanup_outcome": "not_required"
+        },
+        "process_samples": [
+          {
+            "at_ms": 20,
+            "pid": 1,
+            "parent_pid": 2,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_udp_return.sh",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 20,
+            "pid": 3,
+            "parent_pid": 1,
+            "command": "python3 - /tmp/tmp.4yqbg68q2r",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 60,
+            "pid": 4,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 5,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 6,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 7,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 8,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 9,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 10,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 11,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 12,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 13,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 14,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 210,
+            "pid": 15,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/tcp_only --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_tcp_only",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 320,
+            "pid": 16,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 17,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 18,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 19,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 20,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 21,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 22,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 23,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 24,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 25,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 26,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 27,
+            "parent_pid": 16,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/aclgen --base_directory /tmp/tmp.4yqbg68q2r/with_udp --definitions_directory /home/user/netsim/study/aerleon/def --output_directory /tmp/tmp.4yqbg68q2r/out_with_udp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 620,
+            "pid": 28,
+            "parent_pid": 1,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_udp_return.sh",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 620,
+            "pid": 29,
+            "parent_pid": 28,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/tools/aerleon-venv/bin/pip show aerleon",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 620,
+            "pid": 30,
+            "parent_pid": 28,
+            "command": "grep ^Version",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 870,
+            "pid": 31,
+            "parent_pid": 1,
+            "command": "python3 - /tmp/tmp.4yqbg68q2r",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 920,
+            "pid": 32,
+            "parent_pid": 31,
+            "command": "ip netns exec netsim-08f0b8-fw ip link set fd up",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 970,
+            "pid": 33,
+            "parent_pid": 31,
+            "command": "iptables -F FORWARD",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1070,
+            "pid": 34,
+            "parent_pid": 31,
+            "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.bind((sys.argv[1], int(sys.argv[2]))); print(\"ready\", flush=True)\nwhile True:\n    data, peer = s.recvfrom(2048); s.sendto(data, peer)\n 10.30.0.2 53",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1120,
+            "pid": 35,
+            "parent_pid": 31,
+            "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(float(sys.argv[4]))\ns.bind((sys.argv[1], 0))\ntry:\n    s.sendto(b\"netsim-probe\", (sys.argv[2], int(sys.argv[3])))\n    s.recvfrom(2048); print(\"connected\")\nexcept socket.timeout:\n    print(\"timeout\")\nexcept OSError as e:\n    print(\"error:\" + (e.strerror or str(e)))\n 10.10.0.25 10.30.0.2 53 1.0",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2220,
+            "pid": 36,
+            "parent_pid": 31,
+            "command": "ip netns add netsim-225e1f-fw",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2420,
+            "pid": 37,
+            "parent_pid": 31,
+            "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.bind((sys.argv[1], int(sys.argv[2]))); print(\"ready\", flush=True)\nwhile True:\n    data, peer = s.recvfrom(2048); s.sendto(data, peer)\n 10.30.0.2 53",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2520,
+            "pid": 38,
+            "parent_pid": 31,
+            "command": "ip netns exec netsim-225e1f-dst cat /proc/net/snmp",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2670,
+            "pid": 39,
+            "parent_pid": 31,
+            "command": "ip route add 10.10.0.25/32 via 169.254.1.2",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2720,
+            "pid": 40,
+            "parent_pid": 31,
+            "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\ns.bind((sys.argv[1], int(sys.argv[2]))); print(\"ready\", flush=True)\nwhile True:\n    data, peer = s.recvfrom(2048); s.sendto(data, peer)\n 10.30.0.2 53",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2720,
+            "pid": 41,
+            "parent_pid": 31,
+            "command": "python3 -I -c \nimport socket, sys\ns = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.settimeout(float(sys.argv[4]))\ns.bind((sys.argv[1], 0))\ntry:\n    s.sendto(b\"netsim-probe\", (sys.argv[2], int(sys.argv[3])))\n    s.recvfrom(2048); print(\"connected\")\nexcept socket.timeout:\n    print(\"timeout\")\nexcept OSError as e:\n    print(\"error:\" + (e.strerror or str(e)))\n 10.10.0.25 10.30.0.2 53 1.0",
+            "process_group_id": 1,
+            "session_id": 1
+          }
+        ],
+        "filesystem_checkpoints": [
+          {
+            "name": "before",
+            "at_ms": 0,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          },
+          {
+            "name": "after_settlement",
+            "at_ms": 3036,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          }
+        ],
+        "event_journal": [
+          {
+            "capture_order": 0,
+            "collection": "filesystem_checkpoints",
+            "index": 0
+          },
+          {
+            "capture_order": 1,
+            "collection": "process_samples",
+            "index": 0
+          },
+          {
+            "capture_order": 2,
+            "collection": "process_samples",
+            "index": 1
+          },
+          {
+            "capture_order": 3,
+            "collection": "process_samples",
+            "index": 2
+          },
+          {
+            "capture_order": 4,
+            "collection": "process_samples",
+            "index": 3
+          },
+          {
+            "capture_order": 5,
+            "collection": "process_samples",
+            "index": 4
+          },
+          {
+            "capture_order": 6,
+            "collection": "process_samples",
+            "index": 5
+          },
+          {
+            "capture_order": 7,
+            "collection": "process_samples",
+            "index": 6
+          },
+          {
+            "capture_order": 8,
+            "collection": "process_samples",
+            "index": 7
+          },
+          {
+            "capture_order": 9,
+            "collection": "process_samples",
+            "index": 8
+          },
+          {
+            "capture_order": 10,
+            "collection": "process_samples",
+            "index": 9
+          },
+          {
+            "capture_order": 11,
+            "collection": "process_samples",
+            "index": 10
+          },
+          {
+            "capture_order": 12,
+            "collection": "process_samples",
+            "index": 11
+          },
+          {
+            "capture_order": 13,
+            "collection": "process_samples",
+            "index": 12
+          },
+          {
+            "capture_order": 14,
+            "collection": "process_samples",
+            "index": 13
+          },
+          {
+            "capture_order": 15,
+            "collection": "process_samples",
+            "index": 14
+          },
+          {
+            "capture_order": 16,
+            "collection": "process_samples",
+            "index": 15
+          },
+          {
+            "capture_order": 17,
+            "collection": "process_samples",
+            "index": 16
+          },
+          {
+            "capture_order": 18,
+            "collection": "process_samples",
+            "index": 17
+          },
+          {
+            "capture_order": 19,
+            "collection": "process_samples",
+            "index": 18
+          },
+          {
+            "capture_order": 20,
+            "collection": "process_samples",
+            "index": 19
+          },
+          {
+            "capture_order": 21,
+            "collection": "process_samples",
+            "index": 20
+          },
+          {
+            "capture_order": 22,
+            "collection": "process_samples",
+            "index": 21
+          },
+          {
+            "capture_order": 23,
+            "collection": "process_samples",
+            "index": 22
+          },
+          {
+            "capture_order": 24,
+            "collection": "process_samples",
+            "index": 23
+          },
+          {
+            "capture_order": 25,
+            "collection": "process_samples",
+            "index": 24
+          },
+          {
+            "capture_order": 26,
+            "collection": "process_samples",
+            "index": 25
+          },
+          {
+            "capture_order": 27,
+            "collection": "process_samples",
+            "index": 26
+          },
+          {
+            "capture_order": 28,
+            "collection": "process_samples",
+            "index": 27
+          },
+          {
+            "capture_order": 29,
+            "collection": "process_samples",
+            "index": 28
+          },
+          {
+            "capture_order": 30,
+            "collection": "frames",
+            "index": 0
+          },
+          {
+            "capture_order": 31,
+            "collection": "process_samples",
+            "index": 29
+          },
+          {
+            "capture_order": 32,
+            "collection": "process_samples",
+            "index": 30
+          },
+          {
+            "capture_order": 33,
+            "collection": "process_samples",
+            "index": 31
+          },
+          {
+            "capture_order": 34,
+            "collection": "process_samples",
+            "index": 32
+          },
+          {
+            "capture_order": 35,
+            "collection": "process_samples",
+            "index": 33
+          },
+          {
+            "capture_order": 36,
+            "collection": "frames",
+            "index": 1
+          },
+          {
+            "capture_order": 37,
+            "collection": "process_samples",
+            "index": 34
+          },
+          {
+            "capture_order": 38,
+            "collection": "process_samples",
+            "index": 35
+          },
+          {
+            "capture_order": 39,
+            "collection": "process_samples",
+            "index": 36
+          },
+          {
+            "capture_order": 40,
+            "collection": "frames",
+            "index": 2
+          },
+          {
+            "capture_order": 41,
+            "collection": "process_samples",
+            "index": 37
+          },
+          {
+            "capture_order": 42,
+            "collection": "process_samples",
+            "index": 38
+          },
+          {
+            "capture_order": 43,
+            "collection": "process_samples",
+            "index": 39
+          },
+          {
+            "capture_order": 44,
+            "collection": "frames",
+            "index": 3
+          },
+          {
+            "capture_order": 45,
+            "collection": "lifecycle",
+            "index": 0
+          },
+          {
+            "capture_order": 46,
+            "collection": "lifecycle",
+            "index": 1
+          },
+          {
+            "capture_order": 47,
+            "collection": "filesystem_checkpoints",
+            "index": 1
+          },
+          {
+            "capture_order": 48,
+            "collection": "rendered_frames",
+            "index": 0
+          },
+          {
+            "capture_order": 49,
+            "collection": "rendered_frames",
+            "index": 1
+          },
+          {
+            "capture_order": 50,
+            "collection": "rendered_frames",
+            "index": 2
+          },
+          {
+            "capture_order": 51,
+            "collection": "rendered_frames",
+            "index": 3
+          }
+        ],
+        "files_before": [],
+        "files_after": [],
+        "filesystem_effects": [],
+        "truncated": false,
+        "truncation_details": {
+          "raw_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 2055,
+            "retained_bytes": 2055,
+            "observed_frames": 4,
+            "retained_frames": 4
+          },
+          "rendered_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 8869,
+            "retained_bytes": 8869,
+            "observed_frames": 4,
+            "retained_frames": 4
+          },
+          "normalized_terminal": {
+            "budget_bytes": 1000000,
+            "retained_bytes": 2055,
+            "omitted_frames": 0
+          },
+          "filesystem_before": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "filesystem_after": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "process": {
+            "sample_limit": 1000,
+            "sampling_partial": false,
+            "retained_samples": 40,
+            "sample_limit_reached": false,
+            "sampling_failures": 0,
+            "first_sampling_failure": null,
+            "coverage": "sampled"
+          }
+        },
+        "limitations": [
+          "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+          "Process trees are sampled and may omit short-lived descendants.",
+          "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+          "Filesystem observations are before/after snapshots, not syscall traces.",
+          "Inherited host environment variables are not recorded and may affect results.",
+          "No filesystem observation paths were selected; filesystem effects remain unknown."
+        ],
+        "residual_unknowns": [
+          {
+            "scope": "process",
+            "reason": "Process trees are sampled and may omit short-lived descendants."
+          },
+          {
+            "scope": "process",
+            "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+          },
+          {
+            "scope": "environment",
+            "reason": "Inherited host environment variables are not recorded."
+          },
+          {
+            "scope": "network",
+            "reason": "Network activity is not observed by this capture."
+          },
+          {
+            "scope": "filesystem",
+            "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+          },
+          {
+            "scope": "process",
+            "reason": "Ownership of unrelated process 9090 could not be verified; it was left untouched: ESRCH: no such process, open '/proc/9090/environ'"
+          },
+          {
+            "scope": "process",
+            "reason": "Ownership of unrelated process 9153 could not be verified; it was left untouched: ESRCH: no such process, open '/proc/9153/environ'"
+          }
+        ],
+        "cleanup": {
+          "owned_process_group": "verified",
+          "temporary_root": "removed",
+          "unverified_processes": [
+            {
+              "pid": 9090,
+              "reason": "ESRCH: no such process, open '/proc/9090/environ'"
+            },
+            {
+              "pid": 9153,
+              "reason": "ESRCH: no such process, open '/proc/9153/environ'"
+            }
+          ]
+        }
+      },
+      "confidence": "observed",
+      "authority": "controlled-replay",
+      "environment": {
+        "id": "linux-x64",
+        "platform": "linux",
+        "architecture": "x64",
+        "isolation": "process"
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  ]
+}

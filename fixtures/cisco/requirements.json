@@ -1,0 +1,13 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "floor2-https-accounting", "description": "Second staff floor reaches accounting over HTTPS (the ticket's goal)",
+     "src": "10.10.1.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "guest-app-accounting", "description": "Guests must not reach accounting",
+     "src": "10.20.0.40", "dst": "10.30.0.10", "protocol": "tcp", "port": 8080, "expect": "deny"},
+    {"id": "staff6-pmtu", "description": "IPv6 path MTU discovery keeps working",
+     "src": "3fff::1", "dst": "2001:db8:10::25", "protocol": "icmpv6", "icmp_type": "packet-too-big", "expect": "allow"},
+    {"id": "staff6-neighbor-discovery", "description": "Neighbor discovery through the filter (IOS permits it implicitly)",
+     "src": "2001:db8:10::1", "dst": "2001:db8:10::25", "protocol": "icmpv6", "icmp_type": "nd-neighbor-solicit", "expect": "allow"}
+  ]
+}

@@ -1,0 +1,29 @@
+table inet filter {
+  chain forward {
+    type filter hook forward priority filter; policy drop;
+    ip daddr 203.0.113.32/31 tcp dport { 24012-24013, 80-82 } counter accept comment "mail49"
+    meta nfproto ipv4 ip saddr 10.2.0.0/29 udp dport 123 counter drop comment "web30"
+    ip saddr 10.1.128.233/32 ip daddr { 10.1.0.0/22, 10.1.128.0/20, 203.0.112.0/22 } tcp dport 54459 counter accept comment "ci63"
+    counter drop comment "ntp76"
+    ip saddr { 192.0.2.240/29, 172.0.0.0/8, 203.0.113.0/24 } ip daddr 10.2.67.92/30 tcp dport 28869 counter accept comment "ci35"
+    tcp dport { 993-1993, 22-1022, 64867, 28615 } counter drop comment "mail89"
+    ip saddr 192.0.0.0/8 ip daddr { 198.0.0.0/8, 10.1.2.184 } ip protocol udp counter drop comment "ntp89"
+    ip daddr 192.0.2.23/32 meta l4proto tcp counter accept comment "tgt80"
+    ip saddr { 192.0.2.210/31, 10.2.0.0/16 } ip daddr 10.2.102.128/25 tcp dport 39496 counter drop comment "vpn72"
+    ip saddr != 10.2.66.160/28 ip daddr 10.1.1.0/24 icmp type { 12, timestamp-reply } counter reject comment "api68"
+    ip saddr != 10.2.66.160/28 ip daddr 10.1.1.0/24 icmp type 5 icmp code 0 counter reject comment "api68"
+    ip saddr 198.0.0.0/8 ip daddr { 10.2.64.0/20, 10.1.128.0/22, 10.0.0.0/8 } icmp type 10 icmp code 3 counter accept comment "cache69"
+    counter drop comment "catch-all"
+  }
+}
+table inet6 nat {
+  chain n_prerouting {
+    type nat hook prerouting priority dstnat; policy accept;
+    udp dport 8443-8445 counter dnat ip to 192.0.2.56:123 comment "app82"
+    ip saddr 10.0.0.0/12 ip protocol tcp counter dnat ip to 192.0.2.23 comment "ldap12"
+  }
+  chain n_postrouting {
+    type nat hook postrouting priority srcnat; policy accept;
+    ip saddr { 0.0.0.0/0, 172.16.3.134/32 } tcp dport 6149-6159 counter snat ip to 172.16.0.226 comment "ldap77"
+  }
+}

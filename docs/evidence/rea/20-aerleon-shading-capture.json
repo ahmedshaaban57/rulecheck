@@ -1,0 +1,3594 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T01:38:37+00:00"
+  },
+  "request": {
+    "tool": "capture_process_scenario",
+    "arguments": {
+      "executable": "/bin/sh",
+      "arguments": [
+        "/home/user/netsim/study/scenarios/aerleon_shading.sh"
+      ],
+      "working_directory": "/home/user/netsim/study/scenarios",
+      "timeout_ms": 90000,
+      "normalization": {
+        "ports": false,
+        "pids": true,
+        "patterns": [
+          {
+            "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+            "replacement": "<tmp>"
+          }
+        ]
+      }
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_730937243a63ef5b4b67c198dbce01bd6d3ea2de9add4d67a52a7898f459b1d0",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "unknown",
+        "reason": "withheld-by-caller"
+      },
+      "name": null,
+      "local_path": null
+    },
+    "provider": {
+      "id": "rea-process",
+      "name": "REA process capture",
+      "version": "3"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.process-capture",
+    "operation": "capture_process_scenario",
+    "parameters": {
+      "executable_name": "sh",
+      "argument_count": 1,
+      "event_count": 0,
+      "filesystem_observation_path_count": 0,
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": [
+          {
+            "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+            "replacement": "<tmp>"
+          }
+        ]
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "manifest": {
+        "rea_version": "7.1.0",
+        "provider_version": "3",
+        "platform": "linux",
+        "architecture": "x64",
+        "pty_backend": "node-pty",
+        "started_at": "2026-12-12T01:38:39.375Z",
+        "completed_at": "2026-12-12T01:38:40.651Z",
+        "scenario": {
+          "executable": "/bin/sh",
+          "arguments": [
+            "/home/user/netsim/study/scenarios/aerleon_shading.sh"
+          ],
+          "working_directory": "/home/user/netsim/study/scenarios",
+          "environment": {},
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 90000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": [
+              {
+                "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+                "replacement": "<tmp>"
+              }
+            ]
+          },
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+        },
+        "comparison_contract": {
+          "working_directory": "/home/user/netsim/study/scenarios",
+          "environment": {},
+          "ambient_environment": "unknown",
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 90000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": [
+              {
+                "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+                "replacement": "<tmp>"
+              }
+            ]
+          },
+          "terminal_observation_version": "deferred-rendered-journal-v1",
+          "pid_normalization_version": "sampled-identifiers-v2",
+          "pattern_normalization_version": "literal-replacements-v1",
+          "rendered_line_format": "trailing-spaces-trimmed-v1"
+        },
+        "full_scenario_sha256": "cdfd172e09f34be23b542eb7a1494c53e50141eaec99a448351bf0f1c84b8e02",
+        "comparison_contract_sha256": "f0d1f3f95c28ee5ef2573e97f0080d59848386019641cda0046eab853f09d59f",
+        "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_identity": {
+          "state": "path_metadata_unchanged",
+          "reason": null
+        },
+        "root_process": {
+          "state": "withheld-by-caller"
+        },
+        "normalization_sha256": "1f245bfc3768ad6f3faca83ac1825e6f577808dfa699098aa95fd4fe8fe04c79"
+      },
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": [
+          {
+            "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+            "replacement": "<tmp>"
+          }
+        ]
+      },
+      "frames": [
+        {
+          "sequence": 0,
+          "at_ms": 10,
+          "data": "== aerleon version\r\n"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 60,
+          "data": "aerleon 1.18.0\r\n"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 80,
+          "data": "== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\n"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 340,
+          "data": "allow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\n"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 340,
+          "data": "aclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\n"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 580,
+          "data": "aclgen own exit code: 0\r\n-- files written:\r\n"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 580,
+          "data": "office_current\toffice_current.nft  office_proposed  office_proposed.nft\r\n"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 580,
+          "data": "-- generated iptables for proposed (term order and default):\r\n"
+        },
+        {
+          "sequence": 8,
+          "at_ms": 580,
+          "data": "-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n"
+        },
+        {
+          "sequence": 9,
+          "at_ms": 580,
+          "data": "-- generated nftables base chain for proposed:\r\n"
+        },
+        {
+          "sequence": 10,
+          "at_ms": 590,
+          "data": "    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n"
+        },
+        {
+          "sequence": 11,
+          "at_ms": 590,
+          "data": "== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\n"
+        },
+        {
+          "sequence": 12,
+          "at_ms": 840,
+          "data": "shading messages: (none)\r\n"
+        },
+        {
+          "sequence": 13,
+          "at_ms": 1090,
+          "data": "aclgen own exit code: 0\r\n"
+        },
+        {
+          "sequence": 14,
+          "at_ms": 1090,
+          "data": "-A FORWARD -j F_deny-staff-low\r\n-A FORWARD -j F_deny-staff-high\r\n-A FORWARD -j F_allow-staff-https\r\n"
+        }
+      ],
+      "rendered_frames": [
+        {
+          "sequence": 0,
+          "at_ms": 10,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 1,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\u001b[1B\u001b[18D"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 60,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 2,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\u001b[1B\u001b[14D"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 80,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 3,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\u001b[1B\u001b[80D"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 340,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 8,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+            "allow-staff-acct-https is shaded by deny-any-acct",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\u001b[1B\u001b[56D"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 340,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 9,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+            "allow-staff-acct-https is shaded by deny-any-acct",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\u001b[1B\u001b[63D"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 580,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 11,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+            "allow-staff-acct-https is shaded by deny-any-acct",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\u001b[1B\u001b[17D"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 580,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 12,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+            "allow-staff-acct-https is shaded by deny-any-acct",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\u001b[1B\u001b[72D"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 580,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 13,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+            "allow-staff-acct-https is shaded by deny-any-acct",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "-- generated iptables for proposed (term order and default):",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\u001b[1B\u001b[60D"
+        },
+        {
+          "sequence": 8,
+          "at_ms": 580,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 18,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+            "allow-staff-acct-https is shaded by deny-any-acct",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "-- generated iptables for proposed (term order and default):",
+            "-P FORWARD DROP",
+            "-A FORWARD -j F_deny-any-acct",
+            "-A FORWARD -j F_allow-staff-acct-https",
+            "-A FORWARD -j F_deny-guests-internal",
+            "-A FORWARD -j F_allow-guests-web",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\u001b[1B\u001b[32D"
+        },
+        {
+          "sequence": 9,
+          "at_ms": 580,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 19,
+          "active_buffer": "normal",
+          "lines": [
+            "== aerleon version",
+            "aerleon 1.18.0",
+            "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+            "allow-staff-acct-https is shaded by deny-any-acct",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "-- generated iptables for proposed (term order and default):",
+            "-P FORWARD DROP",
+            "-A FORWARD -j F_deny-any-acct",
+            "-A FORWARD -j F_allow-staff-acct-https",
+            "-A FORWARD -j F_deny-guests-internal",
+            "-A FORWARD -j F_allow-guests-web",
+            "-- generated nftables base chain for proposed:",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\u001b[1B\u001b[46D"
+        },
+        {
+          "sequence": 10,
+          "at_ms": 590,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "-- generated iptables for proposed (term order and default):",
+            "-P FORWARD DROP",
+            "-A FORWARD -j F_deny-any-acct",
+            "-A FORWARD -j F_allow-staff-acct-https",
+            "-A FORWARD -j F_deny-guests-internal",
+            "-A FORWARD -j F_allow-guests-web",
+            "-- generated nftables base chain for proposed:",
+            "    chain root0 {",
+            "        type filter hook forward priority 0; policy drop;",
+            "        ct state established,related accept",
+            "        jump deny-any-acct",
+            "        jump allow-staff-acct-https",
+            "        jump deny-guests-internal",
+            "        jump allow-guests-web",
+            "    }",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n"
+        },
+        {
+          "sequence": 11,
+          "at_ms": 590,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "-- generated iptables for proposed (term order and default):",
+            "-P FORWARD DROP",
+            "-A FORWARD -j F_deny-any-acct",
+            "-A FORWARD -j F_allow-staff-acct-https",
+            "-A FORWARD -j F_deny-guests-internal",
+            "-A FORWARD -j F_allow-guests-web",
+            "-- generated nftables base chain for proposed:",
+            "    chain root0 {",
+            "        type filter hook forward priority 0; policy drop;",
+            "        ct state established,related accept",
+            "        jump deny-any-acct",
+            "        jump allow-staff-acct-https",
+            "        jump deny-guests-internal",
+            "        jump allow-guests-web",
+            "    }",
+            "== case 2: allow term covered only by the union of two earlier denies, --shade_c",
+            "heck",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\n"
+        },
+        {
+          "sequence": 12,
+          "at_ms": 840,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "-- generated iptables for proposed (term order and default):",
+            "-P FORWARD DROP",
+            "-A FORWARD -j F_deny-any-acct",
+            "-A FORWARD -j F_allow-staff-acct-https",
+            "-A FORWARD -j F_deny-guests-internal",
+            "-A FORWARD -j F_allow-guests-web",
+            "-- generated nftables base chain for proposed:",
+            "    chain root0 {",
+            "        type filter hook forward priority 0; policy drop;",
+            "        ct state established,related accept",
+            "        jump deny-any-acct",
+            "        jump allow-staff-acct-https",
+            "        jump deny-guests-internal",
+            "        jump allow-guests-web",
+            "    }",
+            "== case 2: allow term covered only by the union of two earlier denies, --shade_c",
+            "heck",
+            "shading messages: (none)",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\nshading messages: (none)\r\n"
+        },
+        {
+          "sequence": 13,
+          "at_ms": 1090,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+            "aclgen own exit code: 0",
+            "-- files written:",
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "-- generated iptables for proposed (term order and default):",
+            "-P FORWARD DROP",
+            "-A FORWARD -j F_deny-any-acct",
+            "-A FORWARD -j F_allow-staff-acct-https",
+            "-A FORWARD -j F_deny-guests-internal",
+            "-A FORWARD -j F_allow-guests-web",
+            "-- generated nftables base chain for proposed:",
+            "    chain root0 {",
+            "        type filter hook forward priority 0; policy drop;",
+            "        ct state established,related accept",
+            "        jump deny-any-acct",
+            "        jump allow-staff-acct-https",
+            "        jump deny-guests-internal",
+            "        jump allow-guests-web",
+            "    }",
+            "== case 2: allow term covered only by the union of two earlier denies, --shade_c",
+            "heck",
+            "shading messages: (none)",
+            "aclgen own exit code: 0",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\nshading messages: (none)\r\naclgen own exit code: 0\r\n"
+        },
+        {
+          "sequence": 14,
+          "at_ms": 1090,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "office_current  office_current.nft  office_proposed  office_proposed.nft",
+            "-- generated iptables for proposed (term order and default):",
+            "-P FORWARD DROP",
+            "-A FORWARD -j F_deny-any-acct",
+            "-A FORWARD -j F_allow-staff-acct-https",
+            "-A FORWARD -j F_deny-guests-internal",
+            "-A FORWARD -j F_allow-guests-web",
+            "-- generated nftables base chain for proposed:",
+            "    chain root0 {",
+            "        type filter hook forward priority 0; policy drop;",
+            "        ct state established,related accept",
+            "        jump deny-any-acct",
+            "        jump allow-staff-acct-https",
+            "        jump deny-guests-internal",
+            "        jump allow-guests-web",
+            "    }",
+            "== case 2: allow term covered only by the union of two earlier denies, --shade_c",
+            "heck",
+            "shading messages: (none)",
+            "aclgen own exit code: 0",
+            "-A FORWARD -j F_deny-staff-low",
+            "-A FORWARD -j F_deny-staff-high",
+            "-A FORWARD -j F_allow-staff-https",
+            ""
+          ],
+          "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\nshading messages: (none)\r\naclgen own exit code: 0\r\n-A FORWARD -j F_deny-staff-low\r\n-A FORWARD -j F_deny-staff-high\r\n-A FORWARD -j F_allow-staff-https\r\n"
+        }
+      ],
+      "interaction_events": [],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 106,
+        "cleanup_outcome": "not_required"
+      },
+      "process_samples": [
+        {
+          "at_ms": 20,
+          "pid": 1,
+          "parent_pid": 2,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_shading.sh",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 20,
+          "pid": 3,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/python -c import importlib.metadata as m; print('aerleon', m.version('aerleon'))",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 100,
+          "pid": 4,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 100,
+          "pid": 5,
+          "parent_pid": 1,
+          "command": "grep -E shaded|rror|writing file",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 100,
+          "pid": 6,
+          "parent_pid": 1,
+          "command": "sed s/^[IWE][0-9.: ]*[0-9]* [a-z_.]*:[0-9]*\\] //",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 7,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 8,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 9,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 10,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 11,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 12,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 13,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 14,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 15,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 16,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 250,
+          "pid": 17,
+          "parent_pid": 4,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 350,
+          "pid": 18,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 19,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 20,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 21,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 22,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 23,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 24,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 25,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 26,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 27,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 28,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 510,
+          "pid": 29,
+          "parent_pid": 18,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 610,
+          "pid": 30,
+          "parent_pid": 1,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_shading.sh",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 610,
+          "pid": 31,
+          "parent_pid": 30,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 610,
+          "pid": 32,
+          "parent_pid": 30,
+          "command": "grep -E shaded|rror",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 33,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 34,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 35,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 36,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 37,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 38,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 39,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 40,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 41,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 42,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 760,
+          "pid": 43,
+          "parent_pid": 31,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 860,
+          "pid": 44,
+          "parent_pid": 1,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 45,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 46,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 47,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 48,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 49,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 50,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 51,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 52,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 53,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 54,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1010,
+          "pid": 55,
+          "parent_pid": 44,
+          "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+          "process_group_id": 1,
+          "session_id": 1
+        }
+      ],
+      "filesystem_checkpoints": [
+        {
+          "name": "before",
+          "at_ms": 0,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        },
+        {
+          "name": "after_settlement",
+          "at_ms": 1275,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        }
+      ],
+      "event_journal": [
+        {
+          "capture_order": 0,
+          "collection": "filesystem_checkpoints",
+          "index": 0
+        },
+        {
+          "capture_order": 1,
+          "collection": "frames",
+          "index": 0
+        },
+        {
+          "capture_order": 2,
+          "collection": "process_samples",
+          "index": 0
+        },
+        {
+          "capture_order": 3,
+          "collection": "process_samples",
+          "index": 1
+        },
+        {
+          "capture_order": 4,
+          "collection": "frames",
+          "index": 1
+        },
+        {
+          "capture_order": 5,
+          "collection": "frames",
+          "index": 2
+        },
+        {
+          "capture_order": 6,
+          "collection": "process_samples",
+          "index": 2
+        },
+        {
+          "capture_order": 7,
+          "collection": "process_samples",
+          "index": 3
+        },
+        {
+          "capture_order": 8,
+          "collection": "process_samples",
+          "index": 4
+        },
+        {
+          "capture_order": 9,
+          "collection": "process_samples",
+          "index": 5
+        },
+        {
+          "capture_order": 10,
+          "collection": "process_samples",
+          "index": 6
+        },
+        {
+          "capture_order": 11,
+          "collection": "process_samples",
+          "index": 7
+        },
+        {
+          "capture_order": 12,
+          "collection": "process_samples",
+          "index": 8
+        },
+        {
+          "capture_order": 13,
+          "collection": "process_samples",
+          "index": 9
+        },
+        {
+          "capture_order": 14,
+          "collection": "process_samples",
+          "index": 10
+        },
+        {
+          "capture_order": 15,
+          "collection": "process_samples",
+          "index": 11
+        },
+        {
+          "capture_order": 16,
+          "collection": "process_samples",
+          "index": 12
+        },
+        {
+          "capture_order": 17,
+          "collection": "process_samples",
+          "index": 13
+        },
+        {
+          "capture_order": 18,
+          "collection": "process_samples",
+          "index": 14
+        },
+        {
+          "capture_order": 19,
+          "collection": "process_samples",
+          "index": 15
+        },
+        {
+          "capture_order": 20,
+          "collection": "frames",
+          "index": 3
+        },
+        {
+          "capture_order": 21,
+          "collection": "frames",
+          "index": 4
+        },
+        {
+          "capture_order": 22,
+          "collection": "process_samples",
+          "index": 16
+        },
+        {
+          "capture_order": 23,
+          "collection": "process_samples",
+          "index": 17
+        },
+        {
+          "capture_order": 24,
+          "collection": "process_samples",
+          "index": 18
+        },
+        {
+          "capture_order": 25,
+          "collection": "process_samples",
+          "index": 19
+        },
+        {
+          "capture_order": 26,
+          "collection": "process_samples",
+          "index": 20
+        },
+        {
+          "capture_order": 27,
+          "collection": "process_samples",
+          "index": 21
+        },
+        {
+          "capture_order": 28,
+          "collection": "process_samples",
+          "index": 22
+        },
+        {
+          "capture_order": 29,
+          "collection": "process_samples",
+          "index": 23
+        },
+        {
+          "capture_order": 30,
+          "collection": "process_samples",
+          "index": 24
+        },
+        {
+          "capture_order": 31,
+          "collection": "process_samples",
+          "index": 25
+        },
+        {
+          "capture_order": 32,
+          "collection": "process_samples",
+          "index": 26
+        },
+        {
+          "capture_order": 33,
+          "collection": "process_samples",
+          "index": 27
+        },
+        {
+          "capture_order": 34,
+          "collection": "frames",
+          "index": 5
+        },
+        {
+          "capture_order": 35,
+          "collection": "frames",
+          "index": 6
+        },
+        {
+          "capture_order": 36,
+          "collection": "frames",
+          "index": 7
+        },
+        {
+          "capture_order": 37,
+          "collection": "frames",
+          "index": 8
+        },
+        {
+          "capture_order": 38,
+          "collection": "frames",
+          "index": 9
+        },
+        {
+          "capture_order": 39,
+          "collection": "frames",
+          "index": 10
+        },
+        {
+          "capture_order": 40,
+          "collection": "frames",
+          "index": 11
+        },
+        {
+          "capture_order": 41,
+          "collection": "process_samples",
+          "index": 28
+        },
+        {
+          "capture_order": 42,
+          "collection": "process_samples",
+          "index": 29
+        },
+        {
+          "capture_order": 43,
+          "collection": "process_samples",
+          "index": 30
+        },
+        {
+          "capture_order": 44,
+          "collection": "process_samples",
+          "index": 31
+        },
+        {
+          "capture_order": 45,
+          "collection": "process_samples",
+          "index": 32
+        },
+        {
+          "capture_order": 46,
+          "collection": "process_samples",
+          "index": 33
+        },
+        {
+          "capture_order": 47,
+          "collection": "process_samples",
+          "index": 34
+        },
+        {
+          "capture_order": 48,
+          "collection": "process_samples",
+          "index": 35
+        },
+        {
+          "capture_order": 49,
+          "collection": "process_samples",
+          "index": 36
+        },
+        {
+          "capture_order": 50,
+          "collection": "process_samples",
+          "index": 37
+        },
+        {
+          "capture_order": 51,
+          "collection": "process_samples",
+          "index": 38
+        },
+        {
+          "capture_order": 52,
+          "collection": "process_samples",
+          "index": 39
+        },
+        {
+          "capture_order": 53,
+          "collection": "process_samples",
+          "index": 40
+        },
+        {
+          "capture_order": 54,
+          "collection": "process_samples",
+          "index": 41
+        },
+        {
+          "capture_order": 55,
+          "collection": "frames",
+          "index": 12
+        },
+        {
+          "capture_order": 56,
+          "collection": "process_samples",
+          "index": 42
+        },
+        {
+          "capture_order": 57,
+          "collection": "process_samples",
+          "index": 43
+        },
+        {
+          "capture_order": 58,
+          "collection": "process_samples",
+          "index": 44
+        },
+        {
+          "capture_order": 59,
+          "collection": "process_samples",
+          "index": 45
+        },
+        {
+          "capture_order": 60,
+          "collection": "process_samples",
+          "index": 46
+        },
+        {
+          "capture_order": 61,
+          "collection": "process_samples",
+          "index": 47
+        },
+        {
+          "capture_order": 62,
+          "collection": "process_samples",
+          "index": 48
+        },
+        {
+          "capture_order": 63,
+          "collection": "process_samples",
+          "index": 49
+        },
+        {
+          "capture_order": 64,
+          "collection": "process_samples",
+          "index": 50
+        },
+        {
+          "capture_order": 65,
+          "collection": "process_samples",
+          "index": 51
+        },
+        {
+          "capture_order": 66,
+          "collection": "process_samples",
+          "index": 52
+        },
+        {
+          "capture_order": 67,
+          "collection": "process_samples",
+          "index": 53
+        },
+        {
+          "capture_order": 68,
+          "collection": "frames",
+          "index": 13
+        },
+        {
+          "capture_order": 69,
+          "collection": "frames",
+          "index": 14
+        },
+        {
+          "capture_order": 70,
+          "collection": "lifecycle",
+          "index": 0
+        },
+        {
+          "capture_order": 71,
+          "collection": "lifecycle",
+          "index": 1
+        },
+        {
+          "capture_order": 72,
+          "collection": "filesystem_checkpoints",
+          "index": 1
+        },
+        {
+          "capture_order": 73,
+          "collection": "rendered_frames",
+          "index": 0
+        },
+        {
+          "capture_order": 74,
+          "collection": "rendered_frames",
+          "index": 1
+        },
+        {
+          "capture_order": 75,
+          "collection": "rendered_frames",
+          "index": 2
+        },
+        {
+          "capture_order": 76,
+          "collection": "rendered_frames",
+          "index": 3
+        },
+        {
+          "capture_order": 77,
+          "collection": "rendered_frames",
+          "index": 4
+        },
+        {
+          "capture_order": 78,
+          "collection": "rendered_frames",
+          "index": 5
+        },
+        {
+          "capture_order": 79,
+          "collection": "rendered_frames",
+          "index": 6
+        },
+        {
+          "capture_order": 80,
+          "collection": "rendered_frames",
+          "index": 7
+        },
+        {
+          "capture_order": 81,
+          "collection": "rendered_frames",
+          "index": 8
+        },
+        {
+          "capture_order": 82,
+          "collection": "rendered_frames",
+          "index": 9
+        },
+        {
+          "capture_order": 83,
+          "collection": "rendered_frames",
+          "index": 10
+        },
+        {
+          "capture_order": 84,
+          "collection": "rendered_frames",
+          "index": 11
+        },
+        {
+          "capture_order": 85,
+          "collection": "rendered_frames",
+          "index": 12
+        },
+        {
+          "capture_order": 86,
+          "collection": "rendered_frames",
+          "index": 13
+        },
+        {
+          "capture_order": 87,
+          "collection": "rendered_frames",
+          "index": 14
+        }
+      ],
+      "files_before": [],
+      "files_after": [],
+      "filesystem_effects": [],
+      "truncated": false,
+      "truncation_details": {
+        "raw_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 1357,
+          "retained_bytes": 1357,
+          "observed_frames": 15,
+          "retained_frames": 15
+        },
+        "rendered_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 19266,
+          "retained_bytes": 19266,
+          "observed_frames": 15,
+          "retained_frames": 15
+        },
+        "normalized_terminal": {
+          "budget_bytes": 1000000,
+          "retained_bytes": 1357,
+          "omitted_frames": 0
+        },
+        "filesystem_before": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "filesystem_after": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "process": {
+          "sample_limit": 1000,
+          "sampling_partial": false,
+          "retained_samples": 54,
+          "sample_limit_reached": false,
+          "sampling_failures": 0,
+          "first_sampling_failure": null,
+          "coverage": "sampled"
+        }
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "residual_unknowns": [
+        {
+          "scope": "process",
+          "reason": "Process trees are sampled and may omit short-lived descendants."
+        },
+        {
+          "scope": "process",
+          "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+        },
+        {
+          "scope": "environment",
+          "reason": "Inherited host environment variables are not recorded."
+        },
+        {
+          "scope": "network",
+          "reason": "Network activity is not observed by this capture."
+        },
+        {
+          "scope": "filesystem",
+          "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    "confidence": "observed",
+    "authority": "controlled-replay",
+    "environment": {
+      "id": "linux-x64",
+      "platform": "linux",
+      "architecture": "x64",
+      "isolation": "process"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "relationship_coverage": null,
+    "locations": [],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_730937243a63ef5b4b67c198dbce01bd6d3ea2de9add4d67a52a7898f459b1d0",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "unknown",
+          "reason": "withheld-by-caller"
+        },
+        "name": null,
+        "local_path": null
+      },
+      "provider": {
+        "id": "rea-process",
+        "name": "REA process capture",
+        "version": "3"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.process-capture",
+      "operation": "capture_process_scenario",
+      "parameters": {
+        "executable_name": "sh",
+        "argument_count": 1,
+        "event_count": 0,
+        "filesystem_observation_path_count": 0,
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": [
+            {
+              "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+              "replacement": "<tmp>"
+            }
+          ]
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "manifest": {
+          "rea_version": "7.1.0",
+          "provider_version": "3",
+          "platform": "linux",
+          "architecture": "x64",
+          "pty_backend": "node-pty",
+          "started_at": "2026-12-12T01:38:39.375Z",
+          "completed_at": "2026-12-12T01:38:40.651Z",
+          "scenario": {
+            "executable": "/bin/sh",
+            "arguments": [
+              "/home/user/netsim/study/scenarios/aerleon_shading.sh"
+            ],
+            "working_directory": "/home/user/netsim/study/scenarios",
+            "environment": {},
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 90000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": [
+                {
+                  "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+                  "replacement": "<tmp>"
+                }
+              ]
+            },
+            "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+          },
+          "comparison_contract": {
+            "working_directory": "/home/user/netsim/study/scenarios",
+            "environment": {},
+            "ambient_environment": "unknown",
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 90000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": [
+                {
+                  "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+                  "replacement": "<tmp>"
+                }
+              ]
+            },
+            "terminal_observation_version": "deferred-rendered-journal-v1",
+            "pid_normalization_version": "sampled-identifiers-v2",
+            "pattern_normalization_version": "literal-replacements-v1",
+            "rendered_line_format": "trailing-spaces-trimmed-v1"
+          },
+          "full_scenario_sha256": "cdfd172e09f34be23b542eb7a1494c53e50141eaec99a448351bf0f1c84b8e02",
+          "comparison_contract_sha256": "f0d1f3f95c28ee5ef2573e97f0080d59848386019641cda0046eab853f09d59f",
+          "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_identity": {
+            "state": "path_metadata_unchanged",
+            "reason": null
+          },
+          "root_process": {
+            "state": "withheld-by-caller"
+          },
+          "normalization_sha256": "1f245bfc3768ad6f3faca83ac1825e6f577808dfa699098aa95fd4fe8fe04c79"
+        },
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": [
+            {
+              "pattern": "/tmp/tmp\\.[A-Za-z0-9]+",
+              "replacement": "<tmp>"
+            }
+          ]
+        },
+        "frames": [
+          {
+            "sequence": 0,
+            "at_ms": 10,
+            "data": "== aerleon version\r\n"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 60,
+            "data": "aerleon 1.18.0\r\n"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 80,
+            "data": "== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\n"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 340,
+            "data": "allow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\n"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 340,
+            "data": "aclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\n"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 580,
+            "data": "aclgen own exit code: 0\r\n-- files written:\r\n"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 580,
+            "data": "office_current\toffice_current.nft  office_proposed  office_proposed.nft\r\n"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 580,
+            "data": "-- generated iptables for proposed (term order and default):\r\n"
+          },
+          {
+            "sequence": 8,
+            "at_ms": 580,
+            "data": "-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n"
+          },
+          {
+            "sequence": 9,
+            "at_ms": 580,
+            "data": "-- generated nftables base chain for proposed:\r\n"
+          },
+          {
+            "sequence": 10,
+            "at_ms": 590,
+            "data": "    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n"
+          },
+          {
+            "sequence": 11,
+            "at_ms": 590,
+            "data": "== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\n"
+          },
+          {
+            "sequence": 12,
+            "at_ms": 840,
+            "data": "shading messages: (none)\r\n"
+          },
+          {
+            "sequence": 13,
+            "at_ms": 1090,
+            "data": "aclgen own exit code: 0\r\n"
+          },
+          {
+            "sequence": 14,
+            "at_ms": 1090,
+            "data": "-A FORWARD -j F_deny-staff-low\r\n-A FORWARD -j F_deny-staff-high\r\n-A FORWARD -j F_allow-staff-https\r\n"
+          }
+        ],
+        "rendered_frames": [
+          {
+            "sequence": 0,
+            "at_ms": 10,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 1,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\u001b[1B\u001b[18D"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 60,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 2,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\u001b[1B\u001b[14D"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 80,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 3,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\u001b[1B\u001b[80D"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 340,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 8,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+              "allow-staff-acct-https is shaded by deny-any-acct",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\u001b[1B\u001b[56D"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 340,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 9,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+              "allow-staff-acct-https is shaded by deny-any-acct",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\u001b[1B\u001b[63D"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 580,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 11,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+              "allow-staff-acct-https is shaded by deny-any-acct",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\u001b[1B\u001b[17D"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 580,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 12,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+              "allow-staff-acct-https is shaded by deny-any-acct",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\u001b[1B\u001b[72D"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 580,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 13,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+              "allow-staff-acct-https is shaded by deny-any-acct",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "-- generated iptables for proposed (term order and default):",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\u001b[1B\u001b[60D"
+          },
+          {
+            "sequence": 8,
+            "at_ms": 580,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 18,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+              "allow-staff-acct-https is shaded by deny-any-acct",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "-- generated iptables for proposed (term order and default):",
+              "-P FORWARD DROP",
+              "-A FORWARD -j F_deny-any-acct",
+              "-A FORWARD -j F_allow-staff-acct-https",
+              "-A FORWARD -j F_deny-guests-internal",
+              "-A FORWARD -j F_allow-guests-web",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\u001b[1B\u001b[32D"
+          },
+          {
+            "sequence": 9,
+            "at_ms": 580,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 19,
+            "active_buffer": "normal",
+            "lines": [
+              "== aerleon version",
+              "aerleon 1.18.0",
+              "== case 1: office proposed policy (broad deny before staff allow), --shade_check",
+              "allow-staff-acct-https is shaded by deny-any-acct",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "-- generated iptables for proposed (term order and default):",
+              "-P FORWARD DROP",
+              "-A FORWARD -j F_deny-any-acct",
+              "-A FORWARD -j F_allow-staff-acct-https",
+              "-A FORWARD -j F_deny-guests-internal",
+              "-A FORWARD -j F_allow-guests-web",
+              "-- generated nftables base chain for proposed:",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\u001b[1B\u001b[46D"
+          },
+          {
+            "sequence": 10,
+            "at_ms": 590,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_current",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "-- generated iptables for proposed (term order and default):",
+              "-P FORWARD DROP",
+              "-A FORWARD -j F_deny-any-acct",
+              "-A FORWARD -j F_allow-staff-acct-https",
+              "-A FORWARD -j F_deny-guests-internal",
+              "-A FORWARD -j F_allow-guests-web",
+              "-- generated nftables base chain for proposed:",
+              "    chain root0 {",
+              "        type filter hook forward priority 0; policy drop;",
+              "        ct state established,related accept",
+              "        jump deny-any-acct",
+              "        jump allow-staff-acct-https",
+              "        jump deny-guests-internal",
+              "        jump allow-guests-web",
+              "    }",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n"
+          },
+          {
+            "sequence": 11,
+            "at_ms": 590,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft",
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "-- generated iptables for proposed (term order and default):",
+              "-P FORWARD DROP",
+              "-A FORWARD -j F_deny-any-acct",
+              "-A FORWARD -j F_allow-staff-acct-https",
+              "-A FORWARD -j F_deny-guests-internal",
+              "-A FORWARD -j F_allow-guests-web",
+              "-- generated nftables base chain for proposed:",
+              "    chain root0 {",
+              "        type filter hook forward priority 0; policy drop;",
+              "        ct state established,related accept",
+              "        jump deny-any-acct",
+              "        jump allow-staff-acct-https",
+              "        jump deny-guests-internal",
+              "        jump allow-guests-web",
+              "    }",
+              "== case 2: allow term covered only by the union of two earlier denies, --shade_c",
+              "heck",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\n"
+          },
+          {
+            "sequence": 12,
+            "at_ms": 840,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "writing file: /tmp/tmp.SlTjVOoWL1/office/office_proposed",
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "-- generated iptables for proposed (term order and default):",
+              "-P FORWARD DROP",
+              "-A FORWARD -j F_deny-any-acct",
+              "-A FORWARD -j F_allow-staff-acct-https",
+              "-A FORWARD -j F_deny-guests-internal",
+              "-A FORWARD -j F_allow-guests-web",
+              "-- generated nftables base chain for proposed:",
+              "    chain root0 {",
+              "        type filter hook forward priority 0; policy drop;",
+              "        ct state established,related accept",
+              "        jump deny-any-acct",
+              "        jump allow-staff-acct-https",
+              "        jump deny-guests-internal",
+              "        jump allow-guests-web",
+              "    }",
+              "== case 2: allow term covered only by the union of two earlier denies, --shade_c",
+              "heck",
+              "shading messages: (none)",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\nshading messages: (none)\r\n"
+          },
+          {
+            "sequence": 13,
+            "at_ms": 1090,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "aclgen exit code: 0  (pipeline; see next line for aclgen's own)",
+              "aclgen own exit code: 0",
+              "-- files written:",
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "-- generated iptables for proposed (term order and default):",
+              "-P FORWARD DROP",
+              "-A FORWARD -j F_deny-any-acct",
+              "-A FORWARD -j F_allow-staff-acct-https",
+              "-A FORWARD -j F_deny-guests-internal",
+              "-A FORWARD -j F_allow-guests-web",
+              "-- generated nftables base chain for proposed:",
+              "    chain root0 {",
+              "        type filter hook forward priority 0; policy drop;",
+              "        ct state established,related accept",
+              "        jump deny-any-acct",
+              "        jump allow-staff-acct-https",
+              "        jump deny-guests-internal",
+              "        jump allow-guests-web",
+              "    }",
+              "== case 2: allow term covered only by the union of two earlier denies, --shade_c",
+              "heck",
+              "shading messages: (none)",
+              "aclgen own exit code: 0",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\nshading messages: (none)\r\naclgen own exit code: 0\r\n"
+          },
+          {
+            "sequence": 14,
+            "at_ms": 1090,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "office_current  office_current.nft  office_proposed  office_proposed.nft",
+              "-- generated iptables for proposed (term order and default):",
+              "-P FORWARD DROP",
+              "-A FORWARD -j F_deny-any-acct",
+              "-A FORWARD -j F_allow-staff-acct-https",
+              "-A FORWARD -j F_deny-guests-internal",
+              "-A FORWARD -j F_allow-guests-web",
+              "-- generated nftables base chain for proposed:",
+              "    chain root0 {",
+              "        type filter hook forward priority 0; policy drop;",
+              "        ct state established,related accept",
+              "        jump deny-any-acct",
+              "        jump allow-staff-acct-https",
+              "        jump deny-guests-internal",
+              "        jump allow-guests-web",
+              "    }",
+              "== case 2: allow term covered only by the union of two earlier denies, --shade_c",
+              "heck",
+              "shading messages: (none)",
+              "aclgen own exit code: 0",
+              "-A FORWARD -j F_deny-staff-low",
+              "-A FORWARD -j F_deny-staff-high",
+              "-A FORWARD -j F_allow-staff-https",
+              ""
+            ],
+            "serialized_state": "== aerleon version\r\naerleon 1.18.0\r\n== case 1: office proposed policy (broad deny before staff allow), --shade_check\r\nallow-staff-acct-https is shaded by deny-any-acct\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_current\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed.nft\r\nwriting file: /tmp/tmp.SlTjVOoWL1/office/office_proposed\r\naclgen exit code: 0  (pipeline; see next line for aclgen's own)\r\naclgen own exit code: 0\r\n-- files written:\r\noffice_current\u001b[2Coffice_current.nft  office_proposed  office_proposed.nft\r\n-- generated iptables for proposed (term order and default):\r\n-P FORWARD DROP\r\n-A FORWARD -j F_deny-any-acct\r\n-A FORWARD -j F_allow-staff-acct-https\r\n-A FORWARD -j F_deny-guests-internal\r\n-A FORWARD -j F_allow-guests-web\r\n-- generated nftables base chain for proposed:\r\n    chain root0 {\r\n        type filter hook forward priority 0; policy drop;\r\n        ct state established,related accept\r\n        jump deny-any-acct\r\n        jump allow-staff-acct-https\r\n        jump deny-guests-internal\r\n        jump allow-guests-web\r\n    }\r\n== case 2: allow term covered only by the union of two earlier denies, --shade_check\r\nshading messages: (none)\r\naclgen own exit code: 0\r\n-A FORWARD -j F_deny-staff-low\r\n-A FORWARD -j F_deny-staff-high\r\n-A FORWARD -j F_allow-staff-https\r\n"
+          }
+        ],
+        "interaction_events": [],
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "settlement": {
+          "state": "quiesced",
+          "elapsed_ms": 106,
+          "cleanup_outcome": "not_required"
+        },
+        "process_samples": [
+          {
+            "at_ms": 20,
+            "pid": 1,
+            "parent_pid": 2,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_shading.sh",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 20,
+            "pid": 3,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/python -c import importlib.metadata as m; print('aerleon', m.version('aerleon'))",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 100,
+            "pid": 4,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 100,
+            "pid": 5,
+            "parent_pid": 1,
+            "command": "grep -E shaded|rror|writing file",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 100,
+            "pid": 6,
+            "parent_pid": 1,
+            "command": "sed s/^[IWE][0-9.: ]*[0-9]* [a-z_.]*:[0-9]*\\] //",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 7,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 8,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 9,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 10,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 11,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 12,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 13,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 14,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 15,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 16,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 250,
+            "pid": 17,
+            "parent_pid": 4,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 350,
+            "pid": 18,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 19,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 20,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 21,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 22,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 23,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 24,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 25,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 26,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 27,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 28,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 510,
+            "pid": 29,
+            "parent_pid": 18,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory policies --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/office2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 610,
+            "pid": 30,
+            "parent_pid": 1,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/aerleon_shading.sh",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 610,
+            "pid": 31,
+            "parent_pid": 30,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 610,
+            "pid": 32,
+            "parent_pid": 30,
+            "command": "grep -E shaded|rror",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 33,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 34,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 35,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 36,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 37,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 38,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 39,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 40,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 41,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 42,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 760,
+            "pid": 43,
+            "parent_pid": 31,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union --shade_check --stderrthreshold=warning",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 860,
+            "pid": 44,
+            "parent_pid": 1,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 45,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 46,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 47,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 48,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 49,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 50,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 51,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 52,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 53,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 54,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1010,
+            "pid": 55,
+            "parent_pid": 44,
+            "command": "/home/user/netsim/tools/aerleon-venv/bin/python3 /home/user/netsim/study/aerleon/../../tools/aerleon-venv/bin/aclgen --base_directory union --definitions_directory def --output_directory /tmp/tmp.SlTjVOoWL1/union2 --shade_check",
+            "process_group_id": 1,
+            "session_id": 1
+          }
+        ],
+        "filesystem_checkpoints": [
+          {
+            "name": "before",
+            "at_ms": 0,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          },
+          {
+            "name": "after_settlement",
+            "at_ms": 1275,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          }
+        ],
+        "event_journal": [
+          {
+            "capture_order": 0,
+            "collection": "filesystem_checkpoints",
+            "index": 0
+          },
+          {
+            "capture_order": 1,
+            "collection": "frames",
+            "index": 0
+          },
+          {
+            "capture_order": 2,
+            "collection": "process_samples",
+            "index": 0
+          },
+          {
+            "capture_order": 3,
+            "collection": "process_samples",
+            "index": 1
+          },
+          {
+            "capture_order": 4,
+            "collection": "frames",
+            "index": 1
+          },
+          {
+            "capture_order": 5,
+            "collection": "frames",
+            "index": 2
+          },
+          {
+            "capture_order": 6,
+            "collection": "process_samples",
+            "index": 2
+          },
+          {
+            "capture_order": 7,
+            "collection": "process_samples",
+            "index": 3
+          },
+          {
+            "capture_order": 8,
+            "collection": "process_samples",
+            "index": 4
+          },
+          {
+            "capture_order": 9,
+            "collection": "process_samples",
+            "index": 5
+          },
+          {
+            "capture_order": 10,
+            "collection": "process_samples",
+            "index": 6
+          },
+          {
+            "capture_order": 11,
+            "collection": "process_samples",
+            "index": 7
+          },
+          {
+            "capture_order": 12,
+            "collection": "process_samples",
+            "index": 8
+          },
+          {
+            "capture_order": 13,
+            "collection": "process_samples",
+            "index": 9
+          },
+          {
+            "capture_order": 14,
+            "collection": "process_samples",
+            "index": 10
+          },
+          {
+            "capture_order": 15,
+            "collection": "process_samples",
+            "index": 11
+          },
+          {
+            "capture_order": 16,
+            "collection": "process_samples",
+            "index": 12
+          },
+          {
+            "capture_order": 17,
+            "collection": "process_samples",
+            "index": 13
+          },
+          {
+            "capture_order": 18,
+            "collection": "process_samples",
+            "index": 14
+          },
+          {
+            "capture_order": 19,
+            "collection": "process_samples",
+            "index": 15
+          },
+          {
+            "capture_order": 20,
+            "collection": "frames",
+            "index": 3
+          },
+          {
+            "capture_order": 21,
+            "collection": "frames",
+            "index": 4
+          },
+          {
+            "capture_order": 22,
+            "collection": "process_samples",
+            "index": 16
+          },
+          {
+            "capture_order": 23,
+            "collection": "process_samples",
+            "index": 17
+          },
+          {
+            "capture_order": 24,
+            "collection": "process_samples",
+            "index": 18
+          },
+          {
+            "capture_order": 25,
+            "collection": "process_samples",
+            "index": 19
+          },
+          {
+            "capture_order": 26,
+            "collection": "process_samples",
+            "index": 20
+          },
+          {
+            "capture_order": 27,
+            "collection": "process_samples",
+            "index": 21
+          },
+          {
+            "capture_order": 28,
+            "collection": "process_samples",
+            "index": 22
+          },
+          {
+            "capture_order": 29,
+            "collection": "process_samples",
+            "index": 23
+          },
+          {
+            "capture_order": 30,
+            "collection": "process_samples",
+            "index": 24
+          },
+          {
+            "capture_order": 31,
+            "collection": "process_samples",
+            "index": 25
+          },
+          {
+            "capture_order": 32,
+            "collection": "process_samples",
+            "index": 26
+          },
+          {
+            "capture_order": 33,
+            "collection": "process_samples",
+            "index": 27
+          },
+          {
+            "capture_order": 34,
+            "collection": "frames",
+            "index": 5
+          },
+          {
+            "capture_order": 35,
+            "collection": "frames",
+            "index": 6
+          },
+          {
+            "capture_order": 36,
+            "collection": "frames",
+            "index": 7
+          },
+          {
+            "capture_order": 37,
+            "collection": "frames",
+            "index": 8
+          },
+          {
+            "capture_order": 38,
+            "collection": "frames",
+            "index": 9
+          },
+          {
+            "capture_order": 39,
+            "collection": "frames",
+            "index": 10
+          },
+          {
+            "capture_order": 40,
+            "collection": "frames",
+            "index": 11
+          },
+          {
+            "capture_order": 41,
+            "collection": "process_samples",
+            "index": 28
+          },
+          {
+            "capture_order": 42,
+            "collection": "process_samples",
+            "index": 29
+          },
+          {
+            "capture_order": 43,
+            "collection": "process_samples",
+            "index": 30
+          },
+          {
+            "capture_order": 44,
+            "collection": "process_samples",
+            "index": 31
+          },
+          {
+            "capture_order": 45,
+            "collection": "process_samples",
+            "index": 32
+          },
+          {
+            "capture_order": 46,
+            "collection": "process_samples",
+            "index": 33
+          },
+          {
+            "capture_order": 47,
+            "collection": "process_samples",
+            "index": 34
+          },
+          {
+            "capture_order": 48,
+            "collection": "process_samples",
+            "index": 35
+          },
+          {
+            "capture_order": 49,
+            "collection": "process_samples",
+            "index": 36
+          },
+          {
+            "capture_order": 50,
+            "collection": "process_samples",
+            "index": 37
+          },
+          {
+            "capture_order": 51,
+            "collection": "process_samples",
+            "index": 38
+          },
+          {
+            "capture_order": 52,
+            "collection": "process_samples",
+            "index": 39
+          },
+          {
+            "capture_order": 53,
+            "collection": "process_samples",
+            "index": 40
+          },
+          {
+            "capture_order": 54,
+            "collection": "process_samples",
+            "index": 41
+          },
+          {
+            "capture_order": 55,
+            "collection": "frames",
+            "index": 12
+          },
+          {
+            "capture_order": 56,
+            "collection": "process_samples",
+            "index": 42
+          },
+          {
+            "capture_order": 57,
+            "collection": "process_samples",
+            "index": 43
+          },
+          {
+            "capture_order": 58,
+            "collection": "process_samples",
+            "index": 44
+          },
+          {
+            "capture_order": 59,
+            "collection": "process_samples",
+            "index": 45
+          },
+          {
+            "capture_order": 60,
+            "collection": "process_samples",
+            "index": 46
+          },
+          {
+            "capture_order": 61,
+            "collection": "process_samples",
+            "index": 47
+          },
+          {
+            "capture_order": 62,
+            "collection": "process_samples",
+            "index": 48
+          },
+          {
+            "capture_order": 63,
+            "collection": "process_samples",
+            "index": 49
+          },
+          {
+            "capture_order": 64,
+            "collection": "process_samples",
+            "index": 50
+          },
+          {
+            "capture_order": 65,
+            "collection": "process_samples",
+            "index": 51
+          },
+          {
+            "capture_order": 66,
+            "collection": "process_samples",
+            "index": 52
+          },
+          {
+            "capture_order": 67,
+            "collection": "process_samples",
+            "index": 53
+          },
+          {
+            "capture_order": 68,
+            "collection": "frames",
+            "index": 13
+          },
+          {
+            "capture_order": 69,
+            "collection": "frames",
+            "index": 14
+          },
+          {
+            "capture_order": 70,
+            "collection": "lifecycle",
+            "index": 0
+          },
+          {
+            "capture_order": 71,
+            "collection": "lifecycle",
+            "index": 1
+          },
+          {
+            "capture_order": 72,
+            "collection": "filesystem_checkpoints",
+            "index": 1
+          },
+          {
+            "capture_order": 73,
+            "collection": "rendered_frames",
+            "index": 0
+          },
+          {
+            "capture_order": 74,
+            "collection": "rendered_frames",
+            "index": 1
+          },
+          {
+            "capture_order": 75,
+            "collection": "rendered_frames",
+            "index": 2
+          },
+          {
+            "capture_order": 76,
+            "collection": "rendered_frames",
+            "index": 3
+          },
+          {
+            "capture_order": 77,
+            "collection": "rendered_frames",
+            "index": 4
+          },
+          {
+            "capture_order": 78,
+            "collection": "rendered_frames",
+            "index": 5
+          },
+          {
+            "capture_order": 79,
+            "collection": "rendered_frames",
+            "index": 6
+          },
+          {
+            "capture_order": 80,
+            "collection": "rendered_frames",
+            "index": 7
+          },
+          {
+            "capture_order": 81,
+            "collection": "rendered_frames",
+            "index": 8
+          },
+          {
+            "capture_order": 82,
+            "collection": "rendered_frames",
+            "index": 9
+          },
+          {
+            "capture_order": 83,
+            "collection": "rendered_frames",
+            "index": 10
+          },
+          {
+            "capture_order": 84,
+            "collection": "rendered_frames",
+            "index": 11
+          },
+          {
+            "capture_order": 85,
+            "collection": "rendered_frames",
+            "index": 12
+          },
+          {
+            "capture_order": 86,
+            "collection": "rendered_frames",
+            "index": 13
+          },
+          {
+            "capture_order": 87,
+            "collection": "rendered_frames",
+            "index": 14
+          }
+        ],
+        "files_before": [],
+        "files_after": [],
+        "filesystem_effects": [],
+        "truncated": false,
+        "truncation_details": {
+          "raw_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 1357,
+            "retained_bytes": 1357,
+            "observed_frames": 15,
+            "retained_frames": 15
+          },
+          "rendered_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 19266,
+            "retained_bytes": 19266,
+            "observed_frames": 15,
+            "retained_frames": 15
+          },
+          "normalized_terminal": {
+            "budget_bytes": 1000000,
+            "retained_bytes": 1357,
+            "omitted_frames": 0
+          },
+          "filesystem_before": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "filesystem_after": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "process": {
+            "sample_limit": 1000,
+            "sampling_partial": false,
+            "retained_samples": 54,
+            "sample_limit_reached": false,
+            "sampling_failures": 0,
+            "first_sampling_failure": null,
+            "coverage": "sampled"
+          }
+        },
+        "limitations": [
+          "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+          "Process trees are sampled and may omit short-lived descendants.",
+          "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+          "Filesystem observations are before/after snapshots, not syscall traces.",
+          "Inherited host environment variables are not recorded and may affect results.",
+          "No filesystem observation paths were selected; filesystem effects remain unknown."
+        ],
+        "residual_unknowns": [
+          {
+            "scope": "process",
+            "reason": "Process trees are sampled and may omit short-lived descendants."
+          },
+          {
+            "scope": "process",
+            "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+          },
+          {
+            "scope": "environment",
+            "reason": "Inherited host environment variables are not recorded."
+          },
+          {
+            "scope": "network",
+            "reason": "Network activity is not observed by this capture."
+          },
+          {
+            "scope": "filesystem",
+            "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+          }
+        ],
+        "cleanup": {
+          "owned_process_group": "verified",
+          "temporary_root": "removed"
+        }
+      },
+      "confidence": "observed",
+      "authority": "controlled-replay",
+      "environment": {
+        "id": "linux-x64",
+        "platform": "linux",
+        "architecture": "x64",
+        "isolation": "process"
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  ]
+}

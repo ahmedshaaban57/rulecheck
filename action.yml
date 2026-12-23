@@ -1,0 +1,64 @@
+name: RuleCheck firewall change review
+description: >
+  Compare current and proposed firewall rules against connectivity requirements. Fails the job when a
+  requirement changes, becomes unknown or violates its expectation, and uploads an HTML report.
+inputs:
+  current:
+    description: current rules (RuleCheck JSON, iptables-save, nft, Aerleon YAML or Cisco IOS)
+    required: true
+  proposed:
+    description: proposed rules, same formats
+    required: true
+  requirements:
+    description: rulecheck-requirements-v1 JSON
+    required: true
+  input-format:
+    description: auto, RuleCheck, iptables-save, ip6tables-save, nft, aerleon or cisco-ios
+    default: auto
+  extra-args:
+    description: more rulecheck compare arguments, for example "--acl EDGE_IN" or "--interfaces map.json"
+    default: ""
+  fail-on-change:
+    description: "true: fail the job on any requirement change (default); false: report only"
+    default: "true"
+  report-name:
+    description: name of the uploaded HTML report artifact
+    default: rulecheck-report
+outputs:
+  exit-code:
+    description: RuleCheck exit code (0 nothing changed, 1 a requirement changed, 2 unusable input)
+    value: ${{ steps.run.outputs.exit-code }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: python -m pip install --quiet pyyaml "${{ github.action_path }}"
+    - id: run
+      shell: bash
+      env:
+        NS_CURRENT: ${{ inputs.current }}
+        NS_PROPOSED: ${{ inputs.proposed }}
+        NS_REQS: ${{ inputs.requirements }}
+        NS_FORMAT: ${{ inputs.input-format }}
+        NS_EXTRA: ${{ inputs.extra-args }}
+        NS_FAIL: ${{ inputs.fail-on-change }}
+      run: |
+        set +e
+        fail=""; [ "$NS_FAIL" = "true" ] && fail="--fail-on-change"
+        # NS_EXTRA is split on spaces on purpose (several options)
+        python -m rulecheck compare --current "$NS_CURRENT" --proposed "$NS_PROPOSED" --requirements "$NS_REQS" \
+          --input-format "$NS_FORMAT" $NS_EXTRA $fail --html rulecheck-report.html | tee rulecheck-report.txt
+        rc=${PIPESTATUS[0]}
+        echo "exit-code=$rc" >> "$GITHUB_OUTPUT"
+        { echo '## RuleCheck firewall change review'; echo; echo '```'; cat rulecheck-report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+        exit $rc
+    - if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ inputs.report-name }}
+        path: |
+          rulecheck-report.html
+          rulecheck-report.txt

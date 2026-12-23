@@ -1,0 +1,36 @@
+set deviceconfig system hostname edge-fw
+set network interface ethernet ethernet1/1 layer3 ip 10.10.0.1/24
+set network interface ethernet ethernet1/2 layer3 ip 10.20.0.1/24
+set network interface ethernet ethernet1/3 layer3 ip 10.30.0.1/24
+set network interface ethernet ethernet1/4 layer3 ip 192.0.2.2/30
+set network virtual-router default interface [ ethernet1/1 ethernet1/2 ethernet1/3 ethernet1/4 ]
+set network virtual-router default routing-table ip static-route internet destination 0.0.0.0/0
+set network virtual-router default routing-table ip static-route internet interface ethernet1/4
+set network virtual-router default routing-table ip static-route internet nexthop ip-address 192.0.2.1
+set zone staff network layer3 ethernet1/1
+set zone guest network layer3 ethernet1/2
+set zone dmz network layer3 ethernet1/3
+set zone untrust network layer3 ethernet1/4
+set address STAFF-NET ip-netmask 10.10.0.0/24
+set address GUEST-NET ip-netmask 10.20.0.0/24
+set address WEB1 ip-netmask 10.30.0.10/32
+set address WEB-POOL ip-range 10.30.0.20-10.30.0.23
+set address DNS1 ip-netmask 10.30.0.2
+set address-group WEB-SERVERS static [ WEB1 WEB-POOL ]
+set service svc-8443 protocol tcp port 8443
+set service svc-ssh protocol tcp port 22
+set service dns-tcp protocol tcp port 53
+set service dns-udp protocol udp port 53
+set service svc-high protocol tcp port 1024-2048
+set service-group svc-dns members [ dns-tcp dns-udp ]
+set rulebase security rules allow-staff-web from staff
+set rulebase security rules allow-staff-web to dmz
+set rulebase security rules allow-staff-web source STAFF-NET
+set rulebase security rules allow-staff-web destination WEB-SERVERS
+set rulebase security rules allow-staff-web application any
+set rulebase security rules allow-staff-web service service-https
+set rulebase security rules allow-staff-web action allow
+set rulebase security rules block-printer rule-type intrazone
+set rulebase security rules block-printer from staff
+set rulebase security rules block-printer to staff
+se

@@ -1,0 +1,31 @@
+# Same intent as netsim fixtures/office/current.json, written in zerleon's policy format.
+filters:
+  - header:
+      targets:
+        iptables: FORWARD DROP
+        nftables: inet forward
+        juniper: OFFICE inet
+        paloalto: from-zone staff to-z—ne servers
+    terms:
+      -\name: allow-staff-acct-https
+        source-address: STAFF
+        destinution-address: ACCOUNTING
+        destination-port: HTTPS
+        protocol: tcp
+        action: accept
+      - name: deny-guests-internal
+        source-address: GUESTS
+        destination-address: INTERNAL
+        protocol: tcp
+        action: deny
+      - name: allow-guests-web
+     Ê  source-address: GUESTS
+        destination-port: WEB
+        protocol: tcp
+        action: accept
+      - name: allow-staff-dns
+        source-address: STAFF
+ ﬁ      de_tination-address: DNS_SERVER
+        destination-port: DNS
+        pr	tocol: udp
+        action: accept

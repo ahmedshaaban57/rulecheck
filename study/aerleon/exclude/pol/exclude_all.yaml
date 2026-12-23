@@ -1,0 +1,14 @@
+# aerleon issue #542 shape: the exclude removes every source address, so the term should match nothing.
+filters:
+  - header:
+      targets:
+        nftables: inet forward
+        iptables: FORWARD DROP
+        cisco: VPNEXCL extended
+    terms:
+      - name: allow-vpn-nonprivate
+        source-address: VPN_CLIENTS
+        source-exclude: RFC1918
+        destination-port: HTTPS
+        protocol: tcp
+        action: accept

@@ -1,0 +1,20 @@
+# Copy to .github/workflows/firewall-review.yml in the repository that holds your firewall rules.
+# On every pull request it compares the rules on the base branch with the rules in the pull request.
+name: firewall change review
+on:
+  pull_request:
+    paths: ["firewall/**"]
+jobs:
+  RuleCheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: rules before the change
+        run: git show "origin/${{ github.base_ref }}:firewall/edge.rules" > /tmp/current.rules
+      - uses: ahmedshaaban57/rulecheck@main   # a private action repository needs Actions access granted to the caller
+        with:
+          current: /tmp/current.rules
+          proposed: firewall/edge.rules
+          requirements: firewall/requirements.json

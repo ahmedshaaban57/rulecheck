@@ -1,0 +1,264 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T01:38:42+00:00"
+  },
+  "request": {
+    "tool": "inspect_artifact",
+    "arguments": {
+      "path": "/home/user/upstream/artifacts/aerleon-1.18.0-py3-none-any.whl",
+      "detail": "summary"
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_c6c4fe9f074245e152b93261377643ee3e9e7924ce250afe454b14fbd15a521e",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "file",
+        "sha256": "24d3c9318312007dd14c18878754629edd853a1c355ff06d9178a7561e68c4f8",
+        "selection": null,
+        "format": "zip",
+        "architecture": null
+      },
+      "name": "aerleon-1.18.0-py3-none-any.whl",
+      "local_path": "/home/user/upstream/artifacts/aerleon-1.18.0-py3-none-any.whl"
+    },
+    "provider": {
+      "id": "rea-analysis-view",
+      "name": "REA analysis view projection",
+      "version": "1"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis-view",
+    "operation": "inspect_analysis_view",
+    "parameters": {
+      "parent_evidence_id": "ev_4df8e4f764e0f017a7fc3bdf9ddd78f240942b386175005d928f146e611ad7de",
+      "view": {
+        "kind": "summary"
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "kind": "summary",
+      "view": {
+        "kind": "summary"
+      },
+      "parent_evidence_id": "ev_4df8e4f764e0f017a7fc3bdf9ddd78f240942b386175005d928f146e611ad7de",
+      "parent_digest": "4df8e4f764e0f017a7fc3bdf9ddd78f240942b386175005d928f146e611ad7de",
+      "view_digest": "812788f6f907b1ad405b624f0859716aea70baf88b23e62b09709edc8bb5e161",
+      "artifact": {
+        "path": "/home/user/upstream/artifacts/aerleon-1.18.0-py3-none-any.whl",
+        "sha256": "24d3c9318312007dd14c18878754629edd853a1c355ff06d9178a7561e68c4f8"
+      },
+      "coverage": {
+        "status": "complete-within-view",
+        "examined": 245,
+        "total": 245,
+        "next_offset": null,
+        "exhausted": true
+      },
+      "limitations": [
+        "Inspection derives bounded static hypotheses and next probes; it does not execute the artifact or claim format-specific semantics.",
+        "ZIP inventory lists central-directory entries only. Non-entry bytes, including leading bytes before the first entry such as a self-extractor stub, an APK Signing Block before the central directory or a ZIP comment after it, are not occurrences."
+      ],
+      "unknowns": [
+        "Inventory does not establish application runtime behavior or complete format-specific analysis."
+      ],
+      "parent_operation": "inspect_artifact",
+      "summary": {
+        "source_coverage": {
+          "scope": "container-entries",
+          "status": "complete"
+        },
+        "manifest": {
+          "manifest_id": "agm_d9fa2648c39da14661057487ec8bb6b3b109a2bfae5e4136769256820368f1ce",
+          "root_artifact_id": "art_ea668483e00282d2903b08e9606b853a32f7e66a5f93d5d0dc81b9339d77908c",
+          "root_sha256": "24d3c9318312007dd14c18878754629edd853a1c355ff06d9178a7561e68c4f8",
+          "root_format": "zip",
+          "graph_sha256": "3e7e9fb5b4f0473f5831547a90790a92735c898ce03eaa087ea7cefa5dd3c68c",
+          "node_count": 80,
+          "occurrence_count": 83,
+          "edge_count": 82
+        },
+        "available_counts": {
+          "nodes": 80,
+          "occurrences": 83,
+          "edges": 82,
+          "integrity_contradictions": 0
+        },
+        "observed_entry_kind_counts": {
+          "file": 83,
+          "directory": 0,
+          "symlink": 0,
+          "slice": 0
+        },
+        "source_complete": true,
+        "inventory_evidence_ids": [
+          "ev_9b4beda53fe9746fbaec618bf89dbd38b62cba4b6a911cc5b4658f9866b06c65"
+        ],
+        "inspection": {
+          "coverage": {
+            "status": "complete-within-substeps",
+            "substeps_completed": 1,
+            "observations_retained": 1,
+            "observations_omitted": 0,
+            "hypotheses_retained": 0,
+            "hypotheses_omitted": 0,
+            "unexplored_branches_retained": 0,
+            "unexplored_branches_omitted": 0,
+            "next_probes_retained": 0,
+            "next_probes_omitted": 0
+          },
+          "unexplored_branches": []
+        },
+        "limitation_count": 2
+      }
+    },
+    "confidence": "derived",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "Inspection derives bounded static hypotheses and next probes; it does not execute the artifact or claim format-specific semantics.",
+      "ZIP inventory lists central-directory entries only. Non-entry bytes, including leading bytes before the first entry such as a self-extractor stub, an APK Signing Block before the central directory or a ZIP comment after it, are not occurrences."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "/home/user/upstream/artifacts/aerleon-1.18.0-py3-none-any.whl"
+      }
+    ],
+    "evidence_links": [
+      "ev_4df8e4f764e0f017a7fc3bdf9ddd78f240942b386175005d928f146e611ad7de"
+    ]
+  },
+  "content": [
+    {
+      "evidence_id": "ev_c6c4fe9f074245e152b93261377643ee3e9e7924ce250afe454b14fbd15a521e",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "file",
+          "sha256": "24d3c9318312007dd14c18878754629edd853a1c355ff06d9178a7561e68c4f8",
+          "selection": null,
+          "format": "zip",
+          "architecture": null
+        },
+        "name": "aerleon-1.18.0-py3-none-any.whl",
+        "local_path": "/home/user/upstream/artifacts/aerleon-1.18.0-py3-none-any.whl"
+      },
+      "provider": {
+        "id": "rea-analysis-view",
+        "name": "REA analysis view projection",
+        "version": "1"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis-view",
+      "operation": "inspect_analysis_view",
+      "parameters": {
+        "parent_evidence_id": "ev_4df8e4f764e0f017a7fc3bdf9ddd78f240942b386175005d928f146e611ad7de",
+        "view": {
+          "kind": "summary"
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "kind": "summary",
+        "view": {
+          "kind": "summary"
+        },
+        "parent_evidence_id": "ev_4df8e4f764e0f017a7fc3bdf9ddd78f240942b386175005d928f146e611ad7de",
+        "parent_digest": "4df8e4f764e0f017a7fc3bdf9ddd78f240942b386175005d928f146e611ad7de",
+        "view_digest": "812788f6f907b1ad405b624f0859716aea70baf88b23e62b09709edc8bb5e161",
+        "artifact": {
+          "path": "/home/user/upstream/artifacts/aerleon-1.18.0-py3-none-any.whl",
+          "sha256": "24d3c9318312007dd14c18878754629edd853a1c355ff06d9178a7561e68c4f8"
+        },
+        "coverage": {
+          "status": "complete-within-view",
+          "examined": 245,
+          "total": 245,
+          "next_offset": null,
+          "exhausted": true
+        },
+        "limitations": [
+          "Inspection derives bounded static hypotheses and next probes; it does not execute the artifact or claim format-specific semantics.",
+          "ZIP inventory lists central-directory entries only. Non-entry bytes, including leading bytes before the first entry such as a self-extractor stub, an APK Signing Block before the central directory or a ZIP comment after it, are not occurrences."
+        ],
+        "unknowns": [
+          "Inventory does not establish application runtime behavior or complete format-specific analysis."
+        ],
+        "parent_operation": "inspect_artifact",
+        "summary": {
+          "source_coverage": {
+            "scope": "container-entries",
+            "status": "complete"
+          },
+          "manifest": {
+            "manifest_id": "agm_d9fa2648c39da14661057487ec8bb6b3b109a2bfae5e4136769256820368f1ce",
+            "root_artifact_id": "art_ea668483e00282d2903b08e9606b853a32f7e66a5f93d5d0dc81b9339d77908c",
+            "root_sha256": "24d3c9318312007dd14c18878754629edd853a1c355ff06d9178a7561e68c4f8",
+            "root_format": "zip",
+            "graph_sha256": "3e7e9fb5b4f0473f5831547a90790a92735c898ce03eaa087ea7cefa5dd3c68c",
+            "node_count": 80,
+            "occurrence_count": 83,
+            "edge_count": 82
+          },
+          "available_counts": {
+            "nodes": 80,
+            "occurrences": 83,
+            "edges": 82,
+            "integrity_contradictions": 0
+          },
+          "observed_entry_kind_counts": {
+            "file": 83,
+            "directory": 0,
+            "symlink": 0,
+            "slice": 0
+          },
+          "source_complete": true,
+          "inventory_evidence_ids": [
+            "ev_9b4beda53fe9746fbaec618bf89dbd38b62cba4b6a911cc5b4658f9866b06c65"
+          ],
+          "inspection": {
+            "coverage": {
+              "status": "complete-within-substeps",
+              "substeps_completed": 1,
+              "observations_retained": 1,
+              "observations_omitted": 0,
+              "hypotheses_retained": 0,
+              "hypotheses_omitted": 0,
+              "unexplored_branches_retained": 0,
+              "unexplored_branches_omitted": 0,
+              "next_probes_retained": 0,
+              "next_probes_omitted": 0
+            },
+            "unexplored_branches": []
+          },
+          "limitation_count": 2
+        }
+      },
+      "confidence": "derived",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "Inspection derives bounded static hypotheses and next probes; it does not execute the artifact or claim format-specific semantics.",
+        "ZIP inventory lists central-directory entries only. Non-entry bytes, including leading bytes before the first entry such as a self-extractor stub, an APK Signing Block before the central directory or a ZIP comment after it, are not occurrences."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/home/user/upstream/artifacts/aerleon-1.18.0-py3-none-any.whl"
+        }
+      ],
+      "evidence_links": [
+        "ev_4df8e4f764e0f017a7fc3bdf9ddd78f240942b386175005d928f146e611ad7de"
+      ]
+    }
+  ]
+}

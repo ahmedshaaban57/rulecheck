@@ -1,0 +1,895 @@
+{
+ "suite": "fuzz",
+ "seed": 1,
+ "n": 2000,
+ "generated": "2026-12-21 15:52:40",
+ "formats": {
+  "iptables-save": {
+   "cases": 2000,
+   "pass": 1991,
+   "fail": 9,
+   "not_run": 0,
+   "parsed_ok": 965,
+   "clean_error_exit2": 1035,
+   "subprocess_runs": 50,
+   "long_message_warnings": 0,
+   "kernel_checked": 2000,
+   "kernel_rejected": 1294,
+   "kernel_rejected_netsim_unusable": 836,
+   "kernel_rejected_netsim_caveated": 448,
+   "kernel_rejected_line_not_read": 1,
+   "kernel_rejected_confident_FAIL": 9,
+   "seed_files": 18,
+   "ops": {
+    "swap_lines": 126,
+    "garbage_line": 112,
+    "del_line": 146,
+    "dup_line": 69,
+    "nulls": 41,
+    "flip": 178,
+    "badcidr": 144,
+    "multi": 156,
+    "truncate": 208,
+    "huge": 148,
+    "strip_close": 52,
+    "binary": 74,
+    "keyword": 222,
+    "crlf": 30,
+    "insert": 105,
+    "empty": 17,
+    "longline": 52,
+    "huge_blob": 25,
+    "nest": 52,
+    "unicode": 43
+   }
+  },
+  "nft": {
+   "cases": 2000,
+   "pass": 1991,
+   "fail": 9,
+   "not_run": 0,
+   "parsed_ok": 761,
+   "clean_error_exit2": 1239,
+   "subprocess_runs": 50,
+   "long_message_warnings": 1,
+   "kernel_checked": 1972,
+   "kernel_rejected": 1516,
+   "kernel_rejected_netsim_unusable": 1057,
+   "kernel_rejected_netsim_caveated": 450,
+   "kernel_rejected_line_not_read": 0,
+   "kernel_rejected_confident_FAIL": 9,
+   "seed_files": 21,
+   "ops": {
+    "truncate": 176,
+    "longline": 54,
+    "dup_line": 80,
+    "flip": 182,
+    "badcidr": 151,
+    "del_line": 149,
+    "huge": 153,
+    "nest": 52,
+    "garbage_line": 137,
+    "keyword": 237,
+    "huge_blob": 25,
+    "strip_close": 59,
+    "multi": 160,
+    "insert": 97,
+    "empty": 16,
+    "swap_lines": 116,
+    "nulls": 38,
+    "unicode": 40,
+    "binary": 54,
+    "crlf": 24
+   }
+  },
+  "netsim": {
+   "cases": 2000,
+   "pass": 2000,
+   "fail": 0,
+   "not_run": 0,
+   "parsed_ok": 765,
+   "clean_error_exit2": 1235,
+   "subprocess_runs": 50,
+   "long_message_warnings": 7,
+   "kernel_checked": 0,
+   "kernel_rejected": 0,
+   "kernel_rejected_netsim_unusable": 0,
+   "kernel_rejected_netsim_caveated": 0,
+   "kernel_rejected_line_not_read": 0,
+   "kernel_rejected_confident_FAIL": 0,
+   "seed_files": 6,
+   "ops": {
+    "longline": 65,
+    "flip": 169,
+    "del_line": 150,
+    "keyword": 225,
+    "huge": 141,
+    "swap_lines": 130,
+    "multi": 148,
+    "insert": 118,
+    "unicode": 41,
+    "nulls": 38,
+    "badcidr": 159,
+    "garbage_line": 118,
+    "dup_line": 71,
+    "truncate": 186,
+    "empty": 29,
+    "crlf": 19,
+    "binary": 58,
+    "nest": 63,
+    "huge_blob": 16,
+    "strip_close": 56
+   }
+  },
+  "aerleon": {
+   "cases": 2000,
+   "pass": 2000,
+   "fail": 0,
+   "not_run": 0,
+   "parsed_ok": 943,
+   "clean_error_exit2": 1057,
+   "subprocess_runs": 50,
+   "long_message_warnings": 1,
+   "kernel_checked": 0,
+   "kernel_rejected": 0,
+   "kernel_rejected_netsim_unusable": 0,
+   "kernel_rejected_netsim_caveated": 0,
+   "kernel_rejected_line_not_read": 0,
+   "kernel_rejected_confident_FAIL": 0,
+   "seed_files": 9,
+   "ops": {
+    "nest": 50,
+    "truncate": 468,
+    "flip": 183,
+    "swap_lines": 112,
+    "del_line": 158,
+    "dup_line": 79,
+    "keyword": 215,
+    "insert": 106,
+    "garbage_line": 117,
+    "multi": 160,
+    "strip_close": 56,
+    "crlf": 26,
+    "nulls": 39,
+    "longline": 61,
+    "binary": 62,
+    "huge": 36,
+    "unicode": 36,
+    "huge_blob": 18,
+    "empty": 18
+   }
+  },
+  "cisco-ios": {
+   "cases": 2000,
+   "pass": 2000,
+   "fail": 0,
+   "not_run": 0,
+   "parsed_ok": 1328,
+   "clean_error_exit2": 672,
+   "subprocess_runs": 50,
+   "long_message_warnings": 3,
+   "kernel_checked": 0,
+   "kernel_rejected": 0,
+   "kernel_rejected_netsim_unusable": 0,
+   "kernel_rejected_netsim_caveated": 0,
+   "kernel_rejected_line_not_read": 0,
+   "kernel_rejected_confident_FAIL": 0,
+   "seed_files": 3,
+   "ops": {
+    "truncate": 310,
+    "dup_line": 87,
+    "multi": 143,
+    "strip_close": 64,
+    "keyword": 227,
+    "badcidr": 116,
+    "del_line": 145,
+    "swap_lines": 110,
+    "insert": 102,
+    "huge": 104,
+    "flip": 174,
+    "crlf": 18,
+    "garbage_line": 123,
+    "nest": 63,
+    "unicode": 41,
+    "nulls": 38,
+    "empty": 18,
+    "binary": 46,
+    "longline": 50,
+    "huge_blob": 21
+   }
+  },
+  "cisco-asa": {
+   "cases": 2000,
+   "pass": 2000,
+   "fail": 0,
+   "not_run": 0,
+   "parsed_ok": 1425,
+   "clean_error_exit2": 575,
+   "subprocess_runs": 50,
+   "long_message_warnings": 0,
+   "kernel_checked": 0,
+   "kernel_rejected": 0,
+   "kernel_rejected_netsim_unusable": 0,
+   "kernel_rejected_netsim_caveated": 0,
+   "kernel_rejected_line_not_read": 0,
+   "kernel_rejected_confident_FAIL": 0,
+   "seed_files": 2,
+   "ops": {
+    "flip": 184,
+    "swap_lines": 124,
+    "huge": 144,
+    "keyword": 229,
+    "multi": 179,
+    "unicode": 35,
+    "nest": 53,
+    "del_line": 145,
+    "badcidr": 169,
+    "nulls": 33,
+    "insert": 91,
+    "binary": 62,
+    "garbage_line": 106,
+    "longline": 60,
+    "dup_line": 68,
+    "truncate": 201,
+    "crlf": 17,
+    "empty": 24,
+    "huge_blob": 27,
+    "strip_close": 49
+   }
+  },
+  "junos": {
+   "cases": 2000,
+   "pass": 2000,
+   "fail": 0,
+   "not_run": 0,
+   "parsed_ok": 1400,
+   "clean_error_exit2": 600,
+   "subprocess_runs": 50,
+   "long_message_warnings": 2,
+   "kernel_checked": 0,
+   "kernel_rejected": 0,
+   "kernel_rejected_netsim_unusable": 0,
+   "kernel_rejected_netsim_caveated": 0,
+   "kernel_rejected_line_not_read": 0,
+   "kernel_rejected_confident_FAIL": 0,
+   "seed_files": 4,
+   "ops": {
+    "huge_blob": 17,
+    "nest": 65,
+    "huge": 162,
+    "keyword": 221,
+    "empty": 22,
+    "swap_lines": 106,
+    "flip": 187,
+    "garbage_line": 107,
+    "del_line": 154,
+    "badcidr": 159,
+    "truncate": 180,
+    "insert": 95,
+    "strip_close": 68,
+    "multi": 157,
+    "unicode": 43,
+    "longline": 67,
+    "dup_line": 70,
+    "binary": 61,
+    "nulls": 40,
+    "crlf": 19
+   }
+  },
+  "panos": {
+   "cases": 2000,
+   "pass": 2000,
+   "fail": 0,
+   "not_run": 0,
+   "parsed_ok": 1054,
+   "clean_error_exit2": 946,
+   "subprocess_runs": 50,
+   "long_message_warnings": 0,
+   "kernel_checked": 0,
+   "kernel_rejected": 0,
+   "kernel_rejected_netsim_unusable": 0,
+   "kernel_rejected_netsim_caveated": 0,
+   "kernel_rejected_line_not_read": 0,
+   "kernel_rejected_confident_FAIL": 0,
+   "seed_files": 4,
+   "ops": {
+    "flip": 197,
+    "nulls": 47,
+    "insert": 92,
+    "unicode": 37,
+    "multi": 189,
+    "badcidr": 180,
+    "del_line": 167,
+    "binary": 55,
+    "truncate": 181,
+    "keyword": 230,
+    "longline": 58,
+    "swap_lines": 92,
+    "garbage_line": 103,
+    "crlf": 16,
+    "huge": 141,
+    "nest": 65,
+    "empty": 19,
+    "dup_line": 61,
+    "strip_close": 51,
+    "huge_blob": 19
+   }
+  }
+ },
+ "failures": [
+  {
+   "signature": "iptables-save | FAIL-confident-but-kernel-rejects | unknown option N",
+   "count": 1,
+   "seed": "1/iptables-save/693",
+   "op": "insert",
+   "origin": "gen_netfilter:iptables:903",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "iptables-save"
+   ],
+   "detail": "iptables-restore v1.8.10 (nf_tables): unknown option \"--log-prefaccess-listix\"\nError occurred at line: 12\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+   "size": 1371,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "# Generated by gen_netfilter (iptables-save format)\n*filter\n:INPUT ACCEPT [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -m comment --comment return -j ACCEPT\n-A FORWARD -s 192.0.0.0/20 -p tcp -m comment --comment ssh25 -j ACCEPT\n-A FORWARD -p ic",
+   "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_unknown_opti_1_iptables-save_693.txt"
+  },
+  {
+   "signature": "iptables-save | FAIL-confident-but-kernel-rejects | bad rate N'",
+   "count": 1,
+   "seed": "1/iptables-save/704",
+   "op": "huge",
+   "origin": "fixtures/ufw/current.rules",
+   "argv": [
+    "export",
+    "--config",
+    "<dir>/config.txt",
+    "--format",
+    "cisco-ios",
+    "--input-format",
+    "iptables-save"
+   ],
+   "detail": "iptables-restore v1.8.10 (nf_tables): bad rate \"4294967296/min\"'\nError occurred at line: 64\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+   "size": 4879,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "# Generated by iptables-save (ufw 0.36.2, captured in study/scenarios/ufw_route.sh)\n*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n:ufw-after-forward - [0:0]\n:ufw-after-input - [0:0]\n:ufw-after-logging-forward - [0:0]\n:ufw-after-logging-input - [0:0]\n:ufw-after-logging-output - [",
+   "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_bad_rate_N__1_iptables-save_704.txt"
+  },
+  {
+   "signature": "iptables-save | FAIL-confident-but-kernel-rejects | host/network N not found",
+   "count": 1,
+   "seed": "1/iptables-save/740",
+   "op": "badcidr",
+   "origin": "fixtures/ufw/current.rules",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "iptables-save"
+   ],
+   "detail": "iptables-restore v1.8.10 (nf_tables): host/network `10.0.0.1-10.0.0.0' not found\nError occurred at line: 82\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+   "size": 4869,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "# Generated by iptables-save (ufw 0.36.2, captured in study/scenarios/ufw_route.sh)\n*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n:ufw-after-forward - [0:0]\n:ufw-after-input - [0:0]\n:ufw-after-logging-forward - [0:0]\n:ufw-after-logging-input - [0:0]\n:ufw-after-logging-output - [",
+   "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_host_network_1_iptables-save_740.txt"
+  },
+  {
+   "signature": "iptables-save | FAIL-confident-but-kernel-rejects | line N failed",
+   "count": 3,
+   "seed": "1/iptables-save/777",
+   "op": "longline",
+   "origin": "fixtures/ufw/proposed.rules",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "iptables-save"
+   ],
+   "detail": "iptables-restore: line 2 failed",
+   "size": 1004870,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "# GenAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_line_N_faile_1_iptables-save_777.txt.head (first 2000 of 1004870 bytes)"
+  },
+  {
+   "signature": "iptables-save | FAIL-confident-but-kernel-rejects | Parameter too long!",
+   "count": 2,
+   "seed": "1/iptables-save/927",
+   "op": "nest",
+   "origin": "gen_netfilter:iptables:903",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "iptables-save"
+   ],
+   "detail": "iptables-restore v1.8.10 (nf_tables): Parameter too long!\nError occurred at line: 10\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+   "size": 101360,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "# Generated by gen_netfilter (iptables-save format)\n*filter\n:INPUT ACCEPT [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -m comment --comment return -j ACCEPT\n-A FORWARD -s 192.0.0.0/20 -p tcp -m comment --comment ssh25 -j ACCEPT\n-A FORWARD -p ic",
+   "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_Parameter_to_1_iptables-save_927.txt"
+  },
+  {
+   "signature": "iptables-save | FAIL-confident-but-kernel-rejects | invalid mask N specified",
+   "count": 1,
+   "seed": "1/iptables-save/1676",
+   "op": "badcidr",
+   "origin": "fixtures/ufw/current.rules",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "iptables-save"
+   ],
+   "detail": "iptables-restore v1.8.10 (nf_tables): invalid mask `129' specified\nError occurred at line: 81\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+   "size": 4863,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "# Generated by iptables-save (ufw 0.36.2, captured in study/scenarios/ufw_route.sh)\n*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n:ufw-after-forward - [0:0]\n:ufw-after-input - [0:0]\n:ufw-after-logging-forward - [0:0]\n:ufw-after-logging-input - [0:0]\n:ufw-after-logging-output - [",
+   "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_invalid_mask_1_iptables-save_1676.txt"
+  },
+  {
+   "signature": "nft | FAIL-confident-but-kernel-rejects | Error: syntax error, unexpected accept",
+   "count": 4,
+   "seed": "1/nft/627",
+   "op": "keyword",
+   "origin": "gen_netfilter:nft:909",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "nft"
+   ],
+   "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:21:53-58: Error: syntax error, unexpected accept\n    type nat hook prerouting priority dstnat; polcy accept;\n                                                    ^^^^^^",
+   "size": 1822,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "table inet filter {\n  chain forward {\n    type filter hook forward priority filter; policy drop;\n    ip daddr 203.0.113.32/31 tcp dport { 24012-24013, 80-82 } counter accept comment \"mail49\"\n    meta nfproto ipv4 ip saddr 10.2.0.0/29 udp dport 123 counter drop comment \"web30\"\n    ip saddr 10.1.128.2",
+   "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_627.txt"
+  },
+  {
+   "signature": "nft | FAIL-confident-but-kernel-rejects | Error: syntax error, unexpected /, expecting comma or '}'",
+   "count": 1,
+   "seed": "1/nft/730",
+   "op": "badcidr",
+   "origin": "gen_netfilter:nft:907",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "nft"
+   ],
+   "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:7:32-32: Error: syntax error, unexpected /, expecting comma or '}'\n    ip saddr { 10.2.66.101/32, /24, 10.2.67.0/24 } counter accept comment \"mon93\"\n                               ^",
+   "size": 1557,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "table inet filter {\n  chain UC1 {\n    ip saddr 172.0.0.0/8 udp dport 80-81 counter drop comment \"mon27\"\n    meta l4proto icmp counter accept comment \"ci53\"\n    return\n    ip saddr 10.1.128.0/20 ip daddr 172.16.8.0/22 tcp dport 5432 counter drop comment \"web92\"\n    ip saddr { 10.2.66.101/32, /24, 10.",
+   "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_730.txt"
+  },
+  {
+   "signature": "nft | FAIL-confident-but-kernel-rejects | Error: invalid priority expression value in this context.",
+   "count": 1,
+   "seed": "1/nft/929",
+   "op": "huge",
+   "origin": "tests/data/aerleon-1.18.0/ipv6_family/v6only_inet.nft",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "nft"
+   ],
+   "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:12:34-68: Error: invalid priority expression value in this context.\n        type filter hook forward priority 99999999999999999999999999; policy drop;\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+   "size": 499,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "table ip filtering_policies {\n    chain deny-guests-internal {\n        ip saddr 10.20.0.0/24 ip daddr 10.0.0.0/8 drop\n    }\n    chain v6only-web {\n        tcp dport 443 ct state new accept\n    }\n    chain allow-dns {\n        udp dport 53 ct state new accept\n    }\n    chain root0 {\n        type filte",
+   "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_invalid_priority_1_nft_929.txt"
+  },
+  {
+   "signature": "nft | FAIL-confident-but-kernel-rejects | Error: syntax error, unexpected string, expecting comma or '",
+   "count": 2,
+   "seed": "1/nft/1276",
+   "op": "badcidr",
+   "origin": "gen_netfilter:nft:907",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "nft"
+   ],
+   "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:7:23-25: Error: syntax error, unexpected string, expecting comma or '}'\n    ip saddr { fe80::1::2/64, 10.1.3.0/24, 10.2.67.0/24 } counter accept comment \"mon93\"\n                      ^^^",
+   "size": 1564,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "table inet filter {\n  chain UC1 {\n    ip saddr 172.0.0.0/8 udp dport 80-81 counter drop comment \"mon27\"\n    meta l4proto icmp counter accept comment \"ci53\"\n    return\n    ip saddr 10.1.128.0/20 ip daddr 172.16.8.0/22 tcp dport 5432 counter drop comment \"web92\"\n    ip saddr { fe80::1::2/64, 10.1.3.0/",
+   "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_1276.txt"
+  },
+  {
+   "signature": "nft | FAIL-confident-but-kernel-rejects | Error: syntax error, unexpected string",
+   "count": 1,
+   "seed": "1/nft/1423",
+   "op": "keyword",
+   "origin": "gen_netfilter:nft:907",
+   "argv": [
+    "analyze",
+    "--config",
+    "<dir>/config.txt",
+    "--input-format",
+    "nft"
+   ],
+   "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:8:31-35: Error: syntax error, unexpected string\n    ip daddr 10.2.0.0/16 icmp dport 21 counter drop comment \"ssh98\"\n                              ^^^^^",
+   "size": 1566,
+   "minimised": "(not reproducible in the minimiser)",
+   "input_head": "table inet filter {\n  chain UC1 {\n    ip saddr 172.0.0.0/8 udp dport 80-81 counter drop comment \"mon27\"\n    meta l4proto icmp counter accept comment \"ci53\"\n    return\n    ip saddr 10.1.128.0/20 ip daddr 172.16.8.0/22 tcp dport 5432 counter drop comment \"web92\"\n    ip saddr { 10.2.66.101/32, 10.1.3.0",
+   "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_1423.txt"
+  }
+ ],
+ "signatures": {
+  "iptables-save | FAIL-confident-but-kernel-rejects | unknown option N": {
+   "count": 1,
+   "examples": [
+    {
+     "seed": "1/iptables-save/693",
+     "op": "insert",
+     "origin": "gen_netfilter:iptables:903",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "iptables-save"
+     ],
+     "detail": "iptables-restore v1.8.10 (nf_tables): unknown option \"--log-prefaccess-listix\"\nError occurred at line: 12\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+     "size": 1371,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "# Generated by gen_netfilter (iptables-save format)\n*filter\n:INPUT ACCEPT [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -m comment --comment return -j ACCEPT\n-A FORWARD -s 192.0.0.0/20 -p tcp -m comment --comment ssh25 -j ACCEPT\n-A FORWARD -p ic",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_unknown_opti_1_iptables-save_693.txt"
+    }
+   ]
+  },
+  "iptables-save | FAIL-confident-but-kernel-rejects | bad rate N'": {
+   "count": 1,
+   "examples": [
+    {
+     "seed": "1/iptables-save/704",
+     "op": "huge",
+     "origin": "fixtures/ufw/current.rules",
+     "argv": [
+      "export",
+      "--config",
+      "<dir>/config.txt",
+      "--format",
+      "cisco-ios",
+      "--input-format",
+      "iptables-save"
+     ],
+     "detail": "iptables-restore v1.8.10 (nf_tables): bad rate \"4294967296/min\"'\nError occurred at line: 64\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+     "size": 4879,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "# Generated by iptables-save (ufw 0.36.2, captured in study/scenarios/ufw_route.sh)\n*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n:ufw-after-forward - [0:0]\n:ufw-after-input - [0:0]\n:ufw-after-logging-forward - [0:0]\n:ufw-after-logging-input - [0:0]\n:ufw-after-logging-output - [",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_bad_rate_N__1_iptables-save_704.txt"
+    }
+   ]
+  },
+  "iptables-save | FAIL-confident-but-kernel-rejects | host/network N not found": {
+   "count": 1,
+   "examples": [
+    {
+     "seed": "1/iptables-save/740",
+     "op": "badcidr",
+     "origin": "fixtures/ufw/current.rules",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "iptables-save"
+     ],
+     "detail": "iptables-restore v1.8.10 (nf_tables): host/network `10.0.0.1-10.0.0.0' not found\nError occurred at line: 82\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+     "size": 4869,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "# Generated by iptables-save (ufw 0.36.2, captured in study/scenarios/ufw_route.sh)\n*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n:ufw-after-forward - [0:0]\n:ufw-after-input - [0:0]\n:ufw-after-logging-forward - [0:0]\n:ufw-after-logging-input - [0:0]\n:ufw-after-logging-output - [",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_host_network_1_iptables-save_740.txt"
+    }
+   ]
+  },
+  "iptables-save | FAIL-confident-but-kernel-rejects | line N failed": {
+   "count": 3,
+   "examples": [
+    {
+     "seed": "1/iptables-save/777",
+     "op": "longline",
+     "origin": "fixtures/ufw/proposed.rules",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "iptables-save"
+     ],
+     "detail": "iptables-restore: line 2 failed",
+     "size": 1004870,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "# GenAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_line_N_faile_1_iptables-save_777.txt.head (first 2000 of 1004870 bytes)"
+    },
+    {
+     "seed": "1/iptables-save/934",
+     "op": "del_line",
+     "origin": "gen_netfilter:iptables:910",
+     "argv": [
+      "diff",
+      "--current",
+      "<dir>/config.txt",
+      "--proposed",
+      "/tmp/nsgood-z0cz8yzp/good.txt",
+      "--input-format",
+      "iptables-save"
+     ],
+     "detail": "iptables-restore: line 50 failed",
+     "size": 4069,
+     "input_head": "# Generated by gen_netfilter (iptables-save format)\n:INPUT ACCEPT [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -m comment --comment return -j ACCEPT\n-A FORWARD -s 10.2.0.120/29 -p 17 -m comment --comment ldap35 -j ACCEPT\n-A FORWARD -s 198.51.0.",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_line_N_faile_1_iptables-save_934.txt"
+    },
+    {
+     "seed": "1/iptables-save/1993",
+     "op": "del_line",
+     "origin": "gen_netfilter:iptables:907",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--json"
+     ],
+     "detail": "iptables-restore: line 15 failed",
+     "size": 890,
+     "input_head": "# Generated by gen_netfilter (iptables-save format)\n:INPUT ACCEPT [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -m comment --comment return -j ACCEPT\n-A FORWARD -d 10.2.0.0/16 -p icmp -m icmp --icmp-type 5 -m comment --comment bkp21 -j DROP\n-A F",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_line_N_faile_1_iptables-save_1993.txt"
+    }
+   ]
+  },
+  "iptables-save | FAIL-confident-but-kernel-rejects | Parameter too long!": {
+   "count": 2,
+   "examples": [
+    {
+     "seed": "1/iptables-save/927",
+     "op": "nest",
+     "origin": "gen_netfilter:iptables:903",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "iptables-save"
+     ],
+     "detail": "iptables-restore v1.8.10 (nf_tables): Parameter too long!\nError occurred at line: 10\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+     "size": 101360,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "# Generated by gen_netfilter (iptables-save format)\n*filter\n:INPUT ACCEPT [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n-A FORWARD -m conntrack --ctstate RELATED,ESTABLISHED -m comment --comment return -j ACCEPT\n-A FORWARD -s 192.0.0.0/20 -p tcp -m comment --comment ssh25 -j ACCEPT\n-A FORWARD -p ic",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_Parameter_to_1_iptables-save_927.txt"
+    },
+    {
+     "seed": "1/iptables-save/1263",
+     "op": "longline",
+     "origin": "fixtures/ufw/proposed.rules",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "iptables-save"
+     ],
+     "detail": "iptables-restore v1.8.10 (nf_tables): Parameter too long!\nError occurred at line: 56\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+     "size": 1004869,
+     "input_head": "# Generated by iptables-save (ufw 0.36.2, captured in study/scenarios/ufw_route.sh)\n*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n:ufw-after-forward - [0:0]\n:ufw-after-input - [0:0]\n:ufw-after-logging-forward - [0:0]\n:ufw-after-logging-input - [0:0]\n:ufw-after-logging-output - [",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_Parameter_to_1_iptables-save_1263.txt.head (first 2000 of 1004869 bytes)"
+    }
+   ]
+  },
+  "iptables-save | FAIL-confident-but-kernel-rejects | invalid mask N specified": {
+   "count": 1,
+   "examples": [
+    {
+     "seed": "1/iptables-save/1676",
+     "op": "badcidr",
+     "origin": "fixtures/ufw/current.rules",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "iptables-save"
+     ],
+     "detail": "iptables-restore v1.8.10 (nf_tables): invalid mask `129' specified\nError occurred at line: 81\nTry `iptables-restore -h' or 'iptables-restore --help' for more information.",
+     "size": 4863,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "# Generated by iptables-save (ufw 0.36.2, captured in study/scenarios/ufw_route.sh)\n*filter\n:INPUT DROP [0:0]\n:FORWARD DROP [0:0]\n:OUTPUT ACCEPT [0:0]\n:ufw-after-forward - [0:0]\n:ufw-after-input - [0:0]\n:ufw-after-logging-forward - [0:0]\n:ufw-after-logging-input - [0:0]\n:ufw-after-logging-output - [",
+     "input_saved": "tests/hard/results/fuzz-repros/iptables_save_FAIL_confident_but_kernel_rejects_invalid_mask_1_iptables-save_1676.txt"
+    }
+   ]
+  },
+  "nft | FAIL-confident-but-kernel-rejects | Error: syntax error, unexpected accept": {
+   "count": 4,
+   "examples": [
+    {
+     "seed": "1/nft/627",
+     "op": "keyword",
+     "origin": "gen_netfilter:nft:909",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "nft"
+     ],
+     "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:21:53-58: Error: syntax error, unexpected accept\n    type nat hook prerouting priority dstnat; polcy accept;\n                                                    ^^^^^^",
+     "size": 1822,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "table inet filter {\n  chain forward {\n    type filter hook forward priority filter; policy drop;\n    ip daddr 203.0.113.32/31 tcp dport { 24012-24013, 80-82 } counter accept comment \"mail49\"\n    meta nfproto ipv4 ip saddr 10.2.0.0/29 udp dport 123 counter drop comment \"web30\"\n    ip saddr 10.1.128.2",
+     "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_627.txt"
+    },
+    {
+     "seed": "1/nft/1131",
+     "op": "keyword",
+     "origin": "gen_netfilter:nft:909",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "nft"
+     ],
+     "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:26:54-59: Error: syntax error, unexpected accept\n    type nat hook postrouting priority srcnat; polcy accept;\n                                                     ^^^^^^",
+     "size": 1822,
+     "input_head": "table inet filter {\n  chain forward {\n    type filter hook forward priority filter; policy drop;\n    ip daddr 203.0.113.32/31 tcp dport { 24012-24013, 80-82 } counter accept comment \"mail49\"\n    meta nfproto ipv4 ip saddr 10.2.0.0/29 udp dport 123 counter drop comment \"web30\"\n    ip saddr 10.1.128.2",
+     "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_1131.txt"
+    },
+    {
+     "seed": "1/nft/1173",
+     "op": "keyword",
+     "origin": "gen_netfilter:nft:909",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--json"
+     ],
+     "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:26:54-59: Error: syntax error, unexpected accept\n    type nat hook postrouting priority srcnat; polcy accept;\n                                                     ^^^^^^",
+     "size": 1822,
+     "input_head": "table inet filter {\n  chain forward {\n    type filter hook forward priority filter; policy drop;\n    ip daddr 203.0.113.32/31 tcp dport { 24012-24013, 80-82 } counter accept comment \"mail49\"\n    meta nfproto ipv4 ip saddr 10.2.0.0/29 udp dport 123 counter drop comment \"web30\"\n    ip saddr 10.1.128.2",
+     "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_1173.txt"
+    }
+   ]
+  },
+  "nft | FAIL-confident-but-kernel-rejects | Error: syntax error, unexpected /, expecting comma or '}'": {
+   "count": 1,
+   "examples": [
+    {
+     "seed": "1/nft/730",
+     "op": "badcidr",
+     "origin": "gen_netfilter:nft:907",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "nft"
+     ],
+     "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:7:32-32: Error: syntax error, unexpected /, expecting comma or '}'\n    ip saddr { 10.2.66.101/32, /24, 10.2.67.0/24 } counter accept comment \"mon93\"\n                               ^",
+     "size": 1557,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "table inet filter {\n  chain UC1 {\n    ip saddr 172.0.0.0/8 udp dport 80-81 counter drop comment \"mon27\"\n    meta l4proto icmp counter accept comment \"ci53\"\n    return\n    ip saddr 10.1.128.0/20 ip daddr 172.16.8.0/22 tcp dport 5432 counter drop comment \"web92\"\n    ip saddr { 10.2.66.101/32, /24, 10.",
+     "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_730.txt"
+    }
+   ]
+  },
+  "nft | FAIL-confident-but-kernel-rejects | Error: invalid priority expression value in this context.": {
+   "count": 1,
+   "examples": [
+    {
+     "seed": "1/nft/929",
+     "op": "huge",
+     "origin": "tests/data/aerleon-1.18.0/ipv6_family/v6only_inet.nft",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "nft"
+     ],
+     "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:12:34-68: Error: invalid priority expression value in this context.\n        type filter hook forward priority 99999999999999999999999999; policy drop;\n                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+     "size": 499,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "table ip filtering_policies {\n    chain deny-guests-internal {\n        ip saddr 10.20.0.0/24 ip daddr 10.0.0.0/8 drop\n    }\n    chain v6only-web {\n        tcp dport 443 ct state new accept\n    }\n    chain allow-dns {\n        udp dport 53 ct state new accept\n    }\n    chain root0 {\n        type filte",
+     "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_invalid_priority_1_nft_929.txt"
+    }
+   ]
+  },
+  "nft | FAIL-confident-but-kernel-rejects | Error: syntax error, unexpected string, expecting comma or '": {
+   "count": 2,
+   "examples": [
+    {
+     "seed": "1/nft/1276",
+     "op": "badcidr",
+     "origin": "gen_netfilter:nft:907",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "nft"
+     ],
+     "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:7:23-25: Error: syntax error, unexpected string, expecting comma or '}'\n    ip saddr { fe80::1::2/64, 10.1.3.0/24, 10.2.67.0/24 } counter accept comment \"mon93\"\n                      ^^^",
+     "size": 1564,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "table inet filter {\n  chain UC1 {\n    ip saddr 172.0.0.0/8 udp dport 80-81 counter drop comment \"mon27\"\n    meta l4proto icmp counter accept comment \"ci53\"\n    return\n    ip saddr 10.1.128.0/20 ip daddr 172.16.8.0/22 tcp dport 5432 counter drop comment \"web92\"\n    ip saddr { fe80::1::2/64, 10.1.3.0/",
+     "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_1276.txt"
+    },
+    {
+     "seed": "1/nft/1486",
+     "op": "badcidr",
+     "origin": "gen_netfilter:nft:907",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "nft"
+     ],
+     "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:7:18-22: Error: syntax error, unexpected string, expecting comma or '}'\n    ip saddr { ::g/129, 10.1.3.0/24, 10.2.67.0/24 } counter accept comment \"mon93\"\n                 ^^^^^",
+     "size": 1558,
+     "input_head": "table inet filter {\n  chain UC1 {\n    ip saddr 172.0.0.0/8 udp dport 80-81 counter drop comment \"mon27\"\n    meta l4proto icmp counter accept comment \"ci53\"\n    return\n    ip saddr 10.1.128.0/20 ip daddr 172.16.8.0/22 tcp dport 5432 counter drop comment \"web92\"\n    ip saddr { ::g/129, 10.1.3.0/24, 10",
+     "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_1486.txt"
+    }
+   ]
+  },
+  "nft | FAIL-confident-but-kernel-rejects | Error: syntax error, unexpected string": {
+   "count": 1,
+   "examples": [
+    {
+     "seed": "1/nft/1423",
+     "op": "keyword",
+     "origin": "gen_netfilter:nft:907",
+     "argv": [
+      "analyze",
+      "--config",
+      "<dir>/config.txt",
+      "--input-format",
+      "nft"
+     ],
+     "detail": "/tmp/nsfuzz-q35zuokl/case/config.txt:8:31-35: Error: syntax error, unexpected string\n    ip daddr 10.2.0.0/16 icmp dport 21 counter drop comment \"ssh98\"\n                              ^^^^^",
+     "size": 1566,
+     "minimised": "(not reproducible in the minimiser)",
+     "input_head": "table inet filter {\n  chain UC1 {\n    ip saddr 172.0.0.0/8 udp dport 80-81 counter drop comment \"mon27\"\n    meta l4proto icmp counter accept comment \"ci53\"\n    return\n    ip saddr 10.1.128.0/20 ip daddr 172.16.8.0/22 tcp dport 5432 counter drop comment \"web92\"\n    ip saddr { 10.2.66.101/32, 10.1.3.0",
+     "input_saved": "tests/hard/results/fuzz-repros/nft_FAIL_confident_but_kernel_rejects_Error_syntax_error_une_1_nft_1423.txt"
+    }
+   ]
+  }
+ },
+ "notes": [],
+ "totals": {
+  "cases": 16000,
+  "pass": 15982,
+  "fail": 18,
+  "not_run": 0,
+  "parsed_ok": 8641,
+  "clean_error_exit2": 7359,
+  "subprocess_runs": 400,
+  "long_message_warnings": 14,
+  "kernel_checked": 3972,
+  "kernel_rejected": 2810,
+  "kernel_rejected_netsim_unusable": 1893,
+  "kernel_rejected_netsim_caveated": 898,
+  "kernel_rejected_line_not_read": 1,
+  "kernel_rejected_confident_FAIL": 18,
+  "seed_files": 67
+ },
+ "elapsed_s": 545.2,
+ "n_requested": 2000,
+ "run_wall_s": 545.2
+}

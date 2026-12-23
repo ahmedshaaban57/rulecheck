@@ -1,0 +1,33 @@
+{
+ "format": "netsim-v1",
+ "name": "union_shade",
+ "comment": "same rules as union_shade.csv (firewall_policy_analyzer format); rule-N = CSV row N",
+ "rules": [
+  {
+   "id": "rule-0",
+   "action": "deny",
+   "src": "10.10.0.0/25",
+   "dst": "10.30.0.0/28",
+   "protocol": "tcp",
+   "ports": "any"
+  },
+  {
+   "id": "rule-1",
+   "action": "deny",
+   "src": "10.10.0.128/25",
+   "dst": "10.30.0.0/28",
+   "protocol": "tcp",
+   "ports": "any"
+  },
+  {
+   "id": "rule-2",
+   "action": "allow",
+   "src": "10.10.0.0/24",
+   "dst": "10.30.0.0/28",
+   "protocol": "tcp",
+   "ports": [
+    443
+   ]
+  }
+ ]
+}

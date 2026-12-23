@@ -1,0 +1,294 @@
+{
+ "suite": "batfish",
+ "n": 1000,
+ "seed": 1,
+ "wall_s": 3210.2,
+ "rulesets": 7000,
+ "cases": 2319000,
+ "pass": 2319000,
+ "fail": 0,
+ "netsim_unknown": 0,
+ "not_run": 0,
+ "not_run_ipv6": 21000,
+ "ipv6": {
+  "cisco-ios": {
+   "packets": 3000,
+   "example": "2001:db8::ad -> 2001:db8:1::79 icmp type 2 code 0",
+   "reason": "NOT RUN: Batfish testFilters answers IPv4 headers only (COMPETITOR_STUDY section 5)"
+  },
+  "cisco-asa": {
+   "packets": 3000,
+   "example": "2001:db8::86 -> 2001:db8:1::ba udp/8443",
+   "reason": "NOT RUN: Batfish testFilters answers IPv4 headers only (COMPETITOR_STUDY section 5)"
+  },
+  "junos": {
+   "packets": 3000,
+   "example": "2001:db8::fe -> 2001:db8:1::84 tcp/1024",
+   "reason": "NOT RUN: Batfish testFilters answers IPv4 headers only (COMPETITOR_STUDY section 5)"
+  },
+  "panos": {
+   "packets": 3000,
+   "example": "2001:db8::38 -> 2001:db8:1::60 udp/22",
+   "reason": "NOT RUN: Batfish testFilters answers IPv4 headers only (COMPETITOR_STUDY section 5)"
+  },
+  "iptables": {
+   "packets": 3000,
+   "example": "2001:db8::d6 -> 2001:db8:1::5e icmp type 129 code 0",
+   "reason": "NOT RUN: Batfish testFilters answers IPv4 headers only (COMPETITOR_STUDY section 5)"
+  },
+  "aerleon-cisco": {
+   "packets": 3000,
+   "example": "2001:db8::59 -> 2001:db8:1::a8 icmp type 129 code 0",
+   "reason": "NOT RUN: Batfish testFilters answers IPv4 headers only (COMPETITOR_STUDY section 5)"
+  },
+  "aerleon-juniper": {
+   "packets": 3000,
+   "example": "2001:db8::8e -> 2001:db8:1::69 udp/3306",
+   "reason": "NOT RUN: Batfish testFilters answers IPv4 headers only (COMPETITOR_STUDY section 5)"
+  }
+ },
+ "per_format": {
+  "cisco-ios": {
+   "format": "cisco-ios",
+   "rulesets": 1000,
+   "cases": 419800,
+   "pass": 419800,
+   "fail": 0,
+   "netsim_unknown": 0,
+   "not_run": 0,
+   "not_run_ipv6": 3000,
+   "min_packets_per_ruleset": 419,
+   "batches": 10,
+   "decided_by_rule": 273696,
+   "netsim_allow": 143263,
+   "netsim_deny": 276537,
+   "batfish_parse_warnings": [],
+   "init_issues": [],
+   "errors": [],
+   "bf_query_s": 206.42936420440674,
+   "bf_init_s": 15.918710470199585,
+   "failures": [],
+   "disagreement_count_by_kind": {},
+   "triage": {
+    "batfish_suspect": 0,
+    "netsim_suspect": 0,
+    "both_differ_from_intent": 0
+   },
+   "versions": {
+    "Batfish": "2026.08.27.3685",
+    "api_version": "0.0.0"
+   },
+   "wall_s": 245.2,
+   "pool_packets_edge_per_ruleset": 4,
+   "pool_packets_random_per_batch": 20
+  },
+  "cisco-asa": {
+   "format": "cisco-asa",
+   "rulesets": 1000,
+   "cases": 419900,
+   "pass": 419900,
+   "fail": 0,
+   "netsim_unknown": 0,
+   "not_run": 0,
+   "not_run_ipv6": 3000,
+   "min_packets_per_ruleset": 419,
+   "batches": 10,
+   "decided_by_rule": 268148,
+   "netsim_allow": 151285,
+   "netsim_deny": 268615,
+   "batfish_parse_warnings": [],
+   "init_issues": [],
+   "errors": [],
+   "bf_query_s": 190.59396028518677,
+   "bf_init_s": 3.1766815185546875,
+   "failures": [],
+   "disagreement_count_by_kind": {},
+   "triage": {
+    "batfish_suspect": 0,
+    "netsim_suspect": 0,
+    "both_differ_from_intent": 0
+   },
+   "versions": {
+    "Batfish": "2026.08.27.3685",
+    "api_version": "0.0.0"
+   },
+   "wall_s": 215.4,
+   "pool_packets_edge_per_ruleset": 4,
+   "pool_packets_random_per_batch": 20
+  },
+  "junos": {
+   "format": "junos",
+   "rulesets": 1000,
+   "cases": 419900,
+   "pass": 419900,
+   "fail": 0,
+   "netsim_unknown": 0,
+   "not_run": 0,
+   "not_run_ipv6": 3000,
+   "min_packets_per_ruleset": 419,
+   "batches": 10,
+   "decided_by_rule": 276636,
+   "netsim_allow": 151277,
+   "netsim_deny": 268623,
+   "batfish_parse_warnings": [],
+   "init_issues": [],
+   "errors": [],
+   "bf_query_s": 207.3037886619568,
+   "bf_init_s": 8.561002492904663,
+   "failures": [],
+   "disagreement_count_by_kind": {},
+   "triage": {
+    "batfish_suspect": 0,
+    "netsim_suspect": 0,
+    "both_differ_from_intent": 0
+   },
+   "versions": {
+    "Batfish": "2026.08.27.3685",
+    "api_version": "0.0.0"
+   },
+   "wall_s": 240.1,
+   "pool_packets_edge_per_ruleset": 4,
+   "pool_packets_random_per_batch": 20
+  },
+  "panos": {
+   "format": "panos",
+   "rulesets": 1000,
+   "cases": 110000,
+   "pass": 110000,
+   "fail": 0,
+   "netsim_unknown": 0,
+   "not_run": 0,
+   "not_run_ipv6": 3000,
+   "min_packets_per_ruleset": 110,
+   "batches": 10,
+   "decided_by_rule": 90841,
+   "netsim_allow": 50062,
+   "netsim_deny": 59938,
+   "batfish_parse_warnings": [],
+   "init_issues": [],
+   "errors": [],
+   "bf_query_s": 863.5058193206787,
+   "bf_init_s": 12.14924693107605,
+   "failures": [],
+   "disagreement_count_by_kind": {},
+   "triage": {
+    "batfish_suspect": 0,
+    "netsim_suspect": 0,
+    "both_differ_from_intent": 0
+   },
+   "versions": {
+    "Batfish": "2026.08.27.3685",
+    "api_version": "0.0.0"
+   },
+   "wall_s": 895.0,
+   "pool_packets_edge_per_ruleset": 1,
+   "pool_packets_random_per_batch": 10
+  },
+  "iptables": {
+   "format": "iptables",
+   "rulesets": 1000,
+   "cases": 110000,
+   "pass": 110000,
+   "fail": 0,
+   "netsim_unknown": 0,
+   "not_run": 0,
+   "not_run_ipv6": 3000,
+   "min_packets_per_ruleset": 110,
+   "batches": 10,
+   "decided_by_rule": 72487,
+   "netsim_allow": 39046,
+   "netsim_deny": 70954,
+   "batfish_parse_warnings": [],
+   "init_issues": [
+    "Convert warning (unimplemented): Do not support complicated iptables rules yet (nodes: 100)"
+   ],
+   "errors": [],
+   "bf_query_s": 836.2585015296936,
+   "bf_init_s": 7.208804130554199,
+   "failures": [],
+   "disagreement_count_by_kind": {},
+   "triage": {
+    "batfish_suspect": 0,
+    "netsim_suspect": 0,
+    "both_differ_from_intent": 0
+   },
+   "versions": {
+    "Batfish": "2026.08.27.3685",
+    "api_version": "0.0.0"
+   },
+   "wall_s": 857.5,
+   "pool_packets_edge_per_ruleset": 1,
+   "pool_packets_random_per_batch": 10
+  },
+  "aerleon-cisco": {
+   "format": "aerleon-cisco",
+   "rulesets": 1000,
+   "cases": 419500,
+   "pass": 419500,
+   "fail": 0,
+   "netsim_unknown": 0,
+   "not_run": 0,
+   "not_run_ipv6": 3000,
+   "min_packets_per_ruleset": 418,
+   "batches": 10,
+   "decided_by_rule": 268555,
+   "netsim_allow": 145962,
+   "netsim_deny": 273538,
+   "batfish_parse_warnings": [],
+   "init_issues": [],
+   "errors": [],
+   "bf_query_s": 205.43356561660767,
+   "bf_init_s": 22.733941316604614,
+   "failures": [],
+   "disagreement_count_by_kind": {},
+   "triage": {
+    "batfish_suspect": 0,
+    "netsim_suspect": 0,
+    "both_differ_from_intent": 0
+   },
+   "versions": {
+    "Batfish": "2026.08.27.3685",
+    "api_version": "0.0.0"
+   },
+   "wall_s": 376.8,
+   "pool_packets_edge_per_ruleset": 4,
+   "pool_packets_random_per_batch": 20
+  },
+  "aerleon-juniper": {
+   "format": "aerleon-juniper",
+   "rulesets": 1000,
+   "cases": 419900,
+   "pass": 419900,
+   "fail": 0,
+   "netsim_unknown": 0,
+   "not_run": 0,
+   "not_run_ipv6": 3000,
+   "min_packets_per_ruleset": 419,
+   "batches": 10,
+   "decided_by_rule": 258573,
+   "netsim_allow": 137507,
+   "netsim_deny": 282393,
+   "batfish_parse_warnings": [],
+   "init_issues": [],
+   "errors": [],
+   "bf_query_s": 210.34949326515198,
+   "bf_init_s": 9.466893196105957,
+   "failures": [],
+   "disagreement_count_by_kind": {},
+   "triage": {
+    "batfish_suspect": 0,
+    "netsim_suspect": 0,
+    "both_differ_from_intent": 0
+   },
+   "versions": {
+    "Batfish": "2026.08.27.3685",
+    "api_version": "0.0.0"
+   },
+   "wall_s": 380.1,
+   "pool_packets_edge_per_ruleset": 4,
+   "pool_packets_random_per_batch": 20
+  }
+ },
+ "n_requested": 1000,
+ "run_wall_s": 3210.2
+}

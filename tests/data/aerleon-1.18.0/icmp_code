@@ -1,0 +1,16 @@
+# Iptables FORWARD Policy
+# $Id:$
+# $Date:$
+# $Revision:$
+# inet
+-P FORWARD DROP
+-N F_allow-frag-needed
+-A FORWARD -j F_allow-frag-needed
+-A F_allow-frag-needed -p icmp --icmp-type 3/4 -s 10.10.0.0/24 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT
+-N F_allow-unreach-two
+-A FORWARD -j F_allow-unreach-two
+-A F_allow-unreach-two -p icmp --icmp-type 3/3 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT
+-A F_allow-unreach-two -p icmp --icmp-type 3/9 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT
+-N F_deny-icmp
+-A FORWARD -j F_deny-icmp
+-A F_deny-icmp -p icmp -j DROP

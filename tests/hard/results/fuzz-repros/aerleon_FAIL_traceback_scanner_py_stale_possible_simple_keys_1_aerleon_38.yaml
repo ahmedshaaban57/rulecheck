@@ -1,0 +1,15 @@
+# Same intent as netsim fixtures/office/current.json, written in Aerleon's policy format.
+filters:
+  - header:
+      targets:
+        iptables: FORWARD DROP
+        nftables: inet forward
+        juniper: OFFICE inet
+        paloalto: from-zone staff to-zone servers
+    terms:
+      - name: allow-staff-acct-https
+        source-address: STAFF
+        destination-address: ACCOUNTING
+        destination-port: HTTPS
+        protocol: tcp
+        action: accep

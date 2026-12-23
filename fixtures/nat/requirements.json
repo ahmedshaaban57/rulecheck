@@ -1,0 +1,11 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "internet-to-website", "description": "Customers reach the website on its public address",
+     "src": "198.51.100.77", "dst": "203.0.113.10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "internet-to-backend-direct", "description": "The backend port is not reachable directly",
+     "src": "198.51.100.77", "dst": "10.30.0.10", "protocol": "tcp", "port": 8443, "expect": "deny"},
+    {"id": "staff-browse", "description": "Staff browse the internet (leaving through source NAT)",
+     "src": "10.10.0.25", "dst": "93.184.216.34", "protocol": "tcp", "port": 443, "expect": "allow"}
+  ]
+}

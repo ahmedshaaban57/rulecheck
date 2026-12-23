@@ -1,0 +1,4071 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-15T19:09:01+00:00"
+  },
+  "request": {
+    "tool": "capture_process_scenario",
+    "arguments": {
+      "executable": "/bin/sh",
+      "arguments": [
+        "/home/user/netsim/study/scenarios/icmp_codes.sh"
+      ],
+      "working_directory": "/home/user/netsim/study/scenarios",
+      "timeout_ms": 120000,
+      "normalization": {
+        "ports": false
+      }
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_c2c002522ace67776ffce916c856a1121eaf8a20d3718810c7d15614856049c3",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "unknown",
+        "reason": "withheld-by-caller"
+      },
+      "name": null,
+      "local_path": null
+    },
+    "provider": {
+      "id": "rea-process",
+      "name": "REA process capture",
+      "version": "3"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.process-capture",
+    "operation": "capture_process_scenario",
+    "parameters": {
+      "executable_name": "sh",
+      "argument_count": 1,
+      "event_count": 0,
+      "filesystem_observation_path_count": 0,
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": []
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "manifest": {
+        "rea_version": "7.1.0",
+        "provider_version": "3",
+        "platform": "linux",
+        "architecture": "x64",
+        "pty_backend": "node-pty",
+        "started_at": "2026-12-15T19:09:03.045Z",
+        "completed_at": "2026-12-15T19:09:12.661Z",
+        "scenario": {
+          "executable": "/bin/sh",
+          "arguments": [
+            "/home/user/netsim/study/scenarios/icmp_codes.sh"
+          ],
+          "working_directory": "/home/user/netsim/study/scenarios",
+          "environment": {},
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 120000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+        },
+        "comparison_contract": {
+          "working_directory": "/home/user/netsim/study/scenarios",
+          "environment": {},
+          "ambient_environment": "unknown",
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 120000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "terminal_observation_version": "deferred-rendered-journal-v1",
+          "pid_normalization_version": "sampled-identifiers-v2",
+          "rendered_line_format": "trailing-spaces-trimmed-v1"
+        },
+        "full_scenario_sha256": "ba4c42932fc2c2ac2e2a2af5f428fe21a3e1409cb02eb65737871ff31f27ef13",
+        "comparison_contract_sha256": "24e9b9340df1e6c917b728a2784a147aca13245cb637838ec6191419923d008a",
+        "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_identity": {
+          "state": "path_metadata_unchanged",
+          "reason": null
+        },
+        "root_process": {
+          "state": "withheld-by-caller"
+        },
+        "normalization_sha256": "a5ccb2837bee7e53d19531007356227829deab9c3960991ae0a4bc86b0727a59"
+      },
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": []
+      },
+      "frames": [
+        {
+          "sequence": 0,
+          "at_ms": 650,
+          "data": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 660,
+          "data": "   ruleset: \t\ticmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\n"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 1090,
+          "data": "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 1520,
+          "data": "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 1950,
+          "data": "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 2370,
+          "data": "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 2810,
+          "data": "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\n"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 3270,
+          "data": "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 8,
+          "at_ms": 3700,
+          "data": "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 9,
+          "at_ms": 4120,
+          "data": "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 10,
+          "at_ms": 4560,
+          "data": "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 11,
+          "at_ms": 4990,
+          "data": "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n"
+        },
+        {
+          "sequence": 12,
+          "at_ms": 5030,
+          "data": "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\n"
+        },
+        {
+          "sequence": 13,
+          "at_ms": 5450,
+          "data": "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 14,
+          "at_ms": 5880,
+          "data": "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 15,
+          "at_ms": 6310,
+          "data": "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 16,
+          "at_ms": 6740,
+          "data": "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 17,
+          "at_ms": 7160,
+          "data": "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\n"
+        },
+        {
+          "sequence": 18,
+          "at_ms": 7670,
+          "data": "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 19,
+          "at_ms": 8100,
+          "data": "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 20,
+          "at_ms": 8540,
+          "data": "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 21,
+          "at_ms": 8970,
+          "data": "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 22,
+          "at_ms": 9400,
+          "data": "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 23,
+          "at_ms": 9400,
+          "data": "   counter: \t\tct state invalid counter packets 4 bytes 160 drop\r\n"
+        },
+        {
+          "sequence": 24,
+          "at_ms": 9410,
+          "data": "== done\r\n"
+        }
+      ],
+      "rendered_frames": [
+        {
+          "sequence": 0,
+          "at_ms": 650,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 2,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\u001b[1B\u001b[8D"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 660,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 4,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\u001b[1B\u001b[28D"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 1090,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 5,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 1520,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 6,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 1950,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 7,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[44D"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 2370,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 8,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 2810,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 10,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\u001b[1B\u001b[61D"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 3270,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 11,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 8,
+          "at_ms": 3700,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 12,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 9,
+          "at_ms": 4120,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 13,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[44D"
+        },
+        {
+          "sequence": 10,
+          "at_ms": 4560,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 14,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 11,
+          "at_ms": 4990,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 17,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\u001b[1B\u001b[14D"
+        },
+        {
+          "sequence": 12,
+          "at_ms": 5030,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 19,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\u001b[1B\u001b[70D"
+        },
+        {
+          "sequence": 13,
+          "at_ms": 5450,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 20,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 14,
+          "at_ms": 5880,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 21,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 15,
+          "at_ms": 6310,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 22,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[44D"
+        },
+        {
+          "sequence": 16,
+          "at_ms": 6740,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+            "icy drop",
+            "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[43D"
+        },
+        {
+          "sequence": 17,
+          "at_ms": 7160,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "d, admin-prohibited } accept",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+            "rd chain does this)",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\n"
+        },
+        {
+          "sequence": 18,
+          "at_ms": 7670,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+            "rd chain does this)",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 19,
+          "at_ms": 8100,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+            "rd chain does this)",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 20,
+          "at_ms": 8540,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+            "rd chain does this)",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 21,
+          "at_ms": 8970,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+            "rd chain does this)",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+        },
+        {
+          "sequence": 22,
+          "at_ms": 9400,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+            "rd chain does this)",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+        },
+        {
+          "sequence": 23,
+          "at_ms": 9400,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+            "rd chain does this)",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "   counter:             ct state invalid counter packets 4 bytes 160 drop",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n   counter: \u001b[12Cct state invalid counter packets 4 bytes 160 drop\r\n"
+        },
+        {
+          "sequence": 24,
+          "at_ms": 9410,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+            "), policy DROP",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+            "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+            "rd chain does this)",
+            "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+            "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+            "   counter:             ct state invalid counter packets 4 bytes 160 drop",
+            "== done",
+            ""
+          ],
+          "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n   counter: \u001b[12Cct state invalid counter packets 4 bytes 160 drop\r\n== done\r\n"
+        }
+      ],
+      "interaction_events": [],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 114,
+        "cleanup_outcome": "not_required"
+      },
+      "process_samples": [
+        {
+          "at_ms": 20,
+          "pid": 1,
+          "parent_pid": 2,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/icmp_codes.sh",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 60,
+          "pid": 3,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket;s=socket.socket();s.setsockopt(1,2,1);s.bind((\"10.30.0.10\",443));s.listen(8)\nwhile 1: s.accept()[0].close()",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 60,
+          "pid": 4,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 360,
+          "pid": 5,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.30.0.10\",0))\nwhile 1:\n    d,p=s.recvfrom(2048);h=(d[0]&15)*4\n    if d[h+8:h+20]==b\"netsim-probe\": print(\"dst got %s %d/%d\" % (p[0],d[h],d[h+1]),flush=True)",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 360,
+          "pid": 6,
+          "parent_pid": 1,
+          "command": "sleep 0.3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 660,
+          "pid": 7,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 710,
+          "pid": 8,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1110,
+          "pid": 9,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1160,
+          "pid": 10,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 1560,
+          "pid": 11,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2020,
+          "pid": 12,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2420,
+          "pid": 13,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2820,
+          "pid": 14,
+          "parent_pid": 1,
+          "command": "nft flush ruleset",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 2870,
+          "pid": 15,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 3270,
+          "pid": 16,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 3",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 3320,
+          "pid": 17,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 3720,
+          "pid": 18,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 4170,
+          "pid": 19,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 4580,
+          "pid": 20,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 11 0",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 4630,
+          "pid": 21,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 5030,
+          "pid": 22,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 5080,
+          "pid": 23,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 5480,
+          "pid": 24,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 5930,
+          "pid": 25,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 6330,
+          "pid": 26,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 8 0",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 6380,
+          "pid": 27,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 6780,
+          "pid": 28,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 7180,
+          "pid": 29,
+          "parent_pid": 1,
+          "command": "iptables -P FORWARD ACCEPT",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 7280,
+          "pid": 30,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 7700,
+          "pid": 31,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 8100,
+          "pid": 32,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 13",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 8150,
+          "pid": 33,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 8550,
+          "pid": 34,
+          "parent_pid": 1,
+          "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 8 0",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 8600,
+          "pid": 35,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 9000,
+          "pid": 36,
+          "parent_pid": 1,
+          "command": "sleep 0.4",
+          "process_group_id": 1,
+          "session_id": 1
+        }
+      ],
+      "filesystem_checkpoints": [
+        {
+          "name": "before",
+          "at_ms": 0,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        },
+        {
+          "name": "after_settlement",
+          "at_ms": 9615,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        }
+      ],
+      "event_journal": [
+        {
+          "capture_order": 0,
+          "collection": "filesystem_checkpoints",
+          "index": 0
+        },
+        {
+          "capture_order": 1,
+          "collection": "process_samples",
+          "index": 0
+        },
+        {
+          "capture_order": 2,
+          "collection": "process_samples",
+          "index": 1
+        },
+        {
+          "capture_order": 3,
+          "collection": "process_samples",
+          "index": 2
+        },
+        {
+          "capture_order": 4,
+          "collection": "process_samples",
+          "index": 3
+        },
+        {
+          "capture_order": 5,
+          "collection": "process_samples",
+          "index": 4
+        },
+        {
+          "capture_order": 6,
+          "collection": "frames",
+          "index": 0
+        },
+        {
+          "capture_order": 7,
+          "collection": "frames",
+          "index": 1
+        },
+        {
+          "capture_order": 8,
+          "collection": "process_samples",
+          "index": 5
+        },
+        {
+          "capture_order": 9,
+          "collection": "process_samples",
+          "index": 6
+        },
+        {
+          "capture_order": 10,
+          "collection": "frames",
+          "index": 2
+        },
+        {
+          "capture_order": 11,
+          "collection": "process_samples",
+          "index": 7
+        },
+        {
+          "capture_order": 12,
+          "collection": "process_samples",
+          "index": 8
+        },
+        {
+          "capture_order": 13,
+          "collection": "frames",
+          "index": 3
+        },
+        {
+          "capture_order": 14,
+          "collection": "process_samples",
+          "index": 9
+        },
+        {
+          "capture_order": 15,
+          "collection": "frames",
+          "index": 4
+        },
+        {
+          "capture_order": 16,
+          "collection": "process_samples",
+          "index": 10
+        },
+        {
+          "capture_order": 17,
+          "collection": "frames",
+          "index": 5
+        },
+        {
+          "capture_order": 18,
+          "collection": "process_samples",
+          "index": 11
+        },
+        {
+          "capture_order": 19,
+          "collection": "frames",
+          "index": 6
+        },
+        {
+          "capture_order": 20,
+          "collection": "process_samples",
+          "index": 12
+        },
+        {
+          "capture_order": 21,
+          "collection": "process_samples",
+          "index": 13
+        },
+        {
+          "capture_order": 22,
+          "collection": "frames",
+          "index": 7
+        },
+        {
+          "capture_order": 23,
+          "collection": "process_samples",
+          "index": 14
+        },
+        {
+          "capture_order": 24,
+          "collection": "process_samples",
+          "index": 15
+        },
+        {
+          "capture_order": 25,
+          "collection": "frames",
+          "index": 8
+        },
+        {
+          "capture_order": 26,
+          "collection": "process_samples",
+          "index": 16
+        },
+        {
+          "capture_order": 27,
+          "collection": "frames",
+          "index": 9
+        },
+        {
+          "capture_order": 28,
+          "collection": "process_samples",
+          "index": 17
+        },
+        {
+          "capture_order": 29,
+          "collection": "frames",
+          "index": 10
+        },
+        {
+          "capture_order": 30,
+          "collection": "process_samples",
+          "index": 18
+        },
+        {
+          "capture_order": 31,
+          "collection": "process_samples",
+          "index": 19
+        },
+        {
+          "capture_order": 32,
+          "collection": "frames",
+          "index": 11
+        },
+        {
+          "capture_order": 33,
+          "collection": "frames",
+          "index": 12
+        },
+        {
+          "capture_order": 34,
+          "collection": "process_samples",
+          "index": 20
+        },
+        {
+          "capture_order": 35,
+          "collection": "process_samples",
+          "index": 21
+        },
+        {
+          "capture_order": 36,
+          "collection": "frames",
+          "index": 13
+        },
+        {
+          "capture_order": 37,
+          "collection": "process_samples",
+          "index": 22
+        },
+        {
+          "capture_order": 38,
+          "collection": "frames",
+          "index": 14
+        },
+        {
+          "capture_order": 39,
+          "collection": "process_samples",
+          "index": 23
+        },
+        {
+          "capture_order": 40,
+          "collection": "frames",
+          "index": 15
+        },
+        {
+          "capture_order": 41,
+          "collection": "process_samples",
+          "index": 24
+        },
+        {
+          "capture_order": 42,
+          "collection": "process_samples",
+          "index": 25
+        },
+        {
+          "capture_order": 43,
+          "collection": "frames",
+          "index": 16
+        },
+        {
+          "capture_order": 44,
+          "collection": "process_samples",
+          "index": 26
+        },
+        {
+          "capture_order": 45,
+          "collection": "frames",
+          "index": 17
+        },
+        {
+          "capture_order": 46,
+          "collection": "process_samples",
+          "index": 27
+        },
+        {
+          "capture_order": 47,
+          "collection": "process_samples",
+          "index": 28
+        },
+        {
+          "capture_order": 48,
+          "collection": "frames",
+          "index": 18
+        },
+        {
+          "capture_order": 49,
+          "collection": "process_samples",
+          "index": 29
+        },
+        {
+          "capture_order": 50,
+          "collection": "frames",
+          "index": 19
+        },
+        {
+          "capture_order": 51,
+          "collection": "process_samples",
+          "index": 30
+        },
+        {
+          "capture_order": 52,
+          "collection": "process_samples",
+          "index": 31
+        },
+        {
+          "capture_order": 53,
+          "collection": "frames",
+          "index": 20
+        },
+        {
+          "capture_order": 54,
+          "collection": "process_samples",
+          "index": 32
+        },
+        {
+          "capture_order": 55,
+          "collection": "process_samples",
+          "index": 33
+        },
+        {
+          "capture_order": 56,
+          "collection": "frames",
+          "index": 21
+        },
+        {
+          "capture_order": 57,
+          "collection": "process_samples",
+          "index": 34
+        },
+        {
+          "capture_order": 58,
+          "collection": "frames",
+          "index": 22
+        },
+        {
+          "capture_order": 59,
+          "collection": "frames",
+          "index": 23
+        },
+        {
+          "capture_order": 60,
+          "collection": "frames",
+          "index": 24
+        },
+        {
+          "capture_order": 61,
+          "collection": "lifecycle",
+          "index": 0
+        },
+        {
+          "capture_order": 62,
+          "collection": "lifecycle",
+          "index": 1
+        },
+        {
+          "capture_order": 63,
+          "collection": "filesystem_checkpoints",
+          "index": 1
+        },
+        {
+          "capture_order": 64,
+          "collection": "rendered_frames",
+          "index": 0
+        },
+        {
+          "capture_order": 65,
+          "collection": "rendered_frames",
+          "index": 1
+        },
+        {
+          "capture_order": 66,
+          "collection": "rendered_frames",
+          "index": 2
+        },
+        {
+          "capture_order": 67,
+          "collection": "rendered_frames",
+          "index": 3
+        },
+        {
+          "capture_order": 68,
+          "collection": "rendered_frames",
+          "index": 4
+        },
+        {
+          "capture_order": 69,
+          "collection": "rendered_frames",
+          "index": 5
+        },
+        {
+          "capture_order": 70,
+          "collection": "rendered_frames",
+          "index": 6
+        },
+        {
+          "capture_order": 71,
+          "collection": "rendered_frames",
+          "index": 7
+        },
+        {
+          "capture_order": 72,
+          "collection": "rendered_frames",
+          "index": 8
+        },
+        {
+          "capture_order": 73,
+          "collection": "rendered_frames",
+          "index": 9
+        },
+        {
+          "capture_order": 74,
+          "collection": "rendered_frames",
+          "index": 10
+        },
+        {
+          "capture_order": 75,
+          "collection": "rendered_frames",
+          "index": 11
+        },
+        {
+          "capture_order": 76,
+          "collection": "rendered_frames",
+          "index": 12
+        },
+        {
+          "capture_order": 77,
+          "collection": "rendered_frames",
+          "index": 13
+        },
+        {
+          "capture_order": 78,
+          "collection": "rendered_frames",
+          "index": 14
+        },
+        {
+          "capture_order": 79,
+          "collection": "rendered_frames",
+          "index": 15
+        },
+        {
+          "capture_order": 80,
+          "collection": "rendered_frames",
+          "index": 16
+        },
+        {
+          "capture_order": 81,
+          "collection": "rendered_frames",
+          "index": 17
+        },
+        {
+          "capture_order": 82,
+          "collection": "rendered_frames",
+          "index": 18
+        },
+        {
+          "capture_order": 83,
+          "collection": "rendered_frames",
+          "index": 19
+        },
+        {
+          "capture_order": 84,
+          "collection": "rendered_frames",
+          "index": 20
+        },
+        {
+          "capture_order": 85,
+          "collection": "rendered_frames",
+          "index": 21
+        },
+        {
+          "capture_order": 86,
+          "collection": "rendered_frames",
+          "index": 22
+        },
+        {
+          "capture_order": 87,
+          "collection": "rendered_frames",
+          "index": 23
+        },
+        {
+          "capture_order": 88,
+          "collection": "rendered_frames",
+          "index": 24
+        }
+      ],
+      "files_before": [],
+      "files_after": [],
+      "filesystem_effects": [],
+      "truncated": false,
+      "truncation_details": {
+        "raw_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 1576,
+          "retained_bytes": 1576,
+          "observed_frames": 25,
+          "retained_frames": 25
+        },
+        "rendered_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 40843,
+          "retained_bytes": 40843,
+          "observed_frames": 25,
+          "retained_frames": 25
+        },
+        "normalized_terminal": {
+          "budget_bytes": 1000000,
+          "retained_bytes": 1576,
+          "omitted_frames": 0
+        },
+        "filesystem_before": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "filesystem_after": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "process": {
+          "sample_limit": 1000,
+          "sampling_partial": false,
+          "retained_samples": 35,
+          "sample_limit_reached": false,
+          "sampling_failures": 0,
+          "first_sampling_failure": null,
+          "coverage": "sampled"
+        }
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "residual_unknowns": [
+        {
+          "scope": "process",
+          "reason": "Process trees are sampled and may omit short-lived descendants."
+        },
+        {
+          "scope": "process",
+          "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+        },
+        {
+          "scope": "environment",
+          "reason": "Inherited host environment variables are not recorded."
+        },
+        {
+          "scope": "network",
+          "reason": "Network activity is not observed by this capture."
+        },
+        {
+          "scope": "filesystem",
+          "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    "confidence": "observed",
+    "authority": "controlled-replay",
+    "environment": {
+      "id": "linux-x64",
+      "platform": "linux",
+      "architecture": "x64",
+      "isolation": "process"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "relationship_coverage": null,
+    "locations": [],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_c2c002522ace67776ffce916c856a1121eaf8a20d3718810c7d15614856049c3",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "unknown",
+          "reason": "withheld-by-caller"
+        },
+        "name": null,
+        "local_path": null
+      },
+      "provider": {
+        "id": "rea-process",
+        "name": "REA process capture",
+        "version": "3"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.process-capture",
+      "operation": "capture_process_scenario",
+      "parameters": {
+        "executable_name": "sh",
+        "argument_count": 1,
+        "event_count": 0,
+        "filesystem_observation_path_count": 0,
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": []
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "manifest": {
+          "rea_version": "7.1.0",
+          "provider_version": "3",
+          "platform": "linux",
+          "architecture": "x64",
+          "pty_backend": "node-pty",
+          "started_at": "2026-12-15T19:09:03.045Z",
+          "completed_at": "2026-12-15T19:09:12.661Z",
+          "scenario": {
+            "executable": "/bin/sh",
+            "arguments": [
+              "/home/user/netsim/study/scenarios/icmp_codes.sh"
+            ],
+            "working_directory": "/home/user/netsim/study/scenarios",
+            "environment": {},
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 120000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+          },
+          "comparison_contract": {
+            "working_directory": "/home/user/netsim/study/scenarios",
+            "environment": {},
+            "ambient_environment": "unknown",
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 120000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "terminal_observation_version": "deferred-rendered-journal-v1",
+            "pid_normalization_version": "sampled-identifiers-v2",
+            "rendered_line_format": "trailing-spaces-trimmed-v1"
+          },
+          "full_scenario_sha256": "ba4c42932fc2c2ac2e2a2af5f428fe21a3e1409cb02eb65737871ff31f27ef13",
+          "comparison_contract_sha256": "24e9b9340df1e6c917b728a2784a147aca13245cb637838ec6191419923d008a",
+          "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_identity": {
+            "state": "path_metadata_unchanged",
+            "reason": null
+          },
+          "root_process": {
+            "state": "withheld-by-caller"
+          },
+          "normalization_sha256": "a5ccb2837bee7e53d19531007356227829deab9c3960991ae0a4bc86b0727a59"
+        },
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": []
+        },
+        "frames": [
+          {
+            "sequence": 0,
+            "at_ms": 650,
+            "data": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 660,
+            "data": "   ruleset: \t\ticmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\n"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 1090,
+            "data": "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 1520,
+            "data": "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 1950,
+            "data": "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 2370,
+            "data": "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 2810,
+            "data": "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\n"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 3270,
+            "data": "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 8,
+            "at_ms": 3700,
+            "data": "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 9,
+            "at_ms": 4120,
+            "data": "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 10,
+            "at_ms": 4560,
+            "data": "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 11,
+            "at_ms": 4990,
+            "data": "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n"
+          },
+          {
+            "sequence": 12,
+            "at_ms": 5030,
+            "data": "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\n"
+          },
+          {
+            "sequence": 13,
+            "at_ms": 5450,
+            "data": "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 14,
+            "at_ms": 5880,
+            "data": "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 15,
+            "at_ms": 6310,
+            "data": "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 16,
+            "at_ms": 6740,
+            "data": "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 17,
+            "at_ms": 7160,
+            "data": "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\n"
+          },
+          {
+            "sequence": 18,
+            "at_ms": 7670,
+            "data": "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 19,
+            "at_ms": 8100,
+            "data": "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 20,
+            "at_ms": 8540,
+            "data": "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 21,
+            "at_ms": 8970,
+            "data": "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 22,
+            "at_ms": 9400,
+            "data": "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 23,
+            "at_ms": 9400,
+            "data": "   counter: \t\tct state invalid counter packets 4 bytes 160 drop\r\n"
+          },
+          {
+            "sequence": 24,
+            "at_ms": 9410,
+            "data": "== done\r\n"
+          }
+        ],
+        "rendered_frames": [
+          {
+            "sequence": 0,
+            "at_ms": 650,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 2,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\u001b[1B\u001b[8D"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 660,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 4,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\u001b[1B\u001b[28D"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 1090,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 5,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 1520,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 6,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 1950,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 7,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[44D"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 2370,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 8,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 2810,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 10,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\u001b[1B\u001b[61D"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 3270,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 11,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 8,
+            "at_ms": 3700,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 12,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 9,
+            "at_ms": 4120,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 13,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[44D"
+          },
+          {
+            "sequence": 10,
+            "at_ms": 4560,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 14,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 11,
+            "at_ms": 4990,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 17,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\u001b[1B\u001b[14D"
+          },
+          {
+            "sequence": 12,
+            "at_ms": 5030,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 19,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\u001b[1B\u001b[70D"
+          },
+          {
+            "sequence": 13,
+            "at_ms": 5450,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 20,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 14,
+            "at_ms": 5880,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 21,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 15,
+            "at_ms": 6310,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 22,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[44D"
+          },
+          {
+            "sequence": 16,
+            "at_ms": 6740,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, pol",
+              "icy drop",
+              "   ruleset:             icmp type destination-unreachable icmp code { frag-neede",
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\u001b[1B\u001b[43D"
+          },
+          {
+            "sequence": 17,
+            "at_ms": 7160,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "d, admin-prohibited } accept",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+              "rd chain does this)",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\n"
+          },
+          {
+            "sequence": 18,
+            "at_ms": 7670,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+              "rd chain does this)",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 19,
+            "at_ms": 8100,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+              "rd chain does this)",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 20,
+            "at_ms": 8540,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+              "rd chain does this)",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 21,
+            "at_ms": 8970,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+              "rd chain does this)",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n"
+          },
+          {
+            "sequence": 22,
+            "at_ms": 9400,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+              "rd chain does this)",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n"
+          },
+          {
+            "sequence": 23,
+            "at_ms": 9400,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "== B: nft, drop icmp code 3 of any type, then accept all icmp",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+              "rd chain does this)",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "   counter:             ct state invalid counter packets 4 bytes 160 drop",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n   counter: \u001b[12Cct state invalid counter packets 4 bytes 160 drop\r\n"
+          },
+          {
+            "sequence": 24,
+            "at_ms": 9410,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3",
+              "), policy DROP",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT",
+              "   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forwa",
+              "rd chain does this)",
+              "icmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "icmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED",
+              "icmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED",
+              "   counter:             ct state invalid counter packets 4 bytes 160 drop",
+              "== done",
+              ""
+            ],
+            "serialized_state": "== A: nft, accept icmp type 3 code 4 and code admin-prohibited (13) by name, policy drop\r\n   ruleset: \u001b[12Cicmp type destination-unreachable icmp code { frag-needed, admin-prohibited } accept\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== B: nft, drop icmp code 3 of any type, then accept all icmp\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\n== C: iptables, --icmp-type 3/4 and --icmp-type port-unreachable (a name for 3/3), policy DROP\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/4 -j ACCEPT\r\n   iptables-save: -A FORWARD -p icmp -m icmp --icmp-type 3/3 -j ACCEPT\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n== D: nft, ct state invalid drop before accepting icmp type 3 (firewalld's forward chain does this)\r\nicmp 3/4 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/3 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 3/13 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\nicmp 8/0 10.10.0.25 -> 10.30.0.10 = ARRIVED\r\nicmp 11/0 10.10.0.25 -> 10.30.0.10 = BLOCKED\r\n   counter: \u001b[12Cct state invalid counter packets 4 bytes 160 drop\r\n== done\r\n"
+          }
+        ],
+        "interaction_events": [],
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "settlement": {
+          "state": "quiesced",
+          "elapsed_ms": 114,
+          "cleanup_outcome": "not_required"
+        },
+        "process_samples": [
+          {
+            "at_ms": 20,
+            "pid": 1,
+            "parent_pid": 2,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/icmp_codes.sh",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 60,
+            "pid": 3,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket;s=socket.socket();s.setsockopt(1,2,1);s.bind((\"10.30.0.10\",443));s.listen(8)\nwhile 1: s.accept()[0].close()",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 60,
+            "pid": 4,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 360,
+            "pid": 5,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,sys\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.30.0.10\",0))\nwhile 1:\n    d,p=s.recvfrom(2048);h=(d[0]&15)*4\n    if d[h+8:h+20]==b\"netsim-probe\": print(\"dst got %s %d/%d\" % (p[0],d[h],d[h+1]),flush=True)",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 360,
+            "pid": 6,
+            "parent_pid": 1,
+            "command": "sleep 0.3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 660,
+            "pid": 7,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 710,
+            "pid": 8,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1110,
+            "pid": 9,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1160,
+            "pid": 10,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 1560,
+            "pid": 11,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2020,
+            "pid": 12,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2420,
+            "pid": 13,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2820,
+            "pid": 14,
+            "parent_pid": 1,
+            "command": "nft flush ruleset",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 2870,
+            "pid": 15,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 3270,
+            "pid": 16,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 3",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 3320,
+            "pid": 17,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 3720,
+            "pid": 18,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 4170,
+            "pid": 19,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 4580,
+            "pid": 20,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 11 0",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 4630,
+            "pid": 21,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 5030,
+            "pid": 22,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 5080,
+            "pid": 23,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 5480,
+            "pid": 24,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 5930,
+            "pid": 25,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 6330,
+            "pid": 26,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 8 0",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 6380,
+            "pid": 27,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 6780,
+            "pid": 28,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 7180,
+            "pid": 29,
+            "parent_pid": 1,
+            "command": "iptables -P FORWARD ACCEPT",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 7280,
+            "pid": 30,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 7700,
+            "pid": 31,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 8100,
+            "pid": 32,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 3 13",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 8150,
+            "pid": 33,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 8550,
+            "pid": 34,
+            "parent_pid": 1,
+            "command": "python3 -I -c import socket,struct,sys\ndef cs(b):\n    s=sum(struct.unpack(\"!%dH\"%(len(b)//2),b));s=(s>>16)+(s&65535);s+=s>>16;return ~s&65535\nt,c=int(sys.argv[1]),int(sys.argv[2]);b=b\"netsim-probe\";h=struct.pack(\"!BBHI\",t,c,0,0)\ns=socket.socket(socket.AF_INET,socket.SOCK_RAW,socket.IPPROTO_ICMP);s.bind((\"10.10.0.25\",0))\ns.sendto(struct.pack(\"!BBHI\",t,c,cs(h+b),0)+b,(\"10.30.0.10\",0)) 8 0",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 8600,
+            "pid": 35,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 9000,
+            "pid": 36,
+            "parent_pid": 1,
+            "command": "sleep 0.4",
+            "process_group_id": 1,
+            "session_id": 1
+          }
+        ],
+        "filesystem_checkpoints": [
+          {
+            "name": "before",
+            "at_ms": 0,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          },
+          {
+            "name": "after_settlement",
+            "at_ms": 9615,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          }
+        ],
+        "event_journal": [
+          {
+            "capture_order": 0,
+            "collection": "filesystem_checkpoints",
+            "index": 0
+          },
+          {
+            "capture_order": 1,
+            "collection": "process_samples",
+            "index": 0
+          },
+          {
+            "capture_order": 2,
+            "collection": "process_samples",
+            "index": 1
+          },
+          {
+            "capture_order": 3,
+            "collection": "process_samples",
+            "index": 2
+          },
+          {
+            "capture_order": 4,
+            "collection": "process_samples",
+            "index": 3
+          },
+          {
+            "capture_order": 5,
+            "collection": "process_samples",
+            "index": 4
+          },
+          {
+            "capture_order": 6,
+            "collection": "frames",
+            "index": 0
+          },
+          {
+            "capture_order": 7,
+            "collection": "frames",
+            "index": 1
+          },
+          {
+            "capture_order": 8,
+            "collection": "process_samples",
+            "index": 5
+          },
+          {
+            "capture_order": 9,
+            "collection": "process_samples",
+            "index": 6
+          },
+          {
+            "capture_order": 10,
+            "collection": "frames",
+            "index": 2
+          },
+          {
+            "capture_order": 11,
+            "collection": "process_samples",
+            "index": 7
+          },
+          {
+            "capture_order": 12,
+            "collection": "process_samples",
+            "index": 8
+          },
+          {
+            "capture_order": 13,
+            "collection": "frames",
+            "index": 3
+          },
+          {
+            "capture_order": 14,
+            "collection": "process_samples",
+            "index": 9
+          },
+          {
+            "capture_order": 15,
+            "collection": "frames",
+            "index": 4
+          },
+          {
+            "capture_order": 16,
+            "collection": "process_samples",
+            "index": 10
+          },
+          {
+            "capture_order": 17,
+            "collection": "frames",
+            "index": 5
+          },
+          {
+            "capture_order": 18,
+            "collection": "process_samples",
+            "index": 11
+          },
+          {
+            "capture_order": 19,
+            "collection": "frames",
+            "index": 6
+          },
+          {
+            "capture_order": 20,
+            "collection": "process_samples",
+            "index": 12
+          },
+          {
+            "capture_order": 21,
+            "collection": "process_samples",
+            "index": 13
+          },
+          {
+            "capture_order": 22,
+            "collection": "frames",
+            "index": 7
+          },
+          {
+            "capture_order": 23,
+            "collection": "process_samples",
+            "index": 14
+          },
+          {
+            "capture_order": 24,
+            "collection": "process_samples",
+            "index": 15
+          },
+          {
+            "capture_order": 25,
+            "collection": "frames",
+            "index": 8
+          },
+          {
+            "capture_order": 26,
+            "collection": "process_samples",
+            "index": 16
+          },
+          {
+            "capture_order": 27,
+            "collection": "frames",
+            "index": 9
+          },
+          {
+            "capture_order": 28,
+            "collection": "process_samples",
+            "index": 17
+          },
+          {
+            "capture_order": 29,
+            "collection": "frames",
+            "index": 10
+          },
+          {
+            "capture_order": 30,
+            "collection": "process_samples",
+            "index": 18
+          },
+          {
+            "capture_order": 31,
+            "collection": "process_samples",
+            "index": 19
+          },
+          {
+            "capture_order": 32,
+            "collection": "frames",
+            "index": 11
+          },
+          {
+            "capture_order": 33,
+            "collection": "frames",
+            "index": 12
+          },
+          {
+            "capture_order": 34,
+            "collection": "process_samples",
+            "index": 20
+          },
+          {
+            "capture_order": 35,
+            "collection": "process_samples",
+            "index": 21
+          },
+          {
+            "capture_order": 36,
+            "collection": "frames",
+            "index": 13
+          },
+          {
+            "capture_order": 37,
+            "collection": "process_samples",
+            "index": 22
+          },
+          {
+            "capture_order": 38,
+            "collection": "frames",
+            "index": 14
+          },
+          {
+            "capture_order": 39,
+            "collection": "process_samples",
+            "index": 23
+          },
+          {
+            "capture_order": 40,
+            "collection": "frames",
+            "index": 15
+          },
+          {
+            "capture_order": 41,
+            "collection": "process_samples",
+            "index": 24
+          },
+          {
+            "capture_order": 42,
+            "collection": "process_samples",
+            "index": 25
+          },
+          {
+            "capture_order": 43,
+            "collection": "frames",
+            "index": 16
+          },
+          {
+            "capture_order": 44,
+            "collection": "process_samples",
+            "index": 26
+          },
+          {
+            "capture_order": 45,
+            "collection": "frames",
+            "index": 17
+          },
+          {
+            "capture_order": 46,
+            "collection": "process_samples",
+            "index": 27
+          },
+          {
+            "capture_order": 47,
+            "collection": "process_samples",
+            "index": 28
+          },
+          {
+            "capture_order": 48,
+            "collection": "frames",
+            "index": 18
+          },
+          {
+            "capture_order": 49,
+            "collection": "process_samples",
+            "index": 29
+          },
+          {
+            "capture_order": 50,
+            "collection": "frames",
+            "index": 19
+          },
+          {
+            "capture_order": 51,
+            "collection": "process_samples",
+            "index": 30
+          },
+          {
+            "capture_order": 52,
+            "collection": "process_samples",
+            "index": 31
+          },
+          {
+            "capture_order": 53,
+            "collection": "frames",
+            "index": 20
+          },
+          {
+            "capture_order": 54,
+            "collection": "process_samples",
+            "index": 32
+          },
+          {
+            "capture_order": 55,
+            "collection": "process_samples",
+            "index": 33
+          },
+          {
+            "capture_order": 56,
+            "collection": "frames",
+            "index": 21
+          },
+          {
+            "capture_order": 57,
+            "collection": "process_samples",
+            "index": 34
+          },
+          {
+            "capture_order": 58,
+            "collection": "frames",
+            "index": 22
+          },
+          {
+            "capture_order": 59,
+            "collection": "frames",
+            "index": 23
+          },
+          {
+            "capture_order": 60,
+            "collection": "frames",
+            "index": 24
+          },
+          {
+            "capture_order": 61,
+            "collection": "lifecycle",
+            "index": 0
+          },
+          {
+            "capture_order": 62,
+            "collection": "lifecycle",
+            "index": 1
+          },
+          {
+            "capture_order": 63,
+            "collection": "filesystem_checkpoints",
+            "index": 1
+          },
+          {
+            "capture_order": 64,
+            "collection": "rendered_frames",
+            "index": 0
+          },
+          {
+            "capture_order": 65,
+            "collection": "rendered_frames",
+            "index": 1
+          },
+          {
+            "capture_order": 66,
+            "collection": "rendered_frames",
+            "index": 2
+          },
+          {
+            "capture_order": 67,
+            "collection": "rendered_frames",
+            "index": 3
+          },
+          {
+            "capture_order": 68,
+            "collection": "rendered_frames",
+            "index": 4
+          },
+          {
+            "capture_order": 69,
+            "collection": "rendered_frames",
+            "index": 5
+          },
+          {
+            "capture_order": 70,
+            "collection": "rendered_frames",
+            "index": 6
+          },
+          {
+            "capture_order": 71,
+            "collection": "rendered_frames",
+            "index": 7
+          },
+          {
+            "capture_order": 72,
+            "collection": "rendered_frames",
+            "index": 8
+          },
+          {
+            "capture_order": 73,
+            "collection": "rendered_frames",
+            "index": 9
+          },
+          {
+            "capture_order": 74,
+            "collection": "rendered_frames",
+            "index": 10
+          },
+          {
+            "capture_order": 75,
+            "collection": "rendered_frames",
+            "index": 11
+          },
+          {
+            "capture_order": 76,
+            "collection": "rendered_frames",
+            "index": 12
+          },
+          {
+            "capture_order": 77,
+            "collection": "rendered_frames",
+            "index": 13
+          },
+          {
+            "capture_order": 78,
+            "collection": "rendered_frames",
+            "index": 14
+          },
+          {
+            "capture_order": 79,
+            "collection": "rendered_frames",
+            "index": 15
+          },
+          {
+            "capture_order": 80,
+            "collection": "rendered_frames",
+            "index": 16
+          },
+          {
+            "capture_order": 81,
+            "collection": "rendered_frames",
+            "index": 17
+          },
+          {
+            "capture_order": 82,
+            "collection": "rendered_frames",
+            "index": 18
+          },
+          {
+            "capture_order": 83,
+            "collection": "rendered_frames",
+            "index": 19
+          },
+          {
+            "capture_order": 84,
+            "collection": "rendered_frames",
+            "index": 20
+          },
+          {
+            "capture_order": 85,
+            "collection": "rendered_frames",
+            "index": 21
+          },
+          {
+            "capture_order": 86,
+            "collection": "rendered_frames",
+            "index": 22
+          },
+          {
+            "capture_order": 87,
+            "collection": "rendered_frames",
+            "index": 23
+          },
+          {
+            "capture_order": 88,
+            "collection": "rendered_frames",
+            "index": 24
+          }
+        ],
+        "files_before": [],
+        "files_after": [],
+        "filesystem_effects": [],
+        "truncated": false,
+        "truncation_details": {
+          "raw_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 1576,
+            "retained_bytes": 1576,
+            "observed_frames": 25,
+            "retained_frames": 25
+          },
+          "rendered_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 40843,
+            "retained_bytes": 40843,
+            "observed_frames": 25,
+            "retained_frames": 25
+          },
+          "normalized_terminal": {
+            "budget_bytes": 1000000,
+            "retained_bytes": 1576,
+            "omitted_frames": 0
+          },
+          "filesystem_before": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "filesystem_after": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "process": {
+            "sample_limit": 1000,
+            "sampling_partial": false,
+            "retained_samples": 35,
+            "sample_limit_reached": false,
+            "sampling_failures": 0,
+            "first_sampling_failure": null,
+            "coverage": "sampled"
+          }
+        },
+        "limitations": [
+          "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+          "Process trees are sampled and may omit short-lived descendants.",
+          "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+          "Filesystem observations are before/after snapshots, not syscall traces.",
+          "Inherited host environment variables are not recorded and may affect results.",
+          "No filesystem observation paths were selected; filesystem effects remain unknown."
+        ],
+        "residual_unknowns": [
+          {
+            "scope": "process",
+            "reason": "Process trees are sampled and may omit short-lived descendants."
+          },
+          {
+            "scope": "process",
+            "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+          },
+          {
+            "scope": "environment",
+            "reason": "Inherited host environment variables are not recorded."
+          },
+          {
+            "scope": "network",
+            "reason": "Network activity is not observed by this capture."
+          },
+          {
+            "scope": "filesystem",
+            "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+          }
+        ],
+        "cleanup": {
+          "owned_process_group": "verified",
+          "temporary_root": "removed"
+        }
+      },
+      "confidence": "observed",
+      "authority": "controlled-replay",
+      "environment": {
+        "id": "linux-x64",
+        "platform": "linux",
+        "architecture": "x64",
+        "isolation": "process"
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  ]
+}

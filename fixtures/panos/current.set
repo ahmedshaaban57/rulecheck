@@ -1,0 +1,84 @@
+set deviceconfig system hostname edge-fw
+set network interface ethernet ethernet1/1 layer3 ip 10.10.0.1/24
+set network interface ethernet ethernet1/2 layer3 ip 10.20.0.1/24
+set network interface ethernet ethernet1/3 layer3 ip 10.30.0.1/24
+set network interface ethernet ethernet1/4 layer3 ip 192.0.2.2/30
+set network virtual-router default interface [ ethernet1/1 ethernet1/2 ethernet1/3 ethernet1/4 ]
+set network virtual-router default routing-table ip static-route internet destination 0.0.0.0/0
+set network virtual-router default routing-table ip static-route internet interface ethernet1/4
+set network virtual-router default routing-table ip static-route internet nexthop ip-address 192.0.2.1
+set zone staff network layer3 ethernet1/1
+set zone guest network layer3 ethernet1/2
+set zone dmz network layer3 ethernet1/3
+set zone untrust network layer3 ethernet1/4
+set address STAFF-NET ip-netmask 10.10.0.0/24
+set address GUEST-NET ip-netmask 10.20.0.0/24
+set address WEB1 ip-netmask 10.30.0.10/32
+set address WEB-POOL ip-range 10.30.0.20-10.30.0.23
+set address DNS1 ip-netmask 10.30.0.2
+set address-group WEB-SERVERS static [ WEB1 WEB-POOL ]
+set service svc-8443 protocol tcp port 8443
+set service svc-ssh protocol tcp port 22
+set service dns-tcp protocol tcp port 53
+set service dns-udp protocol udp port 53
+set service svc-high protocol tcp port 1024-2048
+set service-group svc-dns members [ dns-tcp dns-udp ]
+set rulebase security rules allow-staff-web from staff
+set rulebase security rules allow-staff-web to dmz
+set rulebase security rules allow-staff-web source STAFF-NET
+set rulebase security rules allow-staff-web destination WEB-SERVERS
+set rulebase security rules allow-staff-web application any
+set rulebase security rules allow-staff-web service [ service-https svc-8443 ]
+set rulebase security rules allow-staff-web action allow
+set rulebase security rules block-printer rule-type intrazone
+set rulebase security rules block-printer from staff
+set rulebase security rules block-printer to staff
+set rulebase security rules block-printer source any
+set rulebase security rules block-printer destination 10.10.0.99
+set rulebase security rules block-printer application any
+set rulebase security rules block-printer service any
+set rulebase security rules block-printer action deny
+set rulebase security rules deny-guest-dmz from guest
+set rulebase security rules deny-guest-dmz to dmz
+set rulebase security rules deny-guest-dmz source any
+set rulebase security rules deny-guest-dmz destination [ WEB1 10.30.0.32/27 ]
+set rulebase security rules deny-guest-dmz application any
+set rulebase security rules deny-guest-dmz service svc-high
+set rulebase security rules deny-guest-dmz action drop
+set rulebase security rules allow-dns from [ staff guest ]
+set rulebase security rules allow-dns to dmz
+set rulebase security rules allow-dns source any
+set rulebase security rules allow-dns destination DNS1
+set rulebase security rules allow-dns application any
+set rulebase security rules allow-dns service svc-dns
+set rulebase security rules allow-dns action allow
+set rulebase security rules ssh-not-guests from any
+set rulebase security rules ssh-not-guests to dmz
+set rulebase security rules ssh-not-guests source GUEST-NET
+set rulebase security rules ssh-not-guests negate-source yes
+set rulebase security rules ssh-not-guests destination WEB1
+set rulebase security rules ssh-not-guests application any
+set rulebase security rules ssh-not-guests service svc-ssh
+set rulebase security rules ssh-not-guests action allow
+set rulebase security rules old-allow-all from any
+set rulebase security rules old-allow-all to any
+set rulebase security rules old-allow-all source any
+set rulebase security rules old-allow-all destination any
+set rulebase security rules old-allow-all application any
+set rulebase security rules old-allow-all service any
+set rulebase security rules old-allow-all action allow
+set rulebase security rules old-allow-all disabled yes
+set rulebase security rules staff-out from staff
+set rulebase security rules staff-out to untrust
+set rulebase security rules staff-out source STAFF-NET
+set rulebase security rules staff-out destination any
+set rulebase security rules staff-out application any
+set rulebase security rules staff-out service [ service-http service-https ]
+set rulebase security rules staff-out action allow
+set rulebase security rules guest-browse from guest
+set rulebase security rules guest-browse to untrust
+set rulebase security rules guest-browse source any
+set rulebase security rules guest-browse destination any
+set rulebase security rules guest-browse application [ web-browsing ssl ]
+set rulebase security rules guest-browse service application-default
+set rulebase security rules guest-browse action allow

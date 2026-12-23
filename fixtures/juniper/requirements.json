@@ -1,0 +1,14 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {"id": "staff-https", "description": "Staff reach the servers over HTTPS", "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "staff-upper-https", "description": "The upper half of the staff range (10.10.0.128/25) needs HTTPS too", "src": "10.10.0.200", "dst": "10.30.0.10", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "staff-https-backup", "description": "Staff reach the backup server 10.30.0.13 over HTTPS", "src": "10.10.0.25", "dst": "10.30.0.13", "protocol": "tcp", "port": 443, "expect": "allow"},
+    {"id": "admin-ssh", "description": "Admins keep SSH to the servers", "src": "10.10.0.9", "dst": "10.30.0.10", "protocol": "tcp", "port": 22, "expect": "allow"},
+    {"id": "staff-ssh", "description": "Other staff do not get SSH", "src": "10.10.0.25", "dst": "10.30.0.10", "protocol": "tcp", "port": 22, "expect": "deny"},
+    {"id": "pmtud", "description": "Path MTU discovery: fragmentation-needed reaches the servers", "src": "10.10.0.1", "dst": "10.30.0.10", "protocol": "icmp", "icmp_type": 3, "icmp_code": 4, "expect": "allow"},
+    {"id": "snmp-from-monitor", "description": "The monitoring host polls a server with SNMP", "src": "10.40.0.5", "dst": "10.30.0.10", "protocol": "udp", "port": 161},
+    {"id": "snmp-to-monitor", "description": "Traps to the monitoring host", "src": "10.30.0.10", "dst": "10.40.0.5", "protocol": "udp", "port": 161},
+    {"id": "guest-dns", "description": "Guests resolve names with the DNS server", "src": "10.20.0.7", "dst": "10.30.0.2", "protocol": "udp", "port": 53, "expect": "allow"}
+  ]
+}

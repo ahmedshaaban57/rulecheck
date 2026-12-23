@@ -1,0 +1,25 @@
+# Same intent as netsim fixtures/office/proposed.json, written in Aerleon's policy format.
+filters:
+  - header:
+      targets:
+        iptables: FORWARD DROP
+        nftables: inet forward
+    terms:
+      - name: deny-any-acct
+        destination-address: ACCOUNTING
+        protocol: tcp
+        action: deny
+      - name: allow-staff-acct-https
+        source-address: STAFF
+        destination-address: ACCOUNTING
+        destination-port: HTTPS
+        protocol: tcp
+        action: accept
+      - name: deny-guests-internal
+        source-address: GUESTS
+        destination-address: INTERNAL
+        protocol: tcp
+        action: deny
+      - name: allow-guests-web
+        source-address: GUESTS
+        destination-por

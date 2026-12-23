@@ -1,0 +1,1583 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-15T19:18:08+00:00"
+  },
+  "request": {
+    "tool": "capture_process_scenario",
+    "arguments": {
+      "executable": "/bin/sh",
+      "arguments": [
+        "/home/user/netsim/study/scenarios/batfish_junos.sh"
+      ],
+      "working_directory": "/home/user/netsim",
+      "timeout_ms": 600000,
+      "normalization": {
+        "ports": false
+      }
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_610306bdcc2db1222e8c9845d8c80e0545a7ee18492e9af474a7831b1dc6d2b0",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "unknown",
+        "reason": "withheld-by-caller"
+      },
+      "name": null,
+      "local_path": null
+    },
+    "provider": {
+      "id": "rea-process",
+      "name": "REA process capture",
+      "version": "3"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.process-capture",
+    "operation": "capture_process_scenario",
+    "parameters": {
+      "executable_name": "sh",
+      "argument_count": 1,
+      "event_count": 0,
+      "filesystem_observation_path_count": 0,
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": []
+      }
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "manifest": {
+        "rea_version": "7.1.0",
+        "provider_version": "3",
+        "platform": "linux",
+        "architecture": "x64",
+        "pty_backend": "node-pty",
+        "started_at": "2026-12-15T19:18:10.633Z",
+        "completed_at": "2026-12-15T19:18:39.218Z",
+        "scenario": {
+          "executable": "/bin/sh",
+          "arguments": [
+            "/home/user/netsim/study/scenarios/batfish_junos.sh"
+          ],
+          "working_directory": "/home/user/netsim",
+          "environment": {},
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 600000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+        },
+        "comparison_contract": {
+          "working_directory": "/home/user/netsim",
+          "environment": {},
+          "ambient_environment": "unknown",
+          "filesystem_observation_paths": [],
+          "terminal": {
+            "columns": 80,
+            "rows": 24,
+            "scrollback": 1000
+          },
+          "events": [],
+          "timeout_ms": 600000,
+          "idle_timeout_ms": 30000,
+          "settle_ms": 100,
+          "limits": {
+            "output_bytes": 1000000,
+            "files": 10000,
+            "file_bytes": 10000000,
+            "processes": 1000,
+            "filesystem_depth": 16
+          },
+          "normalization": {
+            "paths": false,
+            "pids": true,
+            "ports": false,
+            "time_bucket_ms": 10,
+            "patterns": []
+          },
+          "terminal_observation_version": "deferred-rendered-journal-v1",
+          "pid_normalization_version": "sampled-identifiers-v2",
+          "rendered_line_format": "trailing-spaces-trimmed-v1"
+        },
+        "full_scenario_sha256": "72c3f51c63bd151632ab0fc36e09424bea773c69012034a5ab6dc75fce134a21",
+        "comparison_contract_sha256": "7fd5b89ddc54207a309892b2c6f3ae7e4b5e73f9c997a2ff86cfb4e6c68bf386",
+        "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+        "executable_identity": {
+          "state": "path_metadata_unchanged",
+          "reason": null
+        },
+        "root_process": {
+          "state": "withheld-by-caller"
+        },
+        "normalization_sha256": "a5ccb2837bee7e53d19531007356227829deab9c3960991ae0a4bc86b0727a59"
+      },
+      "normalization": {
+        "paths": false,
+        "pids": true,
+        "ports": false,
+        "time_bucket_ms": 10,
+        "patterns": []
+      },
+      "frames": [
+        {
+          "sequence": 0,
+          "at_ms": 60,
+          "data": "== fixtures/juniper/current.conf\r\n"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 9900,
+          "data": "   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 9910,
+          "data": "   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 19770,
+          "data": "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 19770,
+          "data": "   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\r\n"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 28350,
+          "data": "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 28350,
+          "data": "   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 28380,
+          "data": "== done\r\n"
+        }
+      ],
+      "rendered_frames": [
+        {
+          "sequence": 0,
+          "at_ms": 60,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 1,
+          "active_buffer": "normal",
+          "lines": [
+            "== fixtures/juniper/current.conf",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== fixtures/juniper/current.conf\u001b[1B\u001b[32D"
+        },
+        {
+          "sequence": 1,
+          "at_ms": 9900,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 3,
+          "active_buffer": "normal",
+          "lines": [
+            "== fixtures/juniper/current.conf",
+            "   batfish {\"warnings\": []}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\u001b[1B\u001b[65D"
+        },
+        {
+          "sequence": 2,
+          "at_ms": 9910,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 6,
+          "active_buffer": "normal",
+          "lines": [
+            "== fixtures/juniper/current.conf",
+            "   batfish {\"warnings\": []}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 60, disagree 0",
+            "",
+            "== fixtures/juniper/proposed.conf",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\u001b[1B\u001b[33D"
+        },
+        {
+          "sequence": 3,
+          "at_ms": 19770,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 11,
+          "active_buffer": "normal",
+          "lines": [
+            "== fixtures/juniper/current.conf",
+            "   batfish {\"warnings\": []}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 60, disagree 0",
+            "",
+            "== fixtures/juniper/proposed.conf",
+            "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+            "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+            "eature is not currently supported: destination-port-except 22\", \"This feature is",
+            " not currently supported: destination-port-except 23\"]}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\u001b[1B\u001b[65D"
+        },
+        {
+          "sequence": 4,
+          "at_ms": 19770,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 19,
+          "active_buffer": "normal",
+          "lines": [
+            "== fixtures/juniper/current.conf",
+            "   batfish {\"warnings\": []}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 60, disagree 0",
+            "",
+            "== fixtures/juniper/proposed.conf",
+            "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+            "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+            "eature is not currently supported: destination-port-except 22\", \"This feature is",
+            " not currently supported: destination-port-except 23\"]}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 57, disagree 3",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+            "tfish PERMIT (staff-web)",
+            "== fixtures/juniper/proposed.set",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\u001b[1B\u001b[32D"
+        },
+        {
+          "sequence": 5,
+          "at_ms": 28350,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "   batfish {\"warnings\": []}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 60, disagree 0",
+            "",
+            "== fixtures/juniper/proposed.conf",
+            "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+            "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+            "eature is not currently supported: destination-port-except 22\", \"This feature is",
+            " not currently supported: destination-port-except 23\"]}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 57, disagree 3",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+            "tfish PERMIT (staff-web)",
+            "== fixtures/juniper/proposed.set",
+            "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+            "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+            "eature is not currently supported: destination-port-except 22\", \"This feature is",
+            " not currently supported: destination-port-except 23\"]}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            ""
+          ],
+          "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n"
+        },
+        {
+          "sequence": 6,
+          "at_ms": 28350,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            "eature is not currently supported: destination-port-except 22\", \"This feature is",
+            " not currently supported: destination-port-except 23\"]}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 57, disagree 3",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+            "tfish PERMIT (staff-web)",
+            "== fixtures/juniper/proposed.set",
+            "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+            "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+            "eature is not currently supported: destination-port-except 22\", \"This feature is",
+            " not currently supported: destination-port-except 23\"]}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 57, disagree 3",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+            "tfish PERMIT (staff-web)",
+            ""
+          ],
+          "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n"
+        },
+        {
+          "sequence": 7,
+          "at_ms": 28380,
+          "columns": 80,
+          "rows": 24,
+          "cursor_x": 0,
+          "cursor_y": 23,
+          "active_buffer": "normal",
+          "lines": [
+            " not currently supported: destination-port-except 23\"]}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 57, disagree 3",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+            "tfish PERMIT (staff-web)",
+            "== fixtures/juniper/proposed.set",
+            "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+            "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+            "eature is not currently supported: destination-port-except 22\", \"This feature is",
+            " not currently supported: destination-port-except 23\"]}",
+            "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+            "   flows 60: agree 57, disagree 3",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+            "fish PERMIT (staff-web)",
+            "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+            "tfish PERMIT (staff-web)",
+            "== done",
+            ""
+          ],
+          "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== done\r\n"
+        }
+      ],
+      "interaction_events": [],
+      "exit": {
+        "code": 0,
+        "signal": 0,
+        "reason": "exited"
+      },
+      "settlement": {
+        "state": "quiesced",
+        "elapsed_ms": 125,
+        "cleanup_outcome": "not_required"
+      },
+      "process_samples": [
+        {
+          "at_ms": 10,
+          "pid": 1,
+          "parent_pid": 2,
+          "command": "/bin/sh /home/user/netsim/study/scenarios/batfish_junos.sh",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 10,
+          "pid": 3,
+          "parent_pid": 1,
+          "command": "python3 - /tmp/tmp.PNFtbINeue",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 100,
+          "pid": 4,
+          "parent_pid": 3,
+          "command": "tools/batfish-venv/bin/python study/batfish/filter_oracle.py fixtures/juniper/current.conf /tmp/tmp.PNFtbINeue/flows.json EDGE-IN /tmp/tmp.PNFtbINeue/out.json",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 9950,
+          "pid": 5,
+          "parent_pid": 3,
+          "command": "tools/batfish-venv/bin/python study/batfish/filter_oracle.py fixtures/juniper/proposed.conf /tmp/tmp.PNFtbINeue/flows.json EDGE-IN /tmp/tmp.PNFtbINeue/out.json",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 19780,
+          "pid": 6,
+          "parent_pid": 3,
+          "command": "tools/batfish-venv/bin/python study/batfish/filter_oracle.py fixtures/juniper/proposed.set /tmp/tmp.PNFtbINeue/flows.json EDGE-IN /tmp/tmp.PNFtbINeue/out.json",
+          "process_group_id": 1,
+          "session_id": 1
+        },
+        {
+          "at_ms": 28330,
+          "pid": 6,
+          "parent_pid": 3,
+          "command": "",
+          "process_group_id": 1,
+          "session_id": 1
+        }
+      ],
+      "filesystem_checkpoints": [
+        {
+          "name": "before",
+          "at_ms": 0,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        },
+        {
+          "name": "after_settlement",
+          "at_ms": 28585,
+          "files": [],
+          "effects": [],
+          "truncated": false
+        }
+      ],
+      "event_journal": [
+        {
+          "capture_order": 0,
+          "collection": "filesystem_checkpoints",
+          "index": 0
+        },
+        {
+          "capture_order": 1,
+          "collection": "process_samples",
+          "index": 0
+        },
+        {
+          "capture_order": 2,
+          "collection": "process_samples",
+          "index": 1
+        },
+        {
+          "capture_order": 3,
+          "collection": "frames",
+          "index": 0
+        },
+        {
+          "capture_order": 4,
+          "collection": "process_samples",
+          "index": 2
+        },
+        {
+          "capture_order": 5,
+          "collection": "frames",
+          "index": 1
+        },
+        {
+          "capture_order": 6,
+          "collection": "frames",
+          "index": 2
+        },
+        {
+          "capture_order": 7,
+          "collection": "process_samples",
+          "index": 3
+        },
+        {
+          "capture_order": 8,
+          "collection": "frames",
+          "index": 3
+        },
+        {
+          "capture_order": 9,
+          "collection": "frames",
+          "index": 4
+        },
+        {
+          "capture_order": 10,
+          "collection": "process_samples",
+          "index": 4
+        },
+        {
+          "capture_order": 11,
+          "collection": "process_samples",
+          "index": 5
+        },
+        {
+          "capture_order": 12,
+          "collection": "frames",
+          "index": 5
+        },
+        {
+          "capture_order": 13,
+          "collection": "frames",
+          "index": 6
+        },
+        {
+          "capture_order": 14,
+          "collection": "frames",
+          "index": 7
+        },
+        {
+          "capture_order": 15,
+          "collection": "lifecycle",
+          "index": 0
+        },
+        {
+          "capture_order": 16,
+          "collection": "lifecycle",
+          "index": 1
+        },
+        {
+          "capture_order": 17,
+          "collection": "filesystem_checkpoints",
+          "index": 1
+        },
+        {
+          "capture_order": 18,
+          "collection": "rendered_frames",
+          "index": 0
+        },
+        {
+          "capture_order": 19,
+          "collection": "rendered_frames",
+          "index": 1
+        },
+        {
+          "capture_order": 20,
+          "collection": "rendered_frames",
+          "index": 2
+        },
+        {
+          "capture_order": 21,
+          "collection": "rendered_frames",
+          "index": 3
+        },
+        {
+          "capture_order": 22,
+          "collection": "rendered_frames",
+          "index": 4
+        },
+        {
+          "capture_order": 23,
+          "collection": "rendered_frames",
+          "index": 5
+        },
+        {
+          "capture_order": 24,
+          "collection": "rendered_frames",
+          "index": 6
+        },
+        {
+          "capture_order": 25,
+          "collection": "rendered_frames",
+          "index": 7
+        }
+      ],
+      "files_before": [],
+      "files_after": [],
+      "filesystem_effects": [],
+      "truncated": false,
+      "truncation_details": {
+        "raw_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 1675,
+          "retained_bytes": 1675,
+          "observed_frames": 8,
+          "retained_frames": 8
+        },
+        "rendered_terminal": {
+          "budget_bytes": 1000000,
+          "observed_bytes": 12125,
+          "retained_bytes": 12125,
+          "observed_frames": 8,
+          "retained_frames": 8
+        },
+        "normalized_terminal": {
+          "budget_bytes": 1000000,
+          "retained_bytes": 1675,
+          "omitted_frames": 0
+        },
+        "filesystem_before": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "filesystem_after": {
+          "files_limit": 10000,
+          "depth_limit": 16,
+          "enumeration_truncated": false,
+          "enumeration_reasons": [],
+          "enumeration_omissions": [],
+          "unobserved_subtrees": [],
+          "hash_budget_bytes": 10000000,
+          "hashed_bytes": 0,
+          "hash_omissions": []
+        },
+        "process": {
+          "sample_limit": 1000,
+          "sampling_partial": false,
+          "retained_samples": 6,
+          "sample_limit_reached": false,
+          "sampling_failures": 0,
+          "first_sampling_failure": null,
+          "coverage": "sampled"
+        }
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "residual_unknowns": [
+        {
+          "scope": "process",
+          "reason": "Process trees are sampled and may omit short-lived descendants."
+        },
+        {
+          "scope": "process",
+          "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+        },
+        {
+          "scope": "environment",
+          "reason": "Inherited host environment variables are not recorded."
+        },
+        {
+          "scope": "network",
+          "reason": "Network activity is not observed by this capture."
+        },
+        {
+          "scope": "filesystem",
+          "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+        }
+      ],
+      "cleanup": {
+        "owned_process_group": "verified",
+        "temporary_root": "removed"
+      }
+    },
+    "confidence": "observed",
+    "authority": "controlled-replay",
+    "environment": {
+      "id": "linux-x64",
+      "platform": "linux",
+      "architecture": "x64",
+      "isolation": "process"
+    },
+    "limitations": [
+      "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+      "Process trees are sampled and may omit short-lived descendants.",
+      "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+      "Filesystem observations are before/after snapshots, not syscall traces.",
+      "Inherited host environment variables are not recorded and may affect results.",
+      "No filesystem observation paths were selected; filesystem effects remain unknown."
+    ],
+    "relationship_coverage": null,
+    "locations": [],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_610306bdcc2db1222e8c9845d8c80e0545a7ee18492e9af474a7831b1dc6d2b0",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "unknown",
+          "reason": "withheld-by-caller"
+        },
+        "name": null,
+        "local_path": null
+      },
+      "provider": {
+        "id": "rea-process",
+        "name": "REA process capture",
+        "version": "3"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.process-capture",
+      "operation": "capture_process_scenario",
+      "parameters": {
+        "executable_name": "sh",
+        "argument_count": 1,
+        "event_count": 0,
+        "filesystem_observation_path_count": 0,
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": []
+        }
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "manifest": {
+          "rea_version": "7.1.0",
+          "provider_version": "3",
+          "platform": "linux",
+          "architecture": "x64",
+          "pty_backend": "node-pty",
+          "started_at": "2026-12-15T19:18:10.633Z",
+          "completed_at": "2026-12-15T19:18:39.218Z",
+          "scenario": {
+            "executable": "/bin/sh",
+            "arguments": [
+              "/home/user/netsim/study/scenarios/batfish_junos.sh"
+            ],
+            "working_directory": "/home/user/netsim",
+            "environment": {},
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 600000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42"
+          },
+          "comparison_contract": {
+            "working_directory": "/home/user/netsim",
+            "environment": {},
+            "ambient_environment": "unknown",
+            "filesystem_observation_paths": [],
+            "terminal": {
+              "columns": 80,
+              "rows": 24,
+              "scrollback": 1000
+            },
+            "events": [],
+            "timeout_ms": 600000,
+            "idle_timeout_ms": 30000,
+            "settle_ms": 100,
+            "limits": {
+              "output_bytes": 1000000,
+              "files": 10000,
+              "file_bytes": 10000000,
+              "processes": 1000,
+              "filesystem_depth": 16
+            },
+            "normalization": {
+              "paths": false,
+              "pids": true,
+              "ports": false,
+              "time_bucket_ms": 10,
+              "patterns": []
+            },
+            "terminal_observation_version": "deferred-rendered-journal-v1",
+            "pid_normalization_version": "sampled-identifiers-v2",
+            "rendered_line_format": "trailing-spaces-trimmed-v1"
+          },
+          "full_scenario_sha256": "72c3f51c63bd151632ab0fc36e09424bea773c69012034a5ab6dc75fce134a21",
+          "comparison_contract_sha256": "7fd5b89ddc54207a309892b2c6f3ae7e4b5e73f9c997a2ff86cfb4e6c68bf386",
+          "selected_executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_sha256": "86d31f6fb799e91fa21bad341484564510ca287703a16e9e46c53338776f4f42",
+          "executable_identity": {
+            "state": "path_metadata_unchanged",
+            "reason": null
+          },
+          "root_process": {
+            "state": "withheld-by-caller"
+          },
+          "normalization_sha256": "a5ccb2837bee7e53d19531007356227829deab9c3960991ae0a4bc86b0727a59"
+        },
+        "normalization": {
+          "paths": false,
+          "pids": true,
+          "ports": false,
+          "time_bucket_ms": 10,
+          "patterns": []
+        },
+        "frames": [
+          {
+            "sequence": 0,
+            "at_ms": 60,
+            "data": "== fixtures/juniper/current.conf\r\n"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 9900,
+            "data": "   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 9910,
+            "data": "   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 19770,
+            "data": "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 19770,
+            "data": "   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\r\n"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 28350,
+            "data": "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 28350,
+            "data": "   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 28380,
+            "data": "== done\r\n"
+          }
+        ],
+        "rendered_frames": [
+          {
+            "sequence": 0,
+            "at_ms": 60,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 1,
+            "active_buffer": "normal",
+            "lines": [
+              "== fixtures/juniper/current.conf",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== fixtures/juniper/current.conf\u001b[1B\u001b[32D"
+          },
+          {
+            "sequence": 1,
+            "at_ms": 9900,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 3,
+            "active_buffer": "normal",
+            "lines": [
+              "== fixtures/juniper/current.conf",
+              "   batfish {\"warnings\": []}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\u001b[1B\u001b[65D"
+          },
+          {
+            "sequence": 2,
+            "at_ms": 9910,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 6,
+            "active_buffer": "normal",
+            "lines": [
+              "== fixtures/juniper/current.conf",
+              "   batfish {\"warnings\": []}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 60, disagree 0",
+              "",
+              "== fixtures/juniper/proposed.conf",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\u001b[1B\u001b[33D"
+          },
+          {
+            "sequence": 3,
+            "at_ms": 19770,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 11,
+            "active_buffer": "normal",
+            "lines": [
+              "== fixtures/juniper/current.conf",
+              "   batfish {\"warnings\": []}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 60, disagree 0",
+              "",
+              "== fixtures/juniper/proposed.conf",
+              "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+              "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+              "eature is not currently supported: destination-port-except 22\", \"This feature is",
+              " not currently supported: destination-port-except 23\"]}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\u001b[1B\u001b[65D"
+          },
+          {
+            "sequence": 4,
+            "at_ms": 19770,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 19,
+            "active_buffer": "normal",
+            "lines": [
+              "== fixtures/juniper/current.conf",
+              "   batfish {\"warnings\": []}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 60, disagree 0",
+              "",
+              "== fixtures/juniper/proposed.conf",
+              "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+              "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+              "eature is not currently supported: destination-port-except 22\", \"This feature is",
+              " not currently supported: destination-port-except 23\"]}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 57, disagree 3",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+              "tfish PERMIT (staff-web)",
+              "== fixtures/juniper/proposed.set",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\u001b[1B\u001b[32D"
+          },
+          {
+            "sequence": 5,
+            "at_ms": 28350,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "   batfish {\"warnings\": []}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 60, disagree 0",
+              "",
+              "== fixtures/juniper/proposed.conf",
+              "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+              "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+              "eature is not currently supported: destination-port-except 22\", \"This feature is",
+              " not currently supported: destination-port-except 23\"]}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 57, disagree 3",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+              "tfish PERMIT (staff-web)",
+              "== fixtures/juniper/proposed.set",
+              "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+              "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+              "eature is not currently supported: destination-port-except 22\", \"This feature is",
+              " not currently supported: destination-port-except 23\"]}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              ""
+            ],
+            "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n"
+          },
+          {
+            "sequence": 6,
+            "at_ms": 28350,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              "eature is not currently supported: destination-port-except 22\", \"This feature is",
+              " not currently supported: destination-port-except 23\"]}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 57, disagree 3",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+              "tfish PERMIT (staff-web)",
+              "== fixtures/juniper/proposed.set",
+              "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+              "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+              "eature is not currently supported: destination-port-except 22\", \"This feature is",
+              " not currently supported: destination-port-except 23\"]}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 57, disagree 3",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+              "tfish PERMIT (staff-web)",
+              ""
+            ],
+            "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n"
+          },
+          {
+            "sequence": 7,
+            "at_ms": 28380,
+            "columns": 80,
+            "rows": 24,
+            "cursor_x": 0,
+            "cursor_y": 23,
+            "active_buffer": "normal",
+            "lines": [
+              " not currently supported: destination-port-except 23\"]}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 57, disagree 3",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+              "tfish PERMIT (staff-web)",
+              "== fixtures/juniper/proposed.set",
+              "   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet",
+              "filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This f",
+              "eature is not currently supported: destination-port-except 22\", \"This feature is",
+              " not currently supported: destination-port-except 23\"]}",
+              "   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}",
+              "   flows 60: agree 57, disagree 3",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; bat",
+              "fish PERMIT (staff-web)",
+              "   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; ba",
+              "tfish PERMIT (staff-web)",
+              "== done",
+              ""
+            ],
+            "serialized_state": "== fixtures/juniper/current.conf\r\n   batfish {\"warnings\": []}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 60, disagree 0\r\n\r\n== fixtures/juniper/proposed.conf\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== fixtures/juniper/proposed.set\r\n   batfish {\"warnings\": [\"This syntax is unrecognized: set firewall family inet filter EDGE-IN term guests-out then reject administratively-prohibited\", \"This feature is not currently supported: destination-port-except 22\", \"This feature is not currently supported: destination-port-except 23\"]}\r\n   batfish {\"Batfish\": \"2026.08.27.3685\", \"api_version\": \"0.0.0\"}\r\n   flows 60: agree 57, disagree 3\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/22: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.25 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n   DISAGREE 10.10.0.200 -> 10.30.0.10 tcp/23: netsim deny by #9 default-deny; batfish PERMIT (staff-web)\r\n== done\r\n"
+          }
+        ],
+        "interaction_events": [],
+        "exit": {
+          "code": 0,
+          "signal": 0,
+          "reason": "exited"
+        },
+        "settlement": {
+          "state": "quiesced",
+          "elapsed_ms": 125,
+          "cleanup_outcome": "not_required"
+        },
+        "process_samples": [
+          {
+            "at_ms": 10,
+            "pid": 1,
+            "parent_pid": 2,
+            "command": "/bin/sh /home/user/netsim/study/scenarios/batfish_junos.sh",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 10,
+            "pid": 3,
+            "parent_pid": 1,
+            "command": "python3 - /tmp/tmp.PNFtbINeue",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 100,
+            "pid": 4,
+            "parent_pid": 3,
+            "command": "tools/batfish-venv/bin/python study/batfish/filter_oracle.py fixtures/juniper/current.conf /tmp/tmp.PNFtbINeue/flows.json EDGE-IN /tmp/tmp.PNFtbINeue/out.json",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 9950,
+            "pid": 5,
+            "parent_pid": 3,
+            "command": "tools/batfish-venv/bin/python study/batfish/filter_oracle.py fixtures/juniper/proposed.conf /tmp/tmp.PNFtbINeue/flows.json EDGE-IN /tmp/tmp.PNFtbINeue/out.json",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 19780,
+            "pid": 6,
+            "parent_pid": 3,
+            "command": "tools/batfish-venv/bin/python study/batfish/filter_oracle.py fixtures/juniper/proposed.set /tmp/tmp.PNFtbINeue/flows.json EDGE-IN /tmp/tmp.PNFtbINeue/out.json",
+            "process_group_id": 1,
+            "session_id": 1
+          },
+          {
+            "at_ms": 28330,
+            "pid": 6,
+            "parent_pid": 3,
+            "command": "",
+            "process_group_id": 1,
+            "session_id": 1
+          }
+        ],
+        "filesystem_checkpoints": [
+          {
+            "name": "before",
+            "at_ms": 0,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          },
+          {
+            "name": "after_settlement",
+            "at_ms": 28585,
+            "files": [],
+            "effects": [],
+            "truncated": false
+          }
+        ],
+        "event_journal": [
+          {
+            "capture_order": 0,
+            "collection": "filesystem_checkpoints",
+            "index": 0
+          },
+          {
+            "capture_order": 1,
+            "collection": "process_samples",
+            "index": 0
+          },
+          {
+            "capture_order": 2,
+            "collection": "process_samples",
+            "index": 1
+          },
+          {
+            "capture_order": 3,
+            "collection": "frames",
+            "index": 0
+          },
+          {
+            "capture_order": 4,
+            "collection": "process_samples",
+            "index": 2
+          },
+          {
+            "capture_order": 5,
+            "collection": "frames",
+            "index": 1
+          },
+          {
+            "capture_order": 6,
+            "collection": "frames",
+            "index": 2
+          },
+          {
+            "capture_order": 7,
+            "collection": "process_samples",
+            "index": 3
+          },
+          {
+            "capture_order": 8,
+            "collection": "frames",
+            "index": 3
+          },
+          {
+            "capture_order": 9,
+            "collection": "frames",
+            "index": 4
+          },
+          {
+            "capture_order": 10,
+            "collection": "process_samples",
+            "index": 4
+          },
+          {
+            "capture_order": 11,
+            "collection": "process_samples",
+            "index": 5
+          },
+          {
+            "capture_order": 12,
+            "collection": "frames",
+            "index": 5
+          },
+          {
+            "capture_order": 13,
+            "collection": "frames",
+            "index": 6
+          },
+          {
+            "capture_order": 14,
+            "collection": "frames",
+            "index": 7
+          },
+          {
+            "capture_order": 15,
+            "collection": "lifecycle",
+            "index": 0
+          },
+          {
+            "capture_order": 16,
+            "collection": "lifecycle",
+            "index": 1
+          },
+          {
+            "capture_order": 17,
+            "collection": "filesystem_checkpoints",
+            "index": 1
+          },
+          {
+            "capture_order": 18,
+            "collection": "rendered_frames",
+            "index": 0
+          },
+          {
+            "capture_order": 19,
+            "collection": "rendered_frames",
+            "index": 1
+          },
+          {
+            "capture_order": 20,
+            "collection": "rendered_frames",
+            "index": 2
+          },
+          {
+            "capture_order": 21,
+            "collection": "rendered_frames",
+            "index": 3
+          },
+          {
+            "capture_order": 22,
+            "collection": "rendered_frames",
+            "index": 4
+          },
+          {
+            "capture_order": 23,
+            "collection": "rendered_frames",
+            "index": 5
+          },
+          {
+            "capture_order": 24,
+            "collection": "rendered_frames",
+            "index": 6
+          },
+          {
+            "capture_order": 25,
+            "collection": "rendered_frames",
+            "index": 7
+          }
+        ],
+        "files_before": [],
+        "files_after": [],
+        "filesystem_effects": [],
+        "truncated": false,
+        "truncation_details": {
+          "raw_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 1675,
+            "retained_bytes": 1675,
+            "observed_frames": 8,
+            "retained_frames": 8
+          },
+          "rendered_terminal": {
+            "budget_bytes": 1000000,
+            "observed_bytes": 12125,
+            "retained_bytes": 12125,
+            "observed_frames": 8,
+            "retained_frames": 8
+          },
+          "normalized_terminal": {
+            "budget_bytes": 1000000,
+            "retained_bytes": 1675,
+            "omitted_frames": 0
+          },
+          "filesystem_before": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "filesystem_after": {
+            "files_limit": 10000,
+            "depth_limit": 16,
+            "enumeration_truncated": false,
+            "enumeration_reasons": [],
+            "enumeration_omissions": [],
+            "unobserved_subtrees": [],
+            "hash_budget_bytes": 10000000,
+            "hashed_bytes": 0,
+            "hash_omissions": []
+          },
+          "process": {
+            "sample_limit": 1000,
+            "sampling_partial": false,
+            "retained_samples": 6,
+            "sample_limit_reached": false,
+            "sampling_failures": 0,
+            "first_sampling_failure": null,
+            "coverage": "sampled"
+          }
+        },
+        "limitations": [
+          "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+          "Process trees are sampled and may omit short-lived descendants.",
+          "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+          "Filesystem observations are before/after snapshots, not syscall traces.",
+          "Inherited host environment variables are not recorded and may affect results.",
+          "No filesystem observation paths were selected; filesystem effects remain unknown."
+        ],
+        "residual_unknowns": [
+          {
+            "scope": "process",
+            "reason": "Process trees are sampled and may omit short-lived descendants."
+          },
+          {
+            "scope": "process",
+            "reason": "The executable digest is a prelaunch file sample; operating-system image binding is not atomically observed."
+          },
+          {
+            "scope": "environment",
+            "reason": "Inherited host environment variables are not recorded."
+          },
+          {
+            "scope": "network",
+            "reason": "Network activity is not observed by this capture."
+          },
+          {
+            "scope": "filesystem",
+            "reason": "No filesystem observation paths were selected; filesystem effects remain unknown."
+          }
+        ],
+        "cleanup": {
+          "owned_process_group": "verified",
+          "temporary_root": "removed"
+        }
+      },
+      "confidence": "observed",
+      "authority": "controlled-replay",
+      "environment": {
+        "id": "linux-x64",
+        "platform": "linux",
+        "architecture": "x64",
+        "isolation": "process"
+      },
+      "limitations": [
+        "The executable digest is a prelaunch file sample; matching path metadata immediately after spawn does not prove an atomic operating-system image binding.",
+        "Process trees are sampled and may omit short-lived descendants.",
+        "The target runs as the capture PTY session leader; still-running children in its foreground process group receive terminal SIGHUP when it exits unless they leave the group or ignore SIGHUP.",
+        "Filesystem observations are before/after snapshots, not syscall traces.",
+        "Inherited host environment variables are not recorded and may affect results.",
+        "No filesystem observation paths were selected; filesystem effects remain unknown."
+      ],
+      "relationship_coverage": null,
+      "locations": [],
+      "evidence_links": []
+    }
+  ]
+}

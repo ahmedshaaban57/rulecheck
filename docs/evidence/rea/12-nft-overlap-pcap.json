@@ -1,0 +1,635 @@
+{
+  "meta": {
+    "server": "rea",
+    "server_version": "7.1.0",
+    "protocol": "2025-11-25",
+    "at": "2026-12-12T01:36:19+00:00"
+  },
+  "request": {
+    "tool": "inspect_packet_capture",
+    "arguments": {
+      "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap",
+      "fields": [
+        "frame.number",
+        "frame.time_relative",
+        "ip.src",
+        "ip.dst",
+        "tcp.dstport",
+        "tcp.flags.str"
+      ]
+    }
+  },
+  "isError": false,
+  "structuredContent": {
+    "evidence_id": "ev_46dafa3d93485998357482504e59620ae5c489c83738a837e77370df321702df",
+    "evidence_format": 2,
+    "subject": {
+      "identity": {
+        "kind": "file",
+        "sha256": "c761d5f1aea5779769705340e175c730bc161c825a921a5a93a6fd684798ed2f",
+        "selection": null,
+        "format": "file",
+        "architecture": null
+      },
+      "name": "nft_overlap.pcap",
+      "local_path": "/home/user/netsim/evidence/captures/nft_overlap.pcap"
+    },
+    "provider": {
+      "id": "tshark-capture",
+      "name": "REA TShark capture adapter",
+      "version": "tshark@4"
+    },
+    "analysis_profile": null,
+    "predicate_type": "rea.analysis",
+    "operation": "inspect_packet_capture",
+    "parameters": {
+      "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap",
+      "fields": [
+        "frame.number",
+        "frame.time_relative",
+        "ip.src",
+        "ip.dst",
+        "tcp.dstport",
+        "tcp.flags.str"
+      ],
+      "display_filter": null,
+      "decode_as": [],
+      "packet_limit": null,
+      "two_pass": true,
+      "match_offset": 0,
+      "match_limit": 50
+    },
+    "raw_result": null,
+    "normalized_result": {
+      "artifact": {
+        "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap",
+        "sha256": "c761d5f1aea5779769705340e175c730bc161c825a921a5a93a6fd684798ed2f",
+        "bytes": 712
+      },
+      "selection": {
+        "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap",
+        "fields": [
+          "frame.number",
+          "frame.time_relative",
+          "ip.src",
+          "ip.dst",
+          "tcp.dstport",
+          "tcp.flags.str"
+        ],
+        "display_filter": null,
+        "decode_as": [],
+        "packet_limit": null,
+        "two_pass": true,
+        "match_offset": 0,
+        "match_limit": 50
+      },
+      "packets": [
+        {
+          "frame.number": [
+            "1"
+          ],
+          "frame.time_relative": [
+            "0.000000000"
+          ],
+          "ip.src": [
+            "10.10.0.25"
+          ],
+          "ip.dst": [
+            "10.30.0.10"
+          ],
+          "tcp.dstport": [
+            "443"
+          ],
+          "tcp.flags.str": [
+            "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7"
+          ]
+        },
+        {
+          "frame.number": [
+            "2"
+          ],
+          "frame.time_relative": [
+            "1.666203000"
+          ],
+          "ip.src": [
+            "10.10.0.25"
+          ],
+          "ip.dst": [
+            "10.30.0.10"
+          ],
+          "tcp.dstport": [
+            "443"
+          ],
+          "tcp.flags.str": [
+            "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7"
+          ]
+        },
+        {
+          "frame.number": [
+            "3"
+          ],
+          "frame.time_relative": [
+            "1.666286000"
+          ],
+          "ip.src": [
+            "10.30.0.10"
+          ],
+          "ip.dst": [
+            "10.10.0.25"
+          ],
+          "tcp.dstport": [
+            "53646"
+          ],
+          "tcp.flags.str": [
+            "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7"
+          ]
+        },
+        {
+          "frame.number": [
+            "4"
+          ],
+          "frame.time_relative": [
+            "1.666298000"
+          ],
+          "ip.src": [
+            "10.10.0.25"
+          ],
+          "ip.dst": [
+            "10.30.0.10"
+          ],
+          "tcp.dstport": [
+            "443"
+          ],
+          "tcp.flags.str": [
+            "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7"
+          ]
+        },
+        {
+          "frame.number": [
+            "5"
+          ],
+          "frame.time_relative": [
+            "1.666527000"
+          ],
+          "ip.src": [
+            "10.30.0.10"
+          ],
+          "ip.dst": [
+            "10.10.0.25"
+          ],
+          "tcp.dstport": [
+            "53646"
+          ],
+          "tcp.flags.str": [
+            "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F"
+          ]
+        },
+        {
+          "frame.number": [
+            "6"
+          ],
+          "frame.time_relative": [
+            "1.667365000"
+          ],
+          "ip.src": [
+            "10.10.0.25"
+          ],
+          "ip.dst": [
+            "10.30.0.10"
+          ],
+          "tcp.dstport": [
+            "443"
+          ],
+          "tcp.flags.str": [
+            "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F"
+          ]
+        },
+        {
+          "frame.number": [
+            "7"
+          ],
+          "frame.time_relative": [
+            "1.667418000"
+          ],
+          "ip.src": [
+            "10.30.0.10"
+          ],
+          "ip.dst": [
+            "10.10.0.25"
+          ],
+          "tcp.dstport": [
+            "53646"
+          ],
+          "tcp.flags.str": [
+            "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7"
+          ]
+        },
+        {
+          "frame.number": [
+            "8"
+          ],
+          "frame.time_relative": [
+            "2.316651000"
+          ],
+          "ip.src": [
+            "10.10.0.25"
+          ],
+          "ip.dst": [
+            "10.30.0.10"
+          ],
+          "tcp.dstport": [
+            "443"
+          ],
+          "tcp.flags.str": [
+            "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7"
+          ]
+        }
+      ],
+      "output_window": {
+        "matching_packets": 8,
+        "returned_packets": 8,
+        "has_more": false
+      },
+      "read_scope": "to-eof",
+      "diagnostics": "Running as user \"root\" and group \"root\". This could be dangerous.\n",
+      "tool": {
+        "configured_path": "/usr/bin/tshark",
+        "selection_source": "path",
+        "path": "/usr/bin/tshark",
+        "sha256": "1be3296c467ba299c4e89b4d6a2dfb8d0985a8bba2a8af3fa2ac3f10c3062668",
+        "version_banner": "TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).\n\nCopyright 1998-2024 Gerald Combs <gerald@wireshark.org> and contributors.\nLicensed under the terms of the GNU General Public License (version 2 or later).\nThis is free software; see the file named COPYING in the distribution. There is\nNO WARRANTY; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nCompiled (64-bit) using GCC 13.2.0, with GLib 2.80.0, with libpcap, with POSIX\ncapabilities (Linux), with libnl 3, with zlib 1.3, with PCRE2, with Lua 5.2.4,\nwith GnuTLS 3.8.3 and PKCS #11 support, with Gcrypt 1.10.3, with Kerberos (MIT),\nwith MaxMind, with nghttp2 1.59.0, with nghttp3 0.8.0, with brotli, with LZ4,\nwith Zstandard, with Snappy, with libxml2 2.9.14, with libsmi 0.4.8, with binary\nplugins.\n\nRunning on Linux 6.18.44-fc-v1607, with Intel(R) Xeon(R) Processor @ 2.10GHz\n(with SSE4.2), with 16087 MB of physical memory, with GLib 2.80.0, with libpcap\n1.10.4 (with TPACKET_V3), with zlib 1.3, with PCRE2 10.42 2022-12-11, with\nc-ares 1.27.0, with GnuTLS 3.8.3, with Gcrypt 1.10.3, with nghttp2 1.59.0, with\nnghttp3 0.8.0, with brotli 1.1.0, with LZ4 1.9.4, with Zstandard 1.5.5, with\nlibsmi 0.4.8, with LC_TYPE=C, binary plugins supported.\n",
+        "version_diagnostics": "Running as user \"root\" and group \"root\". This could be dangerous.\n",
+        "arguments": [
+          "-n",
+          "-r",
+          "capture",
+          "-T",
+          "json",
+          "--no-duplicate-keys",
+          "--temp-dir=.",
+          "-2",
+          "-e",
+          "frame.number",
+          "-e",
+          "frame.time_relative",
+          "-e",
+          "ip.src",
+          "-e",
+          "ip.dst",
+          "-e",
+          "tcp.dstport",
+          "-e",
+          "tcp.flags.str"
+        ]
+      },
+      "configuration": "private-empty-personal-profile",
+      "resource_limiter": {
+        "configured_path": "/usr/bin/prlimit",
+        "path": "/usr/bin/prlimit",
+        "sha256": "17064f67e650d6152a6902b013aab496b54c87587c8eea6f5023aafee6154069",
+        "arguments": [
+          "--as=1073741824:1073741824",
+          "--fsize=67108864:67108864",
+          "--cpu=30:30",
+          "--core=0:0",
+          "--",
+          "/usr/bin/tshark"
+        ]
+      },
+      "limits": {
+        "input_bytes": 33554432,
+        "output_bytes": 4194304,
+        "command_timeout_ms": 30000,
+        "address_space_bytes": 1073741824,
+        "file_bytes": 67108864,
+        "cpu_seconds": 30
+      },
+      "hardware_acquisition": "not-performed"
+    },
+    "confidence": "observed",
+    "authority": "shipped-artifact",
+    "environment": null,
+    "limitations": [
+      "Fields are TShark dissector observations under the selected filter/decode-as/pass settings, not independently verified protocol semantics. Missing fields are absent from the producer output, not known zero or empty values.",
+      "Packet limits count input packets before display filtering. Filtered results do not establish whole-capture or device traffic absence. Two-pass reassembly cannot recover bytes missing from the recording or beyond the read limit.",
+      "Repeated field values remain ordered string arrays; raw packet bytes are included only when explicitly selected as a supported field. Export index/score metadata are omitted. All stderr, including warnings on exit zero, is retained.",
+      "A private empty personal configuration is used. Installed libraries, global configuration and dissector plugins are trusted and not fully fingerprinted. File-only analysis and disabled name resolution do not constitute an OS sandbox.",
+      "Linux prlimit enforces the reported per-process address-space, per-file and CPU limits before execution with no core dumps, preserving tighter inherited soft and hard limits. Input, command deadline and retained output budgets are reported in limits; producer_limits can change their requested defaults on the next call without restart. Output overflow fails. Parser and transport bounds remain independent. These are per-process/per-file limits, not aggregate memory or filesystem quotas; caller-supplied tools and the limiter are trusted."
+    ],
+    "relationship_coverage": null,
+    "locations": [
+      {
+        "kind": "artifact-path",
+        "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap"
+      }
+    ],
+    "evidence_links": []
+  },
+  "content": [
+    {
+      "evidence_id": "ev_46dafa3d93485998357482504e59620ae5c489c83738a837e77370df321702df",
+      "evidence_format": 2,
+      "subject": {
+        "identity": {
+          "kind": "file",
+          "sha256": "c761d5f1aea5779769705340e175c730bc161c825a921a5a93a6fd684798ed2f",
+          "selection": null,
+          "format": "file",
+          "architecture": null
+        },
+        "name": "nft_overlap.pcap",
+        "local_path": "/home/user/netsim/evidence/captures/nft_overlap.pcap"
+      },
+      "provider": {
+        "id": "tshark-capture",
+        "name": "REA TShark capture adapter",
+        "version": "tshark@4"
+      },
+      "analysis_profile": null,
+      "predicate_type": "rea.analysis",
+      "operation": "inspect_packet_capture",
+      "parameters": {
+        "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap",
+        "fields": [
+          "frame.number",
+          "frame.time_relative",
+          "ip.src",
+          "ip.dst",
+          "tcp.dstport",
+          "tcp.flags.str"
+        ],
+        "display_filter": null,
+        "decode_as": [],
+        "packet_limit": null,
+        "two_pass": true,
+        "match_offset": 0,
+        "match_limit": 50
+      },
+      "raw_result": null,
+      "normalized_result": {
+        "artifact": {
+          "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap",
+          "sha256": "c761d5f1aea5779769705340e175c730bc161c825a921a5a93a6fd684798ed2f",
+          "bytes": 712
+        },
+        "selection": {
+          "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap",
+          "fields": [
+            "frame.number",
+            "frame.time_relative",
+            "ip.src",
+            "ip.dst",
+            "tcp.dstport",
+            "tcp.flags.str"
+          ],
+          "display_filter": null,
+          "decode_as": [],
+          "packet_limit": null,
+          "two_pass": true,
+          "match_offset": 0,
+          "match_limit": 50
+        },
+        "packets": [
+          {
+            "frame.number": [
+              "1"
+            ],
+            "frame.time_relative": [
+              "0.000000000"
+            ],
+            "ip.src": [
+              "10.10.0.25"
+            ],
+            "ip.dst": [
+              "10.30.0.10"
+            ],
+            "tcp.dstport": [
+              "443"
+            ],
+            "tcp.flags.str": [
+              "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7"
+            ]
+          },
+          {
+            "frame.number": [
+              "2"
+            ],
+            "frame.time_relative": [
+              "1.666203000"
+            ],
+            "ip.src": [
+              "10.10.0.25"
+            ],
+            "ip.dst": [
+              "10.30.0.10"
+            ],
+            "tcp.dstport": [
+              "443"
+            ],
+            "tcp.flags.str": [
+              "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7"
+            ]
+          },
+          {
+            "frame.number": [
+              "3"
+            ],
+            "frame.time_relative": [
+              "1.666286000"
+            ],
+            "ip.src": [
+              "10.30.0.10"
+            ],
+            "ip.dst": [
+              "10.10.0.25"
+            ],
+            "tcp.dstport": [
+              "53646"
+            ],
+            "tcp.flags.str": [
+              "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7S\u00b7"
+            ]
+          },
+          {
+            "frame.number": [
+              "4"
+            ],
+            "frame.time_relative": [
+              "1.666298000"
+            ],
+            "ip.src": [
+              "10.10.0.25"
+            ],
+            "ip.dst": [
+              "10.30.0.10"
+            ],
+            "tcp.dstport": [
+              "443"
+            ],
+            "tcp.flags.str": [
+              "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7"
+            ]
+          },
+          {
+            "frame.number": [
+              "5"
+            ],
+            "frame.time_relative": [
+              "1.666527000"
+            ],
+            "ip.src": [
+              "10.30.0.10"
+            ],
+            "ip.dst": [
+              "10.10.0.25"
+            ],
+            "tcp.dstport": [
+              "53646"
+            ],
+            "tcp.flags.str": [
+              "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F"
+            ]
+          },
+          {
+            "frame.number": [
+              "6"
+            ],
+            "frame.time_relative": [
+              "1.667365000"
+            ],
+            "ip.src": [
+              "10.10.0.25"
+            ],
+            "ip.dst": [
+              "10.30.0.10"
+            ],
+            "tcp.dstport": [
+              "443"
+            ],
+            "tcp.flags.str": [
+              "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7F"
+            ]
+          },
+          {
+            "frame.number": [
+              "7"
+            ],
+            "frame.time_relative": [
+              "1.667418000"
+            ],
+            "ip.src": [
+              "10.30.0.10"
+            ],
+            "ip.dst": [
+              "10.10.0.25"
+            ],
+            "tcp.dstport": [
+              "53646"
+            ],
+            "tcp.flags.str": [
+              "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7A\u00b7\u00b7\u00b7\u00b7"
+            ]
+          },
+          {
+            "frame.number": [
+              "8"
+            ],
+            "frame.time_relative": [
+              "2.316651000"
+            ],
+            "ip.src": [
+              "10.10.0.25"
+            ],
+            "ip.dst": [
+              "10.30.0.10"
+            ],
+            "tcp.dstport": [
+              "443"
+            ],
+            "tcp.flags.str": [
+              "\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7\u00b7S\u00b7"
+            ]
+          }
+        ],
+        "output_window": {
+          "matching_packets": 8,
+          "returned_packets": 8,
+          "has_more": false
+        },
+        "read_scope": "to-eof",
+        "diagnostics": "Running as user \"root\" and group \"root\". This could be dangerous.\n",
+        "tool": {
+          "configured_path": "/usr/bin/tshark",
+          "selection_source": "path",
+          "path": "/usr/bin/tshark",
+          "sha256": "1be3296c467ba299c4e89b4d6a2dfb8d0985a8bba2a8af3fa2ac3f10c3062668",
+          "version_banner": "TShark (Wireshark) 4.2.2 (Git v4.2.2 packaged as 4.2.2-1.1build3).\n\nCopyright 1998-2024 Gerald Combs <gerald@wireshark.org> and contributors.\nLicensed under the terms of the GNU General Public License (version 2 or later).\nThis is free software; see the file named COPYING in the distribution. There is\nNO WARRANTY; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\nCompiled (64-bit) using GCC 13.2.0, with GLib 2.80.0, with libpcap, with POSIX\ncapabilities (Linux), with libnl 3, with zlib 1.3, with PCRE2, with Lua 5.2.4,\nwith GnuTLS 3.8.3 and PKCS #11 support, with Gcrypt 1.10.3, with Kerberos (MIT),\nwith MaxMind, with nghttp2 1.59.0, with nghttp3 0.8.0, with brotli, with LZ4,\nwith Zstandard, with Snappy, with libxml2 2.9.14, with libsmi 0.4.8, with binary\nplugins.\n\nRunning on Linux 6.18.44-fc-v1607, with Intel(R) Xeon(R) Processor @ 2.10GHz\n(with SSE4.2), with 16087 MB of physical memory, with GLib 2.80.0, with libpcap\n1.10.4 (with TPACKET_V3), with zlib 1.3, with PCRE2 10.42 2022-12-11, with\nc-ares 1.27.0, with GnuTLS 3.8.3, with Gcrypt 1.10.3, with nghttp2 1.59.0, with\nnghttp3 0.8.0, with brotli 1.1.0, with LZ4 1.9.4, with Zstandard 1.5.5, with\nlibsmi 0.4.8, with LC_TYPE=C, binary plugins supported.\n",
+          "version_diagnostics": "Running as user \"root\" and group \"root\". This could be dangerous.\n",
+          "arguments": [
+            "-n",
+            "-r",
+            "capture",
+            "-T",
+            "json",
+            "--no-duplicate-keys",
+            "--temp-dir=.",
+            "-2",
+            "-e",
+            "frame.number",
+            "-e",
+            "frame.time_relative",
+            "-e",
+            "ip.src",
+            "-e",
+            "ip.dst",
+            "-e",
+            "tcp.dstport",
+            "-e",
+            "tcp.flags.str"
+          ]
+        },
+        "configuration": "private-empty-personal-profile",
+        "resource_limiter": {
+          "configured_path": "/usr/bin/prlimit",
+          "path": "/usr/bin/prlimit",
+          "sha256": "17064f67e650d6152a6902b013aab496b54c87587c8eea6f5023aafee6154069",
+          "arguments": [
+            "--as=1073741824:1073741824",
+            "--fsize=67108864:67108864",
+            "--cpu=30:30",
+            "--core=0:0",
+            "--",
+            "/usr/bin/tshark"
+          ]
+        },
+        "limits": {
+          "input_bytes": 33554432,
+          "output_bytes": 4194304,
+          "command_timeout_ms": 30000,
+          "address_space_bytes": 1073741824,
+          "file_bytes": 67108864,
+          "cpu_seconds": 30
+        },
+        "hardware_acquisition": "not-performed"
+      },
+      "confidence": "observed",
+      "authority": "shipped-artifact",
+      "environment": null,
+      "limitations": [
+        "Fields are TShark dissector observations under the selected filter/decode-as/pass settings, not independently verified protocol semantics. Missing fields are absent from the producer output, not known zero or empty values.",
+        "Packet limits count input packets before display filtering. Filtered results do not establish whole-capture or device traffic absence. Two-pass reassembly cannot recover bytes missing from the recording or beyond the read limit.",
+        "Repeated field values remain ordered string arrays; raw packet bytes are included only when explicitly selected as a supported field. Export index/score metadata are omitted. All stderr, including warnings on exit zero, is retained.",
+        "A private empty personal configuration is used. Installed libraries, global configuration and dissector plugins are trusted and not fully fingerprinted. File-only analysis and disabled name resolution do not constitute an OS sandbox.",
+        "Linux prlimit enforces the reported per-process address-space, per-file and CPU limits before execution with no core dumps, preserving tighter inherited soft and hard limits. Input, command deadline and retained output budgets are reported in limits; producer_limits can change their requested defaults on the next call without restart. Output overflow fails. Parser and transport bounds remain independent. These are per-process/per-file limits, not aggregate memory or filesystem quotas; caller-supplied tools and the limiter are trusted."
+      ],
+      "relationship_coverage": null,
+      "locations": [
+        {
+          "kind": "artifact-path",
+          "path": "/home/user/netsim/evidence/captures/nft_overlap.pcap"
+        }
+      ],
+      "evidence_links": []
+    }
+  ]
+}

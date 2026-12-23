@@ -1,0 +1,8 @@
+! $Id:$
+! $Date:$
+! $Revision:$
+ν¬έ^~4_”|Ϊ|³ΗΫLµΔτίsµs Lγ,4)²ΜΑ…{DJ5­<λrmΔε‘
+ip access-list extended VPNEXCL
+ remark $Id:$
+
+exit

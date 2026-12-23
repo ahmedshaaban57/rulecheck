@@ -1,0 +1,7 @@
+services:
+  HTTPS:
+    - port: 443
+      protocol: tcp
+  DNS:
+    - port: 53
+      protocol: udp

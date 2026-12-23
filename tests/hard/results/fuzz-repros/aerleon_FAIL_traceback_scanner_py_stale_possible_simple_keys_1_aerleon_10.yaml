@@ -1,0 +1,20 @@
+# ICMP codes (icmp-code with one icmp-type). aclgen 1.18.0 refuses icmp-code for nftables, so iptables only.
+filters:
+  - header:
+--
+        iptables: FORWARD DROP
+    terms:
+      - name: allow-frag-needed
+        source-address: STAFF
+        protocol: icmp
+        icmp-type: unreachable
+        icmp-code: 4
+        action: accept
+      - name: allow-unreach-two
+        protocol: icmp
+        icmp-type: unreachable
+        icmp-code: 3 9
+        action: accept
+      - name: deny-icmp
+        protocol: icmp
+        action: deny

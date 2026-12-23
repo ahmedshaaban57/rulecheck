@@ -1,0 +1,26 @@
+{
+  "format": "rulecheck-v1",
+  "name": "office-edge dual stack (current)",
+  "comment": "Every zone has an IPv4 and an IPv6 prefix; rules written with zones cover both families.",
+  "zones": {
+    "staff": ["10.10.0.0/24", "2001:db8:10::/64"],
+    "guests": ["10.20.0.0/24", "2001:db8:20::/64"],
+    "accounting": ["10.30.0.0/28", "2001:db8:30::/64"],
+    "internal": ["10.0.0.0/8", "2001:db8::/32"]
+  },
+  "rules": [
+    {"id": "allow-staff-accounting-https", "action": "allow", "src": "staff", "dst": "accounting",
+     "protocol": "tcp", "ports": [443]},
+    {"id": "deny-guests-internal", "action": "deny", "src": "guests", "dst": "internal",
+     "protocol": "any", "ports": "any"},
+    {"id": "allow-guests-web", "action": "allow", "src": "guests", "dst": "any", "protocol": "tcp", "ports": [80, 443]},
+    {"id": "allow-staff-web", "action": "allow", "src": "staff", "dst": "any", "protocol": "tcp", "ports": [80, 443]},
+    {"id": "allow-staff-ping", "action": "allow", "src": "staff", "dst": "accounting", "protocol": "icmp",
+     "icmp_types": ["echo-request"]},
+    {"id": "allow-staff-ping6", "action": "allow", "src": "staff", "dst": "accounting", "protocol": "icmpv6",
+     "icmp_types": ["echo-request"]},
+    {"id": "allow-icmpv6-errors", "action": "allow", "src": "any", "dst": "internal", "protocol": "icmpv6",
+     "icmp_types": ["destination-unreachable", "packet-too-big", "time-exceeded", "parameter-problem"],
+     "comment": "RFC 4890: IPv6 path MTU discovery needs packet-too-big to be forwarded"}
+  ]
+}

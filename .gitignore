@@ -1,0 +1,16 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+tools/rea/node_modules/
+evidence/tmp/
+tools/aerleon-venv/
+study/aerleon/out*/
+tools/batfish-venv/
+build/
+dist/
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.log

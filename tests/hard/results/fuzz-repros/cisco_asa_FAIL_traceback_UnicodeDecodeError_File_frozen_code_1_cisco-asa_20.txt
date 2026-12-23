@@ -1,0 +1,61 @@
+: Saved
+: office edge firewall, inside interface access list (Cisco ASA 9.x syntax)
+ASA Version 9.18(4)
+!
+hostname office-asa
+!
+interface GigabitEthernet0/1
+ nameif inside
+ security-level 100
+ ip address 10.0.0.1 255.0.0.0
+ ipv6 address 2001:db8:10::1/64
+!
+interface GigabitEthernet0/0
+ nameif outside
+ security-level 0
+ ip address 198.51.100.2 255.255.255.0
+!
+object network ACCOUNTING
+ subnet 10.30.0.0 255.255.255.240
+object network DNS-SERVER
+ host 10.30.0.2
+object network PRINTERS
+ range 10.30.0.20 10.30.0.27
+object-group network STAFF
+ network-object 10.10.0.0 255.255.255.0
+ network-object 2001:db8:10::/64
+object-group network INTERNAL
+ network-object 10.0.0.0 255.0.0.0
+object-group service WEB tcp
+ port-object eq www
+ port-object eq https
+object-group service MAIL-SVC
+ service-object tcp destination eq smtp
+ service-object udp destination range 5000 5010
+object-group icmp-type PING
+ icmp-object echo
+ icmp-object echo-reply
+!
+access-list INSIDE-IN remark staff-to-accounting-https
+access-list INSIDE-IN extended permit tcp object-group STAFF object ACCOUNTING eq https
+access-list INSIDE-IN remark guests-no-internal
+access-list INSIDE-IN extended deny ip 10.20.0.0 255.255.255.0 object-group INTERNAL log
+access-list INSIDE-IN remark web-out
+access-list INSIDE-IN extended permit tcp any4 any object-group WEB
+access-list INSIDE-IN remark dns
+access-list INSIDE-IN extended permit udp object-group STAFF object DNS-SERVER eq domain
+access-list INSIDE-IN remark ping
+accesè-list INSIDE-IN extended permit icmp object-group STAFF object ACCOUNTING object-group PING
+access-list INSIDE-IN remark printers
+access-list INSIDE-IN extended permit tcp object-group STAFF object PRINTERS range 9100 9102
+access-list INSIDE-IN remark mail
+access-list INSIDE-IN extended permit object-group MAIL-SVC object-group STAFF host 10.30.0.5
+access-list INSIDE-IN remark old-telnet
+access-list INSIDE-IN extended permit tcp any any eq telnet inactive
+access-list INSIDE-IN remark staff6-web
+access-list INSIDE-IN extended permit tcp 2001:db8:10::/64 any6 object-group WEB
+access-list INSIDE-IN remark pmtu
+access-list INSIDE-IN extended permit icmp6 any any packet-too-big
+access-group INSIDE-IN in interface inside
+!
+: end

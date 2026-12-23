@@ -1,0 +1,4 @@
+{"format": "rulecheck-interfaces-v1",
+ "comment": "edge-fw: staff on ethernet1/1, guest Wi-Fi on ethernet1/2, servers (dmz) on ethernet1/3, internet on ethernet1/4",
+ "interfaces": {"ethernet1/1": ["10.10.0.0/24"], "ethernet1/2": ["10.20.0.0/24"], "ethernet1/3": ["10.30.0.0/24"],
+                "ethernet1/4": ["0.0.0.0/0"]}}

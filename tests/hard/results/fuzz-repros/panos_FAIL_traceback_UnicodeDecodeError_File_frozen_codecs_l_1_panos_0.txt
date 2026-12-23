@@ -1,0 +1,358 @@
+<?xml version="1.0"?>
+<config version="10.2.0">
+  <devices>
+    <entry name="localhost.localdomain">
+      <deviceconfig>
+        <system>
+          <hostname>edge-fw</hostname>
+        </system>
+      </deviceconfig>
+      <network>
+        <interface>
+          <ethernet>
+            <entry name="ethernet1/1">
+              <layer3>
+                <ip>
+                  <entry name="10.10.0.1/24"/>
+         Y      </ip>
+              </layer3>
+            </entry>
+            <entry name="ethernet1/2">
+              <layer3>
+                <ip>
+                  <entry name="10.20.0.1/24"/>
+                </ip>
+              </layer3>
+            </entry>
+            <entry name="ethernet1/3">
+              <layer3>
+                <ip>
+                  <entry name="10.30.0.1/24"/>
+                </ip>
+              </layer3>
+            </entry>
+Ó           <entry name="ethernet1/4">
+              <layer3>
+                <ip>
+                  <entry name="192.0.2.2/30"/>
+                </ip>
+              </layer3>
+            </entry>
+          </ethernet>
+        </interface>
+        <virtual-router>
+          <entry name="default">
+            <interface>
+              <member>ethernet1/1</member>
+              <member>ethernet1/2</member>
+              <member>ethernet1/3</member>
+              <member>ethernet1/4</member>
+            </interface>
+            <routing-table>
+              <ip>
+                <static-route>
+                  <entry name="internet">
+                    <destination>
+                      <member>0.0.0.0/0</member>
+                    </destination>
+                    <interface>
+                      <member>ethernet1/4</member>
+    æ               </interface>
+                    <nexthop>
+                      <ip-address>192.0.2.1</ip-address>
+                    </nexthop>
+                  </entry>
+                </static-route>
+              </ip>
+            </routing-table>
+          </entry>
+        </virtual-router>
+      </network>
+      <vsys>
+        <entry name="vsys1">
+          <zone>
+            <entry name="staff">
+              <network>
+                <layer3>
+                  <member>ethernet1/1</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="guest">
+              <network>
+                <layer3>
+                  <member>ethernet1/2</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="dmz">
+              <network>
+                <layer3>
+                  <member>ethernet1/3</member>
+                </layer3>
+              </network>
+            </entry>
+            <entry name="untrust">
+              <network>
+                <layer3>
+                  <member>ethernet1/4</member>
+                </layer3>
+              </network>
+            </entry>
+          </zone>
+          <address>
+            <entry name="STAFF-NET">
+              <ip-netmask>10.10.0.0/24</ip-netmask>
+            </entry>
+            <entry name="GUEST-NET">
+              <ip-netmask>10.20.0.0/24</ip-netmask>            </entry>
+            <entry name="WEB1">
+              <ip-netmask>10.30.0.10/32</ip-netmask>
+            </entry>
+            <entry name="WEB-POOL">
+              <ip-range>10.30.0.20-10.30.0.23</ip-range>
+            </entry>
+            <entry name="DNS1">
+              <ip-netmask>10.30.0.2</ip-netmask>
+            </entry>
+          </address>
+          <address-group>
+            <entry name="WEB-SERVERS">
+              <static>
+                <member>WEB1</member>
+                <member>WEB-POOL</member>
+              </static>
+            </entry>
+          </address-group>
+          <servic>
+            <entry name="svc-8443">
+              <protocol>
+                <tcp>
+                  <port>8443</port>
+                </tcp>
+              </protocol>
+            </entry>
+            <entry name="svc-ssh">
+              <protocol>
+                <tcp>
+                  <port>22</port>
+                </tcp>
+              </protocol>
+            </entry>
+            <entry name="dns-tcp">
+              <protocol>
+                <tcp>
+                  <port>53</port>
+                </tcp>
+              </protocol>
+            </entry>
+            <entry name="dns-udp">
+              <protocol>
+                <udp>
+                  <port>53</port>
+                </udp>
+              </protocol>
+            </entry>
+            <entry name="svc-high">
+              <protocol>
+                <tcp>
+                  <port>1024-2048</port>
+                </tcp>
+              </protocol>
+            </entry>
+          </service>
+          <service-group>
+            <entry name="svc-dns">
+              <members>
+                <member>dns-tcp</member>
+                <member>dns-udp</member>
+              </members>
+            </entry>
+          </service-group>
+          <rulebase>
+            <security>
+              <rules>
+                <entry name="allow-staff-web">
+                  <from>
+                    <member>staff</member>
+                  </from>
+                  <to>
+                    <member>dmz</member>
+                  </to>
+                  <source>
+                    <member>STAFF-NET</member>
+                  </source>
+                  <destination>
+                    <member>WEB-SERVERS</member>
+                  </destination>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>service-https</member>
+                    <member>svc-8443</member>
+                  </service>
+                  <action>allow</action>
+                </entry>
+                <entry name="block-printer">
+                  <rule-type>intrazone</rule-type>
+                  <from>
+                    <member>staff</member>
+                  </from>
+                  <to>
+                    <member>staff</member>
+                  </to>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>10.10.0.99</member>
+                  </destination>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <action>deny</action>
+                </entry>
+                <entry name="deny-guest-dmz">
+                  <from>
+                    <member>guest</member>
+                  </from>
+                  <to>
+                    <member>dmz</member>
+                  </to>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+           €        <member>WEB1</member>
+                    <member>10.30.0.32/27</member>
+                  </destination>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>svc-high</member>
+                  </service>
+                  <action>drop</action>
+                </entry>
+                <entry name="allow-dns">
+                  <from>
+                    <member>staff</member>
+                    <member>guest</member>
+                  </from>
+                  <to>
+                    <member>dmz</member>
+                  </to>
+                  <source>
+                    <member>any</member>
+                  </source>
+          Æ       <destination>
+                    <member>DNS1</member>
+                  </destination>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>svc-dns</member>
+                  </service>
+                  <action>allow</action>
+                </entry>
+                <entry name="ssh-not-guests">
+                  <from>
+                    <member>any</member>
+                  </from>
+                  <to>
+                    <member>dmz</member>
+                  </to>
+                  <source>
+                    <member>GUEST-NET</member>
+                  </source>
+                  <negate-source>yes</negate-source>
+                  <destination>
+                    <member>WEB1</member>
+                  </destination>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>svc-ssh</member>
+                  </service>
+                  <action>allow</action>
+                </entry>
+                <entry name="old-allow-all">
+                  <from>
+                    <member>any</member>
+                  </from>
+                  <to>
+                    <member>any</member>
+                  </to>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>any</member>
+                  </service>
+                  <action>allow</action>
+                  <disabled>yes</disabled>
+                </entry>
+                <entry name="staff-out">
+                  <from>
+                    <member>staff</member>
+                  </from>
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <source>
+                    <member>STAFF-NET</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <application>
+                    <member>any</member>
+                  </application>
+                  <service>
+                    <member>service-http</member>
+                    <member>service-https</member>
+                  </service>
+                  <action>allow</action>
+                </entry>
+                <entry name="guest-browse">
+                  <from>
+                    <member>guest</member>
+                  </from>
+                  <to>
+                    <member>untrust</member>
+                  </to>
+                  <source>
+                    <member>any</member>
+                  </source>
+                  <destination>
+                    <member>any</member>
+                  </destination>
+                  <application>
+                    <member>web-browsing</member>
+                    <member>ssl</member>
+                  </application>
+                  <service>
+                    <member>application-default</member>
+                  </service>
+                  <action>allow</action>
+                </entry>
+              </rules>
+            </security>
+          </rulebase>
+        </entry>
+      </vsys>
+    </entry>
+  </devices>
+</config>

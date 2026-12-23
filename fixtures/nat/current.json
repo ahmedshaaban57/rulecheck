@@ -1,0 +1,26 @@
+{
+  "format": "rulecheck-v1",
+  "name": "office-edge with NAT (current)",
+  "comment": "The web server 10.30.0.10:8443 is published as 203.0.113.10:443. Staff leave through source NAT.",
+  "zones": {
+    "staff": ["10.10.0.0/24"],
+    "dmz-web": ["10.30.0.10/32"],
+    "internal": ["10.0.0.0/8"]
+  },
+  "families": ["ipv4"],
+  "nat": {
+    "dnat": [
+      {"id": "publish-web", "dst": "203.0.113.10/32", "protocol": "tcp", "ports": [443],
+       "to": "10.30.0.10", "to_port": 8443}
+    ],
+    "snat": [
+      {"id": "staff-out", "src": "staff", "dst_except": "internal", "to": "203.0.113.2"}
+    ]
+  },
+  "rules": [
+    {"id": "allow-web-published", "action": "allow", "src": "any", "dst": "dmz-web", "protocol": "tcp", "ports": [8443],
+     "comment": "netfilter filters after DNAT: this names the real server and port"},
+    {"id": "deny-internal", "action": "deny", "src": "any", "dst": "internal", "protocol": "any", "ports": "any"},
+    {"id": "allow-staff-web", "action": "allow", "src": "staff", "dst": "any", "protocol": "tcp", "ports": [80, 443]}
+  ]
+}

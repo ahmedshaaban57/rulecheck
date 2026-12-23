@@ -1,0 +1,7 @@
+# aerleon issue #542 shape: the exclude removes every source address, so the term should match nothing.
+filters:
+  - header:
+      targets:
+        nftables: inet forward
+        iptables: FORWARD DROP
+        ci

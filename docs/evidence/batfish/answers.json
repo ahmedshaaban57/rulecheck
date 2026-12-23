@@ -1,0 +1,103 @@
+{
+  "versions": {
+    "Batfish": "2026.08.27.3685",
+    "api_version": "0.0.0"
+  },
+  "testFilters_current_443": [
+    {
+      "Node": "netsim-edge",
+      "Filter_Name": "NETSIM",
+      "Flow": "start=netsim-edge [10.10.0.25:49152->10.30.0.10:443 TCP (SYN)]",
+      "Action": "PERMIT",
+      "Line_Content": "permit tcp 10.10.0.0 0.0.0.255 10.30.0.0 0.0.0.15 eq 443",
+      "Trace": [
+        "Matched line permit tcp 10.10.0.0 0.0.0.255 10.30.0.0 0.0.0.15 eq 443"
+      ]
+    }
+  ],
+  "testFilters_proposed_443": [
+    {
+      "Node": "netsim-edge",
+      "Filter_Name": "NETSIM",
+      "Flow": "start=netsim-edge [10.10.0.25:49152->10.30.0.10:443 TCP (SYN)]",
+      "Action": "DENY",
+      "Line_Content": "deny tcp any 10.30.0.0 0.0.0.15",
+      "Trace": [
+        "Matched line deny tcp any 10.30.0.0 0.0.0.15"
+      ]
+    }
+  ],
+  "testFilters_current_22": [
+    {
+      "Node": "netsim-edge",
+      "Filter_Name": "NETSIM",
+      "Flow": "start=netsim-edge [10.10.0.25:49152->10.30.0.10:22 TCP (SYN)]",
+      "Action": "DENY",
+      "Line_Content": "no-match",
+      "Trace": []
+    }
+  ],
+  "testFilters_proposed_22": [
+    {
+      "Node": "netsim-edge",
+      "Filter_Name": "NETSIM",
+      "Flow": "start=netsim-edge [10.10.0.25:49152->10.30.0.10:22 TCP (SYN)]",
+      "Action": "DENY",
+      "Line_Content": "deny tcp any 10.30.0.0 0.0.0.15",
+      "Trace": [
+        "Matched line deny tcp any 10.30.0.0 0.0.0.15"
+      ]
+    }
+  ],
+  "compareFilters": [
+    {
+      "Node": "netsim-edge",
+      "Filter_Name": "NETSIM",
+      "Line_Index": "0",
+      "Line_Content": "deny tcp any 10.30.0.0 0.0.0.15",
+      "Line_Action": "DENY",
+      "Reference_Line_Index": "0",
+      "Reference_Line_Content": "permit tcp 10.10.0.0 0.0.0.255 10.30.0.0 0.0.0.15 eq 443"
+    },
+    {
+      "Node": "netsim-edge",
+      "Filter_Name": "NETSIM",
+      "Line_Index": "0",
+      "Line_Content": "deny tcp any 10.30.0.0 0.0.0.15",
+      "Line_Action": "DENY",
+      "Reference_Line_Index": "4",
+      "Reference_Line_Content": "permit tcp 10.10.0.0 0.0.0.255 any eq 80"
+    }
+  ],
+  "filterLineReachability_proposed": [
+    {
+      "Sources": [
+        "netsim-edge: NETSIM"
+      ],
+      "Unreachable_Line": "permit tcp 10.10.0.0 0.0.0.255 10.30.0.0 0.0.0.15 eq 443",
+      "Unreachable_Line_Action": "PERMIT",
+      "Blocking_Lines": [
+        "deny tcp any 10.30.0.0 0.0.0.15"
+      ],
+      "Different_Action": true,
+      "Reason": "BLOCKING_LINES",
+      "Additional_Info": null
+    }
+  ],
+  "filterLineReachability_union": [
+    {
+      "Sources": [
+        "netsim-edge: NETSIM"
+      ],
+      "Unreachable_Line": "permit tcp 10.10.0.0 0.0.0.255 10.30.0.0 0.0.0.15 eq 443",
+      "Unreachable_Line_Action": "PERMIT",
+      "Blocking_Lines": [
+        "deny tcp 10.10.0.0 0.0.0.127 10.30.0.0 0.0.0.15",
+        "deny tcp 10.10.0.128 0.0.0.127 10.30.0.0 0.0.0.15"
+      ],
+      "Different_Action": true,
+      "Reason": "BLOCKING_LINES",
+      "Additional_Info": null
+    }
+  ]
+}
