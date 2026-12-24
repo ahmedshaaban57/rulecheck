@@ -17,14 +17,15 @@ current state. Both are below, newest first.
 | 2. Linux kernel, 2,800 rulesets (adds 200 "ICMP with connection state" rulesets) | 2,800 rulesets / 62,400 packets | 2,600 rulesets (36,345 packets agree, 0 disagree) | 0 | 200 IPv6 rulesets (no IPv6 in the cloud kernel) | the new ICMP class found bug B10 (39 rulesets failed before the fix) |
 | 3. Mutation | 100 | 100 | 0 | 0 | unchanged |
 | 4. Fuzzing, 16,000 hostile inputs | 16,000 | 15,982 | **18** | 0 | 3,402 -> 18 failures |
-| 5. Scale | 18 runs | 18 | 0 | 0 | 10,000 rules now finish: diff 105-113 s, about 300 MB |
+| 5. Scale | 18 runs | 18 | 0 | 0 | 10,000 rules now finish: diff about 35 s, about 300 MB (2026-12-24) |
 
 Code versions: the Batfish, mutation and scale re-runs ran on the code after B9; the kernel re-run after B10
 (its first try after B9 found B10); the fuzz re-run after B11. B10 and B11 change only connection-state ICMP
 rules and one Cisco crash, which the Batfish generator does not produce.
 
 Scale after the fixes (same machine): 500 rules diff 0.25 s / 32 MB; 5,000 rules diff 27-28 s / 212-218 MB,
-analyze 8-9 s; 10,000 rules diff 105-113 s / 291-305 MB, compare 109-110 s, analyze 27 s / 93-101 MB.
+analyze 8-9 s; 10,000 rules diff 105-113 s / 291-305 MB, compare 109-110 s, analyze 27 s / 93-101 MB. Since
+2026-12-24, same machine size: 5,000 rules diff 10-11 s; 10,000 rules diff and compare 35-36 s, analyze 20-21 s, same memory.
 
 ### Bugs fixed in phase 4 (one PR each)
 

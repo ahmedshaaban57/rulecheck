@@ -2,6 +2,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from rulecheck.cli import main
 
 NS = {"format": "rulecheck-v1", "name": "t", "zones": {"a": ["10.0.0.0/24"], "b": ["10.0.1.0/24"]},
@@ -484,3 +486,33 @@ def test_check_juniper_fixture_runs():
                    "proposed": {"name": "proposed.conf", "text": (d / "proposed.conf").read_text()},
                    "requirements": {"text": (d / "requirements.json").read_text()}})
     assert r["verdict"]["card"]["level"] in ("safe", "review", "unsafe")
+
+
+@pytest.mark.parametrize("text", [
+    "*filter\n:FORWARD DROP [0:0]\n" + "\n" * 60000 + "COMMIT\n",
+    "ip access-list extended A\n" + "\n" * 60000 + " permit ip any any\n",
+    "table ip f {\n chain f {\n type filter hook forward priority 0; policy drop;\n ip saddr 1.1.1.1 counter"
+    + " " * 60000 + "accept\n }\n}\n",
+], ids=["iptables-blank-lines", "cisco-blank-lines", "nft-long-gap"])
+def test_a_small_file_of_blanks_does_not_hang_the_check(text):
+    """A 200 KB file of blank lines used to keep the page busy for minutes (quadratic patterns)."""
+    import time
+    from rulecheck.check import run_check
+    t = time.process_time()
+    run_check({"current": {"name": "a.txt", "text": text}, "proposed": {"name": "b.txt", "text": text + "\n"}})
+    assert time.process_time() - t < 3
+
+
+def test_junos_list_end_without_a_start_is_a_clear_error():
+    from rulecheck.juniper import JunosError, statements
+    with pytest.raises(JunosError, match="without a"):
+        statements("firewall { filter f { term a { from { source-address 192.0.2.1/32 ]; } } } }")
+
+
+def test_a_very_long_rule_id_makes_a_short_comment_quickly():
+    from rulecheck.lab import comment_tag
+    import time
+    t = time.process_time()
+    assert comment_tag("a" * 1_000_000) == "a" * 120
+    assert comment_tag("a" * 119 + "\u0645" * 9) == "a" * 119   # never half a letter
+    assert time.process_time() - t < 1

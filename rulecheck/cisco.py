@@ -56,7 +56,7 @@ class AclError(ValueError):
 
 
 def looks_like_ios(text: str) -> bool:
-    return bool(re.search(r"^\s*(ip access-list (extended|standard) |ipv6 access-list |access-list \d+ )", text, re.M))
+    return bool(re.search(r"^[^\S\n]*(ip access-list (extended|standard) |ipv6 access-list |access-list \d+ )", text, re.M))
 
 
 def parse_acls(text: str) -> dict[str, dict]:
@@ -91,9 +91,9 @@ def parse_acls(text: str) -> dict[str, dict]:
 def applied(text: str) -> dict[str, list[str]]:
     """ACL names applied to interfaces: {"ipv4": [...], "ipv6": [...]} (ip access-group / ipv6 traffic-filter)."""
     out = {"ipv4": [], "ipv6": []}
-    for m in re.finditer(r"^\s*ip access-group (\S+) (in|out)", text, re.M):
+    for m in re.finditer(r"^[^\S\n]*ip access-group (\S+) (in|out)", text, re.M):
         out["ipv4"].append(m.group(1))
-    for m in re.finditer(r"^\s*ipv6 traffic-filter (\S+) (in|out)", text, re.M):
+    for m in re.finditer(r"^[^\S\n]*ipv6 traffic-filter (\S+) (in|out)", text, re.M):
         out["ipv6"].append(m.group(1))
     return out
 

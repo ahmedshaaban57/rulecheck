@@ -9,6 +9,7 @@ APP_NAME = "RuleCheck"   # the product name shown on the page (one place to chan
 
 PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
 <title>__APP__: check a firewall change before you make it</title>
 <style>
 :root{--bg:#f4f6fb;--panel:#fff;--fg:#18202f;--muted:#5b6578;--line:#dfe3ec;--soft:#eef1f7;
@@ -229,6 +230,9 @@ function count(id) {
 async function loadFile(id, f) { $(id).value = await f.text(); names[id] = f.name; count(id); if (id === "req") fromJson(); }
 for (const id of ["cur", "new", "req", "ifc"]) {
   $(id + "f").addEventListener("change", (ev) => { const f = ev.target.files[0]; if (f) loadFile(id, f); ev.target.value = ""; });
+  $(id).addEventListener("paste", (e) => {  // other text pasted over the whole box: the old file name no longer fits
+    const t = e.target; if ((id === "cur" || id === "new") && t.selectionStart === 0 && t.selectionEnd === t.value.length)
+      names[id] = id === "cur" ? "current" : "proposed"; });
   $(id).addEventListener("input", () => { count(id); if (id === "req") fromJson(); });
 }
 for (const id of ["cur", "new"]) {

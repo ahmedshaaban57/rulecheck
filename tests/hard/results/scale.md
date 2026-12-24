@@ -1,26 +1,26 @@
 ## Suite 5: scale
 
-Each command runs in its own process (cap 900 s); peak RSS from wait4 rusage; Python 3.13.18, 4 CPUs. A case passes when the command finishes inside the cap without a traceback (exit 0 = no change/finding, 1 = changes reported, 2 = input rejected).
+Each command runs in its own process (cap 900 s); peak RSS from wait4 rusage (peak working set on Windows); Python 3.13.18, 4 CPUs. A case passes when the command finishes inside the cap without a traceback (exit 0 = no change/finding, 1 = changes reported, 2 = input rejected).
 
 | rules | format | command | wall s | peak RSS MB | exit | note |
 |---|---|---|---|---|---|---|
-| 500 | json | diff | 0.25 | 31.5 | 0 |  |
-| 500 | json | compare | 0.25 | 31.9 | 0 |  |
-| 500 | json | analyze | 0.3 | 26.2 | 0 |  |
-| 500 | iptables | diff | 0.25 | 32.8 | 0 |  |
-| 500 | iptables | compare | 0.3 | 33.2 | 0 |  |
-| 500 | iptables | analyze | 0.3 | 26.2 | 0 |  |
-| 5000 | json | diff | 28.09 | 211.7 | 0 |  |
-| 5000 | json | compare | 24.8 | 215.0 | 0 |  |
-| 5000 | json | analyze | 8.23 | 60.4 | 0 |  |
-| 5000 | iptables | diff | 26.71 | 218.2 | 0 |  |
-| 5000 | iptables | compare | 25.96 | 221.4 | 0 |  |
-| 5000 | iptables | analyze | 9.19 | 63.5 | 0 |  |
-| 10000 | json | diff | 105.13 | 290.8 | 0 |  |
-| 10000 | json | compare | 110.24 | 296.8 | 0 |  |
-| 10000 | json | analyze | 26.57 | 93.1 | 0 |  |
-| 10000 | iptables | diff | 113.37 | 304.9 | 0 |  |
-| 10000 | iptables | compare | 109.35 | 309.6 | 0 |  |
-| 10000 | iptables | analyze | 27.16 | 101.3 | 0 |  |
+| 500 | json | diff | 0.2 | 32.1 | 0 |  |
+| 500 | json | compare | 0.2 | 32.6 | 0 |  |
+| 500 | json | analyze | 0.3 | 23.4 | 0 |  |
+| 500 | iptables | diff | 0.25 | 33.3 | 0 |  |
+| 500 | iptables | compare | 0.25 | 33.7 | 0 |  |
+| 500 | iptables | analyze | 0.3 | 24.1 | 0 |  |
+| 5000 | json | diff | 9.78 | 213.8 | 0 |  |
+| 5000 | json | compare | 9.88 | 216.6 | 0 |  |
+| 5000 | json | analyze | 6.82 | 60.4 | 0 |  |
+| 5000 | iptables | diff | 10.79 | 220.0 | 0 |  |
+| 5000 | iptables | compare | 10.59 | 223.1 | 0 |  |
+| 5000 | iptables | analyze | 7.28 | 64.6 | 0 |  |
+| 10000 | json | diff | 34.77 | 296.3 | 0 |  |
+| 10000 | json | compare | 35.57 | 300.7 | 0 |  |
+| 10000 | json | analyze | 19.87 | 95.1 | 0 |  |
+| 10000 | iptables | diff | 35.87 | 308.7 | 0 |  |
+| 10000 | iptables | compare | 36.22 | 313.6 | 0 |  |
+| 10000 | iptables | analyze | 20.87 | 103.4 | 0 |  |
 
 18 of 18 runs finished inside the cap without a traceback.

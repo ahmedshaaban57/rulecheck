@@ -158,6 +158,27 @@ def diff_cells(rules_a: list[Axes | None], rules_b: list[Axes | None], differs,
     both = Sweep(list(rules_a) + list(rules_b), port_max)
     sa, sb = Sweep(rules_a, port_max), Sweep(rules_b, port_max)
     cache: dict = {}
+    windows: dict[tuple[bool, int, int], list[tuple[int, list[Interval], bool]]] = {}
+
+    def deciders(side: bool, active: frozenset, lo: int, hi: int) -> list[tuple[int, list[Interval]]]:
+        """The active rules of one list that can win somewhere in the window [lo, hi]: those whose destination
+        touches it, in order, up to the first one that covers all of it (first match: nothing after it can win).
+        The same few windows come back in almost every source cell, so the first part is looked up once."""
+        got = windows.get((side, lo, hi))
+        if got is None:
+            got = [(i, ax[1], any(a <= lo and b >= hi for a, b in ax[1]))
+                   for i, ax in enumerate((sb if side else sa).axes) if any(a <= hi and b >= lo for a, b in ax[1])]
+            if len(windows) >= _CACHE_MAX:
+                windows.clear()
+            windows[(side, lo, hi)] = got
+        out = []
+        for i, ivs, covers in got:
+            if i in active:
+                out.append((i, ivs))
+                if covers:
+                    break
+        return out
+
     for pivs, slo, shi, sact in both.cells():
         ka = frozenset(i for i in sact if i < na)
         kb = frozenset(i - na for i in sact if i >= na)
@@ -171,8 +192,8 @@ def diff_cells(rules_a: list[Axes | None], rules_b: list[Axes | None], differs,
             changed = [sa.axes[i][1] for i in ka - kept_a] + [sb.axes[j][1] for j in kb - kept_b]
             merged = []
             for lo, hi in _union(changed):
-                pa = winner_segments([(i, sa.axes[i][1]) for i in ka], lo, hi)
-                pb = winner_segments([(j, sb.axes[j][1]) for j in kb], lo, hi)
+                pa = winner_segments(deciders(False, ka, lo, hi), lo, hi)
+                pb = winner_segments(deciders(True, kb, lo, hi), lo, hi)
                 merged.extend(_overlay(pa, pb, differs))
             if len(cache) >= _CACHE_MAX:
                 cache.clear()

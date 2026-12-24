@@ -198,3 +198,11 @@ def test_report_download_escapes_everything():
     for snippet in ("esc(c.sentence)", "esc(c.cause)", "esc(r.flow)", "esc(f.plain)", "esc(x.text)", "esc(card.title)",
                     "esc(u.text)", "esc(names.cur)", "esc(ruleText(s.rule))"):
         assert snippet in body, snippet
+
+
+def test_text_pasted_over_an_example_is_read_by_what_it_is():
+    """The page keeps the example's file name (current.json); iptables text under that name is still iptables."""
+    dc = ROOT / "fixtures" / "datacenter"
+    r = run_check({"current": _side("current.json", (dc / "current.rules").read_text()),
+                   "proposed": _side("proposed.json", (dc / "proposed.rules").read_text())})
+    assert r["error"] is None and r["detected_formats"]["current"]["format"] == "iptables-save"

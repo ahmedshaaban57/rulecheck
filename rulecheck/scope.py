@@ -125,7 +125,7 @@ def _iptables(text: str) -> list[Outside]:
 
 
 def _nft_text(line: str) -> str:
-    line = re.sub(r'\s*comment "[^"]*"', "", line)
+    line = re.sub(r'(?<!\s)\s*comment "[^"]*"', "", line)
     line = re.sub(r"#.*$", "", line)
     line = re.sub(r"\bcounter( packets \d+ bytes \d+)?\s*", "", line)
     line = re.sub(r"\bct state (?:\{([^}]*)\}|(\S+))",

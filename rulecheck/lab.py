@@ -90,10 +90,7 @@ def check_available(engine: str = "nft") -> None:
 def comment_tag(rule_id: str) -> str:
     """A rule id as an nft/iptables comment: nft strings cannot hold a double quote and comments are
     limited to 128 bytes (imported firewalld ids quote interface names: 'iifname "fs" ...')."""
-    tag = rule_id.replace('"', "'")
-    while len(tag.encode()) > 120:
-        tag = tag[:-1]
-    return tag
+    return rule_id.replace('"', "'").encode()[:120].decode(errors="ignore")   # "ignore": a letter cut in half goes
 
 
 def compilable(rule: Rule) -> bool:
@@ -539,7 +536,7 @@ class Lab:
         if self.engine == "nft":
             _run(["nft", "flush", "ruleset"], ns=fw)
             _run(["nft", "-f", "-"], ns=fw, input=engine_text)
-            m = re.search(r"^\s*table (\S+) ", engine_text, re.M)
+            m = re.search(r"^[^\S\n]*table (\S+) ", engine_text, re.M)
             fam = m.group(1) if m else "inet"
             self.families = {"ip": ("ipv4",), "ip6": ("ipv6",)}.get(fam, ("ipv4", "ipv6"))
             return

@@ -41,7 +41,7 @@ class ImportProblem(Exception):
 
 def detect_format(text: str, path: str = "") -> str:
     s = text.lstrip()
-    if path.endswith(".json") or s.startswith("{"):
+    if s.startswith("{"):
         return "rulecheck"
     from .asa import looks_like_asa
     if looks_like_asa(text):
@@ -57,11 +57,11 @@ def detect_format(text: str, path: str = "") -> str:
         return "panos"
     if re.search(r"^filters:\s*$", s, re.M) and "terms:" in s:
         return "aerleon"
-    if s.startswith("table ") or "\ntable " in s or re.search(r"^\s*chain \S+ \{", s, re.M):
+    if s.startswith("table ") or "\ntable " in s or re.search(r"^[^\S\n]*chain \S+ \{", s, re.M):
         return "nft"
     if s.startswith(("*filter", "-P ", "-A ", "#", "iptables -", "ip6tables -")) or "\n-A " in s or "\n*filter" in s:
         return "iptables-save"
-    return "unknown"
+    return "rulecheck" if path.endswith(".json") else "unknown"   # the name decides only when the text does not
 
 
 CAN_READ = ("Linux (the output of iptables-save, ip6tables-save or \"nft list ruleset\"), Cisco IOS and ASA, "
@@ -75,7 +75,7 @@ def _unknown_file(text: str) -> str:
     if re.search(r"^Chain \S+ \((policy|\d+ references)", text, re.M):
         return ("this is the output of \"iptables -L\", which leaves out details such as interfaces. Run "
                 "\"sudo iptables-save\" on the server and use that output.")
-    if re.search(r"^\s*config firewall (policy|address)", text, re.M):
+    if re.search(r"^[^\S\n]*config firewall (policy|address)", text, re.M):
         return f"this looks like a FortiGate config, which RuleCheck cannot read yet. It reads {CAN_READ}."
     return (f"this does not look like a firewall config RuleCheck knows. It reads {CAN_READ}. If the file is one of "
             "these, choose its file format yourself instead of letting RuleCheck detect it.")
@@ -1244,7 +1244,7 @@ def _nft_set_body(words: list[str], toks: list[tuple], is_map: bool) -> NftSet:
     if any(re.search(r"\b(timeout|expires)\b", re.sub(r'"[^"]*"', "", e)) for e in st.elements):
         st.why = st.why or "its elements expire (timeout)"
     # per-element comments and counters never decide anything
-    st.elements = [re.sub(r"\s+counter( packets \d+ bytes \d+)?(?=\s|$)", "", re.sub(r'\s+comment "[^"]*"', "", e)).strip()
+    st.elements = [re.sub(r"(?<!\s)\s+counter( packets \d+ bytes \d+)?(?=\s|$)", "", re.sub(r'(?<!\s)\s+comment "[^"]*"', "", e)).strip()
                    for e in st.elements]
     return st
 
@@ -1999,7 +1999,7 @@ def _nft_reader(table: NftTable, notes: list[str], local, ct, families, base: st
         except ValueError as e:
             return [Step("rule", [(_placeholder(f"line-{n}"), _clip(str(e)), _at(original, n))])]
         steps = []
-        for line in _nft_expand(re.sub(r"\s*#(?=[^\"]*$).*$", "", original), table):
+        for line in _nft_expand(re.sub(r"(?<!\s)\s*#(?=[^\"]*$).*$", "", original), table):
             line = _NFT_LOG.sub("", line) if "log" in re.sub(r'"[^"]*"', "", line).split() else line
             bare = re.sub(r"\bcounter(?: packets \d+ bytes \d+)?(?=\s|$)", "", re.sub(r'\bcomment "[^"]*"', "", line))
             quiet = re.sub(r'"[^"]*"', '""', bare)

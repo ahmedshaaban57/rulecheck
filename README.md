@@ -107,7 +107,7 @@ after the bug fixes (2026-12-21); the first run found 11 bugs, all fixed.
 | Requirements about a whole network | the same question asked for every address in it | 2,010 random rulesets, 8,040 requirements, 0 differences |
 | Mutation: 100 known-bad changes to realistic configs | an independent brute-force evaluator | 100 of 100 reported, with the mutated rule named |
 | Fuzzing the parsers: 2,000 hostile inputs per format, 8 formats | `iptables-restore --test`, `nft -c`, no traceback and no hang | 15,982 of 16,000 pass (3,402 failures in the first run); the 18 left are files the kernel refuses for a typo in a line RuleCheck does not need, see the report |
-| Scale: 500, 5,000 and 10,000 rules | time and peak memory | 10,000 rules: diff 105-113 s and about 300 MB; analyze 27 s and 100 MB |
+| Scale: 500, 5,000 and 10,000 rules | time and peak memory | 10,000 rules: diff about 35 s and 300 MB; analyze 21 s and 100 MB |
 
 RuleCheck answered "unknown" for 26,055 of the 62,400 kernel packets, on purpose: the generator uses syntax
 RuleCheck does not model yet (see Limitations). Those are not counted as passes, and none disagree.

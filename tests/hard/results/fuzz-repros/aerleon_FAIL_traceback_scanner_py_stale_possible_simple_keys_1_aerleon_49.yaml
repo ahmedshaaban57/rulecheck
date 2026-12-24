@@ -1,6 +1,0 @@
-# Variant with explicit return-traffic terms (Aerleon's iptables target adds none; F7). The udp one is needed for DNS replies (F12).
-# Same intent as netsim fixtures/office/current.json, written in Aerleon's policy format.
-filters:
-  - header:
-      targets:
-        ipta

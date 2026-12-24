@@ -339,7 +339,7 @@ for `wsl.exe` that runs the same command on Linux (`tests/test_wsl.py`).
 ## Performance
 
 Analysis is exact and runs in pure Python. On generated rule sets (study/perf/RESULTS.md): 500 rules,
-`diff` 0.2 s and `analyze` 0.2 s; 2,000 rules, 3.3 s and 1.6 s; 5,000 rules, 25 s and 9 s (with IPv6 in the model; 6 s before). Batfish
+`diff` 0.2 s and `analyze` 0.2 s; 2,000 rules, 3.3 s and 1.6 s; 5,000 rules, 11 s and 7 s; 10,000 rules, 36 s and 21 s. Batfish
 2026.08.27.3685 on the same exported rules: compareFilters 0.5 s / 4.2 s / 23.3 s, plus 2 to 13 s to
 load the snapshots.
 
@@ -349,7 +349,7 @@ load the snapshots.
 python3 -m pytest -q
 ```
 
-223 tests: evaluator (rule order, CIDR edges, ports, protocols, default deny, unsupported input), the
+More than 600 tests: evaluator (rule order, CIDR edges, ports, protocols, default deny, unsupported input), the
 sweep analysis engine checked against the evaluator and against the original box-subtraction engine
 on random rule sets, importers, CLI, lab tests on real
 namespaces (skipped without root), Aerleon and Batfish interop (skipped when absent), and regression

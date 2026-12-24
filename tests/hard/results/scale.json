@@ -6,11 +6,11 @@
  "fail": 0,
  "not_run": 0,
  "cap_s": 900,
- "wall_s": 616.6,
+ "wall_s": 239.9,
  "rows": [
   {
-   "wall_s": 0.25,
-   "peak_rss_mb": 31.5,
+   "wall_s": 0.2,
+   "peak_rss_mb": 32.1,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -21,8 +21,8 @@
    "command": "diff"
   },
   {
-   "wall_s": 0.25,
-   "peak_rss_mb": 31.9,
+   "wall_s": 0.2,
+   "peak_rss_mb": 32.6,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -34,11 +34,11 @@
   },
   {
    "wall_s": 0.3,
-   "peak_rss_mb": 26.2,
+   "peak_rss_mb": 23.4,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
-   "first_line": "Rule analysis: /tmp/netsim-scale-dr9wpeg_/scale500_proposed.json",
+   "first_line": "Rule analysis: /tmp/rulecheck-scale-z4tolqqd/scale500_proposed.json",
    "traceback": false,
    "rules": 500,
    "format": "json",
@@ -46,7 +46,7 @@
   },
   {
    "wall_s": 0.25,
-   "peak_rss_mb": 32.8,
+   "peak_rss_mb": 33.3,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -57,8 +57,8 @@
    "command": "diff"
   },
   {
-   "wall_s": 0.3,
-   "peak_rss_mb": 33.2,
+   "wall_s": 0.25,
+   "peak_rss_mb": 33.7,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -70,19 +70,19 @@
   },
   {
    "wall_s": 0.3,
-   "peak_rss_mb": 26.2,
+   "peak_rss_mb": 24.1,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
-   "first_line": "Rule analysis: /tmp/netsim-scale-dr9wpeg_/scale500_proposed.rules",
+   "first_line": "Rule analysis: /tmp/rulecheck-scale-z4tolqqd/scale500_proposed.rules",
    "traceback": false,
    "rules": 500,
    "format": "iptables",
    "command": "analyze"
   },
   {
-   "wall_s": 28.09,
-   "peak_rss_mb": 211.7,
+   "wall_s": 9.78,
+   "peak_rss_mb": 213.8,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -93,8 +93,8 @@
    "command": "diff"
   },
   {
-   "wall_s": 24.8,
-   "peak_rss_mb": 215.0,
+   "wall_s": 9.88,
+   "peak_rss_mb": 216.6,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -105,20 +105,20 @@
    "command": "compare"
   },
   {
-   "wall_s": 8.23,
+   "wall_s": 6.82,
    "peak_rss_mb": 60.4,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
-   "first_line": "Rule analysis: /tmp/netsim-scale-dr9wpeg_/scale5000_proposed.json",
+   "first_line": "Rule analysis: /tmp/rulecheck-scale-z4tolqqd/scale5000_proposed.json",
    "traceback": false,
    "rules": 5000,
    "format": "json",
    "command": "analyze"
   },
   {
-   "wall_s": 26.71,
-   "peak_rss_mb": 218.2,
+   "wall_s": 10.79,
+   "peak_rss_mb": 220.0,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -129,8 +129,8 @@
    "command": "diff"
   },
   {
-   "wall_s": 25.96,
-   "peak_rss_mb": 221.4,
+   "wall_s": 10.59,
+   "peak_rss_mb": 223.1,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -141,20 +141,20 @@
    "command": "compare"
   },
   {
-   "wall_s": 9.19,
-   "peak_rss_mb": 63.5,
+   "wall_s": 7.28,
+   "peak_rss_mb": 64.6,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
-   "first_line": "Rule analysis: /tmp/netsim-scale-dr9wpeg_/scale5000_proposed.rules",
+   "first_line": "Rule analysis: /tmp/rulecheck-scale-z4tolqqd/scale5000_proposed.rules",
    "traceback": false,
    "rules": 5000,
    "format": "iptables",
    "command": "analyze"
   },
   {
-   "wall_s": 105.13,
-   "peak_rss_mb": 290.8,
+   "wall_s": 34.77,
+   "peak_rss_mb": 296.3,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -165,8 +165,8 @@
    "command": "diff"
   },
   {
-   "wall_s": 110.24,
-   "peak_rss_mb": 296.8,
+   "wall_s": 35.57,
+   "peak_rss_mb": 300.7,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -177,20 +177,20 @@
    "command": "compare"
   },
   {
-   "wall_s": 26.57,
-   "peak_rss_mb": 93.1,
+   "wall_s": 19.87,
+   "peak_rss_mb": 95.1,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
-   "first_line": "Rule analysis: /tmp/netsim-scale-dr9wpeg_/scale10000_proposed.json",
+   "first_line": "Rule analysis: /tmp/rulecheck-scale-z4tolqqd/scale10000_proposed.json",
    "traceback": false,
    "rules": 10000,
    "format": "json",
    "command": "analyze"
   },
   {
-   "wall_s": 113.37,
-   "peak_rss_mb": 304.9,
+   "wall_s": 35.87,
+   "peak_rss_mb": 308.7,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -201,8 +201,8 @@
    "command": "diff"
   },
   {
-   "wall_s": 109.35,
-   "peak_rss_mb": 309.6,
+   "wall_s": 36.22,
+   "peak_rss_mb": 313.6,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
@@ -213,12 +213,12 @@
    "command": "compare"
   },
   {
-   "wall_s": 27.16,
-   "peak_rss_mb": 101.3,
+   "wall_s": 20.87,
+   "peak_rss_mb": 103.4,
    "exit_code": 0,
    "timed_out": false,
    "cap_s": 900,
-   "first_line": "Rule analysis: /tmp/netsim-scale-dr9wpeg_/scale10000_proposed.rules",
+   "first_line": "Rule analysis: /tmp/rulecheck-scale-z4tolqqd/scale10000_proposed.rules",
    "traceback": false,
    "rules": 10000,
    "format": "iptables",
@@ -229,5 +229,5 @@
  "cpus": 4,
  "n_requested": 10000,
  "seed": 1,
- "run_wall_s": 616.6
+ "run_wall_s": 239.9
 }

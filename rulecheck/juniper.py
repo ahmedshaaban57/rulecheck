@@ -65,7 +65,7 @@ class JunosError(ValueError):
 
 
 def looks_like_junos(text: str) -> bool:
-    return bool(re.search(r"^\s*(set\s+)?firewall(\s*\{|\s+(family|filter)\s)", text, re.M))
+    return bool(re.search(r"^[^\S\n]*(set\s+)?firewall(\s*\{|\s+(family|filter)\s)", text, re.M))
 
 
 # ----------------------------------------------------------------- configuration -> statement paths
@@ -83,7 +83,7 @@ def statements(text: str) -> list[tuple[tuple[str, ...], int, bool]]:
     hierarchy (``inactive:`` marks a statement and its subtree inactive). ``[ x y ]`` lists become one
     statement per value. Each block is also listed once, its path ending in "{" (an empty term counts)."""
     lines = text.splitlines()
-    if any(re.match(r"\s*set\s", ln) for ln in lines) and not re.search(r"^\s*firewall\s*\{", text, re.M):
+    if any(re.match(r"\s*set\s", ln) for ln in lines) and not re.search(r"^[^\S\n]*firewall\s*\{", text, re.M):
         out, dead = [], []
         for n, ln in enumerate(lines, start=1):
             toks = [t.strip('"') for t in _TOK.findall(ln.split("#", 1)[0] if not ln.lstrip().startswith("#") else "")]
@@ -114,6 +114,8 @@ def statements(text: str) -> list[tuple[tuple[str, ...], int, bool]]:
             in_list, listed = True, []
             continue
         if t == "]":
+            if not in_list:
+                raise JunosError(f'line {n}: "]" without a "[" before it')
             in_list = False
             words.append(listed)  # type: ignore[arg-type]
             continue

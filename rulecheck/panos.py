@@ -48,7 +48,7 @@ def looks_like_panos(text: str) -> bool:
     s = text.lstrip()
     if s.startswith("<") and "<rulebase>" in text and "<security>" in text:
         return True
-    return bool(re.search(r"^\s*set\s+(vsys\s+\S+\s+)?rulebase\s+security\s+rules\s", text, re.M))
+    return bool(re.search(r"^[^\S\n]*set\s+(vsys\s+\S+\s+)?rulebase\s+security\s+rules\s", text, re.M))
 
 
 # ----------------------------------------------------------------- configuration -> tree

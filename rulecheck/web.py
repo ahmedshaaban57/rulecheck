@@ -114,6 +114,7 @@ def page() -> str:
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "rulecheck-web"
+    timeout = 30  # seconds of silence from the browser before its connection is dropped
 
     def log_message(self, fmt, *args):  # quiet: one line per request on stderr is noise for a local tool
         pass
@@ -125,7 +126,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Content-Security-Policy",
                          "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; "
-                         "frame-src 'self' about:; img-src 'self' data:")
+                         "img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+        self.send_header("Referrer-Policy", "no-referrer")
         self.end_headers()
         self.wfile.write(body)
 

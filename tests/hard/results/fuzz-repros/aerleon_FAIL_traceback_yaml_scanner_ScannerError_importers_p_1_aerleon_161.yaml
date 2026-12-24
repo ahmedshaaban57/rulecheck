@@ -1,8 +1,0 @@
-# destination, so in an IPv4 filter it must match nothing (FINDINGS F15).
--p tcp --dport 0
-  - header:
-      targets:
-        nftables: mixed forward
-    terms:
-      - name: deny-guests-internal
-        source-ad

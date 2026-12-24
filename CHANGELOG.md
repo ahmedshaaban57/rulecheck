@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Large files are about three times faster**: 10,000 rules compare in about 35 s (was about 110 s), with the same answers.
+- **Text pasted over a built-in example is read by its content**; the example's `.json` name no longer makes RuleCheck
+  refuse an iptables or Cisco file.
+- A small file of blank lines no longer hangs the check; a stray `]` in a Junos file and a huge rule name are handled.
+- The web page cannot be framed by another site and drops connections that stay silent for 30 s.
 - **Docker hosts and nft named sets** (`rulecheck/matches.py`): conditional jumps, RETURN, `goto`, policy ACCEPT, address
   ranges and lists, named sets, verdict maps and per-table chains are read exactly. The interfaces file takes the
   firewall's own addresses (`"local"`), which published ports need. Two new examples hold rules a real Docker 29 wrote.
