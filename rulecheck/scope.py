@@ -247,6 +247,9 @@ _PANOS_IRRELEVANT = {"description", "tag", "color", "comments", "log-start", "lo
                      "group-tag", "hostname"}
 
 
+_MAX_DEPTH = 64   # PAN-OS set paths are about 10 words; deeper is garbage or an attack
+
+
 def _panos(text: str, lists: tuple[str, ...]) -> list[Outside]:
     import xml.etree.ElementTree as ET
     from .panos import _set_tree, _xml_node
@@ -278,18 +281,20 @@ def _panos(text: str, lists: tuple[str, ...]) -> list[Outside]:
             f"virtual system {p[p.index('vsys') + 1]}, which was not checked" if other_vsys else OTHER)
         out.append(Outside(section, " ".join(p) + (f" = {value}" if value else "")))
 
-    def walk(node, path: tuple) -> None:
-        if isinstance(node, dict):
+    # Iterative, not recursive, and capped: a "set" line can nest thousands of words deep.
+    stack = [(tree, ())]
+    while stack:
+        node, path = stack.pop()
+        if isinstance(node, dict) and len(path) >= _MAX_DEPTH:   # no real config nests this deep
+            leaf(path, "(nested deeper than this, not shown)")
+        elif isinstance(node, dict):
             if path[-1:] == ("rules",) and path[-2:-1] != ("security",):   # the order of other rulebases matters too
                 leaf(path + ("order",), ", ".join(node))
             if not node:
                 leaf(path, "")
-            for k, v in node.items():
-                walk(v, path + (k,))
+            stack.extend((v, path + (k,)) for k, v in reversed(node.items()))
         else:
             leaf(path, ", ".join(node) if isinstance(node, list) else str(node))
-
-    walk(tree, ())
     return sorted(out, key=lambda o: o.text)   # maps have no order of their own
 
 

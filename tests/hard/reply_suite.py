@@ -10,6 +10,7 @@ usage: python3 tests/hard/reply_suite.py [--n 100] [--seed 1]   (needs root, ip,
 from __future__ import annotations
 
 import argparse
+import itertools
 import random
 import subprocess
 import sys
@@ -21,7 +22,7 @@ from rulecheck.config import parse_requirement  # noqa: E402
 from rulecheck.engine import compare  # noqa: E402
 from rulecheck.importers import load_any  # noqa: E402
 
-CLIENT, SERVER, CPORT = "10.0.0.2", "10.1.0.5", 50000
+CLIENT, SERVER = "10.0.0.2", "10.1.0.5"
 NS = ("rcr-c", "rcr-r", "rcr-s")
 SERVE = ("import socket,threading\n"
          "def one(c):\n c.settimeout(1)\n try: c.send(c.recv(1))\n except OSError: pass\n c.close()\n"
@@ -29,7 +30,7 @@ SERVE = ("import socket,threading\n"
          "[threading.Thread(target=f,args=(socket.create_server(('10.1.0.5',p)),)).start() for p in (443,80)]\n"
          "print('up',flush=True)")
 PROBE = ("import socket,sys\n"
-         "s=socket.socket();s.setsockopt(1,2,1);s.settimeout(0.4);s.bind(('10.0.0.2',50000))\n"
+         "s=socket.socket();s.setsockopt(1,2,1);s.settimeout(1.0);s.bind(('10.0.0.2',int(sys.argv[2])))\n"
          "s.setsockopt(1,13,b'\\1\\0\\0\\0\\0\\0\\0\\0')\n"
          "try: s.connect(('10.1.0.5',int(sys.argv[1])));s.send(b'x');ok=s.recv(1)==b'x'\n"
          "except OSError: ok=False\n"
@@ -88,6 +89,7 @@ def main() -> int:
         server = subprocess.Popen(["ip", "netns", "exec", s, sys.executable, "-c", SERVE], stdout=subprocess.PIPE, text=True)
         server.stdout.readline()
         agree = works = replies = 0
+        ports = itertools.count(40000)   # client ports, all above 1023 like a real client's
         wrong = []
         with tempfile.TemporaryDirectory() as d:
             for i in range(a.n):
@@ -101,8 +103,13 @@ def main() -> int:
                     req = parse_requirement({"id": "x", "src": CLIENT, "dst": SERVER, "protocol": "tcp", "port": port,
                                              "expect": "allow"}, 1)
                     got = compare(cfg, cfg, [req])[0]
-                    # a fresh conntrack entry each time: the client's port is fixed and its close is a reset
-                    k = subprocess.run(["ip", "netns", "exec", c, sys.executable, "-c", PROBE, str(port)]).returncode == 0
+                                        # a new client port for every connection: a reused one can meet the server's half-open socket
+                    # from an earlier ruleset that dropped its replies, and the kernel then refuses it
+                    k = False
+                    for _ in range(2):   # one retry: a lone lost packet must not count as "blocked"
+                        cport = next(ports)
+                        k = k or subprocess.run(["ip", "netns", "exec", c, sys.executable, "-c", PROBE, str(port),
+                                                 str(cport)]).returncode == 0
                     works += k
                     replies += got.reply_note is not None
                     if (got.expectation == "met") == k:

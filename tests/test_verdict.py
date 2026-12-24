@@ -91,7 +91,7 @@ def test_safe_when_every_change_is_one_exact_flow_the_requirement_expects():
                                                         ports=(8080,))], zones={})
     v = run(cur, new, [req("one", "10.1.0.5", "10.2.0.5", 8080, "allow")])
     assert v.level == "safe" and v.counts["expected_changes"] == 1
-    assert "all of them expected" in v.headline
+    assert "1 traffic change, expected by your requirements" in v.headline
 
 
 def test_review_when_requirement_unknown_never_safe():

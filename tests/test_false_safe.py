@@ -255,3 +255,15 @@ def test_aerleon_other_filter_and_return_term(load):
 def test_two_formats_with_unread_parts_are_not_safe(load):
     v = verdict(load, BASE, NFT.replace("table inet", "table ip"))
     assert v.level != "safe" and any("different formats" in e.text for e in v.explanations)
+
+
+def test_panos_scope_handles_a_very_deep_set_line(tmp_path):
+    # The fuzz suite found a RecursionError: a "set" line thousands of words long nested the tree too deep.
+    deep = "set rulebase security rules " + " ".join(["1"] * 100000) + "\n"   # deep and fast: no hang either
+    f = tmp_path / "deep.txt"
+    f.write_text(deep, encoding="utf-8")
+    import subprocess
+    import sys
+    proc = subprocess.run([sys.executable, "-m", "rulecheck", "analyze", "--config", str(f), "--json"],
+                          capture_output=True, text=True, cwd=Path(__file__).resolve().parents[1], timeout=20)
+    assert "Traceback" not in proc.stderr, proc.stderr[-2000:]

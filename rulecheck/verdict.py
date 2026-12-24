@@ -445,7 +445,8 @@ def verdict_for_compare(cur: Config, new: Config, results: list[Comparison], gro
     else:
         level = SAFE
         if groups:
-            head = (f"Safe: {_n(len(groups), 'traffic change')}, all of them expected by your requirements, "
+            which = "expected" if len(groups) == 1 else "all of them expected"
+            head = (f"Safe: {_n(len(groups), 'traffic change')}, {which} by your requirements, "
                     "and nothing else changes")
         else:
             head = "Safe: no requirement breaks and no other traffic changes"
