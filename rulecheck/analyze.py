@@ -413,9 +413,11 @@ def lint(cfg: Config) -> tuple[Partition, list[RuleFinding]]:
 
 
 def diff(cur: Config, new: Config) -> tuple[list[DiffGroup], str | None]:
-    for c in (cur, new):
-        if c.error:
-            return [], f"configuration not usable: {c.error}"
+    bad = [(side, c.error) for side, c in (("current", cur), ("proposed", new)) if c.error]
+    if len(bad) == 2 and bad[0][1] == bad[1][1]:
+        return [], f"both configs are not usable: {bad[0][1]}"
+    if bad:
+        return [], " ".join(f"the {side} config is not usable: {why}" for side, why in bad)
     from .nat import effective_config
     cur, new = effective_config(cur), effective_config(new)
     ra, rb = _truncated(cur), _truncated(new)

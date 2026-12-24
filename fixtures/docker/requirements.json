@@ -1,0 +1,41 @@
+{
+  "format": "rulecheck-requirements-v1",
+  "requirements": [
+    {
+      "id": "web-from-internet",
+      "description": "Everyone reaches the published web container",
+      "src": "203.0.113.0/29",
+      "dst": "203.0.113.10",
+      "protocol": "tcp",
+      "port": 8080,
+      "expect": "allow"
+    },
+    {
+      "id": "containers-out",
+      "description": "The web containers can reach the internet",
+      "src": "172.17.0.0/16",
+      "dst": "198.51.100.0/24",
+      "protocol": "tcp",
+      "port": 443,
+      "expect": "allow"
+    },
+    {
+      "id": "db-isolated",
+      "description": "Web containers cannot open the database directly",
+      "src": "172.17.0.0/16",
+      "dst": "172.18.0.2",
+      "protocol": "tcp",
+      "port": 5432,
+      "expect": "deny"
+    },
+    {
+      "id": "db-not-public",
+      "description": "The database is not reachable from outside",
+      "src": "198.51.100.0/24",
+      "dst": "203.0.113.10",
+      "protocol": "tcp",
+      "port": 5432,
+      "expect": "deny"
+    }
+  ]
+}

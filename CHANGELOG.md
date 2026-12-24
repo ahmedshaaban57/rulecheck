@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Docker hosts and nft named sets** (`rulecheck/matches.py`): conditional jumps, RETURN, `goto`, policy ACCEPT, address
+  ranges and lists, named sets, verdict maps and per-table chains are read exactly. The interfaces file takes the
+  firewall's own addresses (`"local"`), which published ports need. Two new examples hold rules a real Docker 29 wrote.
+  Evidence: docs/evidence/docker-2026-12-24.md.
+- **Requirements accept whole networks** (`rulecheck/region.py`): `"src": "10.10.0.0/24"` holds only when every address
+  does, and a change that covers a whole network can now be SAFE when a requirement expects it.
+- **A Linux file that lets no replies back is never SAFE**, and the raw and mangle tables are checked for each requirement.
+- **Clearer words for a file RuleCheck cannot read**: what it does read, and what to do for `iptables -L` output,
+  FortiGate, Word, PDF and Excel files. The reason is given once.
+- Lines nft itself refuses (a mistyped verdict or policy, an empty `{ }`, a backwards range) are no longer skipped.
 - **No SAFE for what was not checked** (`rulecheck/scope.py`): removing or moving the return-traffic rule, changing
   INPUT, OUTPUT, raw, mangle or other nft hooks, un-applying a Cisco, ASA or Junos access list, and changing NAT that
   is not read were all reported SAFE. They are now NEEDS A LOOK with the changed line named, and a requirement whose

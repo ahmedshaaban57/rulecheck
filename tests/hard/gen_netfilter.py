@@ -702,7 +702,7 @@ def gen_packets(rs: Ruleset, n: int, seed: int) -> list[Packet]:
         proto = x.proto or r.choice(["tcp", "udp", "icmp"])
         if proto == "icmp" and fam == 6:
             proto = "icmpv6"
-        if rs.interfaces:
+        if rs.interfaces and "fs" in rs.interfaces:
             a_nets = [ipaddress.ip_network(c) for c in IFACE_A]
             b_nets = [ipaddress.ip_network(c) for c in IFACE_B]
             if not any(src in n for n in a_nets):

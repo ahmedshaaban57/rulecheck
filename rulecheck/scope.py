@@ -133,53 +133,66 @@ def _nft_text(line: str) -> str:
     return " ".join(line.split())
 
 
-def _nft(text: str) -> list[Outside]:
-    chains: dict[str, dict] = {}
+def _nft(text: str, path: str) -> list[Outside]:
+    from .importers import _nft_tables
+    tables = _nft_tables(text, path)
     out: list[Outside] = []
-    table, chain, block = "?", None, None
-    for n, raw in enumerate(text.splitlines(), start=1):
+    unread: set[tuple] = set()   # (family, table, set name) used by a chain RuleCheck does not evaluate
+    read: set[tuple] = set()     # ... and by one it does
+    for t in tables:
+        for b in t.base.values():
+            hook, kind = b["hook"], b["type"]
+            evaluated = (kind, hook) in (("filter", "forward"), ("nat", "prerouting"), ("nat", "postrouting"))
+            section = {"input": FIREWALL_IN, "output": FIREWALL_OUT}.get(hook, f"the {hook} hook ({kind} chain)")
+            body = t.chains[b["name"]]
+            if not evaluated and (body or b["policy"] == "drop"):
+                out.append(Outside(section, _nft_text(b["line"]), b["line"].line))
+            todo, seen = [b["name"]], {b["name"]}
+            while todo:
+                for n, line in t.chains[todo.pop(0)]:
+                    text_ = _nft_text(line)
+                    if not text_:
+                        continue
+                    if not evaluated:
+                        out.append(Outside(section, text_, n))
+                    names = re.findall(r"\b(?:jump|goto) ([^\s,}]+)", text_)
+                    for ref in re.findall(r"@([\w.-]+)", text_):
+                        (read if evaluated else unread).add((t.family, t.name, ref))
+                        if ref in t.sets:
+                            names += re.findall(r"\b(?:jump|goto) (\S+)", "\n".join(t.sets[ref].elements))
+                    for name in names:
+                        if name in t.chains and name not in seen:
+                            seen.add(name)
+                            todo.append(name)
+    known = {(t.family, t.name, k) for t in tables for k, st in t.sets.items() if not st.why}
+    table, chain, block, elements = None, False, None, False
+    for n, raw in enumerate(text.splitlines(), start=1):   # everything that is not a chain
         line = raw.strip()
-        if m := re.match(r"table (\S+ \S+|\S+) \{", line):
-            table, chain, block = m[1], None, None
-        elif m := re.match(r"chain (\S+) \{", line):
-            chain = chains.setdefault(m[1], {"table": table, "hook": None, "body": []})
-        elif chain is not None:
-            if line == "}":
-                chain = None
-            elif m := re.match(r"type (\w+) hook (\w+)", line):
-                chain["type"], chain["hook"] = m[1], m[2]
-                chain["header"] = (n, _nft_text(line))
-            elif t := _nft_text(line):
-                chain["body"].append((n, t))
+        if m := re.match(r"table (\S+) (\S+) \{", line):
+            table, chain, block = (m[1], m[2]), False, None
+        elif re.match(r"chain (\S+) \{", line):
+            chain = True
+        elif chain:
+            chain = line != "}"
+        elif elements:   # a list of elements over several lines; the closing brace may end it
+            if block:
+                out.append(Outside(block, _nft_text(line), n))
+            elements = "}" not in line
         elif m := re.match(r"(set|map|flowtable|ct \w+|counter|quota|limit|synproxy|secmark) (\S+) \{", line):
-            block = f"{m[1]} {m[2]}"
-            if not line.endswith("}"):
-                continue
-            if m[1] != "counter":
-                out.append(Outside(f"table {table}, {block}", _nft_text(line), n))
-            block = None
+            # a set that only evaluated chains use is part of their rules: a change in it is reported there
+            key = (*(table or ("?", "?")), m[2])
+            skip = m[1] == "counter" or (m[1] in ("set", "map") and key in read & known and key not in unread)
+            block = "" if skip else f"table {' '.join(table or ('?',))}, {m[1]} {m[2]}"
+            if block and line.endswith("}"):
+                out.append(Outside(block, _nft_text(line), n))
+            if line.endswith("}"):
+                block = None
         elif line == "}":
             block = None
-        elif (t := _nft_text(line)) and not t.startswith("flush ruleset"):
-            if block is None or not block.startswith("counter "):
-                out.append(Outside(f"table {table}" + (f", {block}" if block else ""), t, n))
-    for c in chains.values():
-        hook = c["hook"]
-        if not hook or (c["type"], hook) in (("filter", "forward"), ("nat", "prerouting"), ("nat", "postrouting")):
-            continue
-        section = {"input": FIREWALL_IN, "output": FIREWALL_OUT}.get(hook, f"the {hook} hook ({c['type']} chain)")
-        n, head = c["header"]
-        if c["body"] or "policy drop" in head:
-            out.append(Outside(section, head, n))
-        todo, seen = [c], set()
-        while todo:
-            x = todo.pop(0)
-            for n, t in x["body"]:
-                out.append(Outside(section, t, n))
-                for name in re.findall(r"\b(?:jump|goto) ([^\s,}]+)", t):
-                    if name in chains and name not in seen:
-                        seen.add(name)
-                        todo.append(chains[name])
+        elif (t_ := _nft_text(line)) and not t_.startswith("flush ruleset"):
+            if block is None or block:
+                out.append(Outside(block or f"table {' '.join(table or ('?',))}", t_, n))
+            elements = t_.startswith("elements = {") and "}" not in t_
     return out
 
 
@@ -326,7 +339,7 @@ def attach(cfg: Config, interfaces: dict | None, acl: str | None) -> None:
     if fmt in ("iptables-save", "ip6tables-save"):
         cfg.outside = _iptables(text)
     elif fmt == "nft":
-        cfg.outside = _nft(text)
+        cfg.outside = _nft(text, cfg.path)
     elif fmt in ("cisco-ios", "cisco-asa"):
         cfg.outside = _cisco(text, cfg.lists, fmt == "cisco-asa")
     elif fmt == "junos":
@@ -418,23 +431,90 @@ def state_changes(cur: Config, new: Config) -> list[tuple[str, object]]:
     return out
 
 
+def dropped_outside(cfg: Config, req: Requirement, proposed) -> tuple[str, str] | None:
+    """The raw and mangle tables (nft: prerouting chains) can drop a packet the filter allows. Docker writes such
+    rules in the raw table. (DENY or UNKNOWN, why), or None when they let ``req`` through."""
+    from .engine import ALLOW, DENY, UNKNOWN, _filter
+    for name, when, chain in cfg.early:
+        seen = proposed.translated or req if when == "after" else req
+        if f"ipv{seen.src.version}" not in chain.families:
+            continue
+        d = _filter(chain, seen)
+        if d.outcome == DENY:
+            return DENY, f"{name} drops it: " + (d.reason if d.via_default else f"rule {d.rule_label}")
+        if d.outcome != ALLOW:
+            return d.outcome, f"{name} may drop it: {d.reason}"
+    return None
+
+
+def established_view(cfg: Config) -> Config:
+    return _view(cfg, "established")
+
+
+def later_packets(seen: Requirement) -> list[tuple[bool, Requirement]]:
+    """What follows the first packet ``seen`` (as the filter saw it): [(is it a reply, the packet as a flow)]."""
+    if seen.protocol in ("tcp", "udp"):
+        port = 50000   # any client port: above 1023, not well known
+    elif seen.protocol in ("icmp", "icmpv6") and seen.port in (8 * 256, 128 * 256):
+        port = 0 if seen.protocol == "icmp" else 129 * 256
+    else:
+        return []
+    return [(True, replace(seen, src=seen.dst, dst=seen.src, port=port)), (False, seen)]
+
+
+def _is_reply_rule(r: Rule, box, rules: list[Rule]) -> bool:
+    """A file without state can answer with a rule in the other direction that takes any client port. That rule lets
+    connections start too, but nobody means them, so they are no reason for a warning."""
+    from .space import intersect, rule_boxes
+    if r.ports is not None and not any(50000 in p for p in r.ports):
+        return False
+    back = (box[1], box[0], (1, 2 * 65535))
+    return any(o is not r and o.action == "allow" and not o.unsupported and any(intersect(back, b) for b in rule_boxes(o))
+               for o in rules)
+
+
+def no_way_back(cfg: Config, limit: int = 50) -> tuple[Requirement, str] | None:
+    """For a Linux ruleset: a TCP or UDP connection some rule allows although its replies are dropped, and why.
+    Usually the file has no "established,related accept" rule. The first ``limit`` allow rules are tried."""
+    from .config import flow_requirement
+    from .engine import ALLOW, evaluate
+    from .nat import effective_rules
+    from .space import example, rule_boxes
+    if cfg.error or cfg.source_format not in _NETFILTER:
+        return None
+    seen = next(iter(established_view(cfg).rules), None)
+    if seen is not None and seen.action == ALLOW and _decides_all(seen):
+        return None   # the usual first line: every packet of an open connection passes
+    tried, rules = 0, effective_rules(cfg)
+    for r in rules:
+        if r.unsupported and not r.bounded:
+            return None
+        if r.unsupported or r.action != ALLOW or r.protocol not in ("any", "tcp", "udp"):
+            continue
+        box = next(iter(rule_boxes(r)), None)
+        if box is None:
+            continue
+        flow = flow_requirement(r.id, *example(box))
+        d = evaluate(cfg, flow)
+        if d.outcome == ALLOW and (why := replies_blocked(cfg, flow, d)) and not _is_reply_rule(r, box, rules):
+            return flow, why
+        tried += 1
+        if tried >= limit:
+            break
+    return None
+
+
 def replies_blocked(cfg: Config, req: Requirement, proposed) -> str | None:
     """For a Linux ruleset that lets ``req`` start: the reason its later packets or its replies are dropped, or
     None. ``proposed`` is the Decision for the first packet (it knows where DNAT sent it)."""
     from .engine import DENY, evaluate
     if cfg.source_format not in _NETFILTER or req.unsupported:
         return None
-    seen = proposed.translated or req
-    view = _view(cfg, "established")
-    if req.protocol in ("tcp", "udp"):
-        back = replace(seen, src=seen.dst, dst=seen.src, port=50000)   # any client port: above 1023, not well known
-    elif req.protocol in ("icmp", "icmpv6") and req.port in (8 * 256, 128 * 256):
-        back = replace(seen, src=seen.dst, dst=seen.src, port=0 if req.protocol == "icmp" else 129 * 256)
-    else:
-        return None
-    for what, flow in (("the replies", back), ("the packets after the first one", seen)):
+    view = established_view(cfg)
+    for back, flow in later_packets(proposed.translated or req):
         d = evaluate(view, flow)
         if d.outcome == DENY:
+            what = "the replies" if back else "the packets after the first one"
             by = "no rule allows them" if d.via_default else f"rule {d.rule_label} blocks them"
             return f"{what} are dropped: {by}"
     return None

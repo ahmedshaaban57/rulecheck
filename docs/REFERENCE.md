@@ -87,6 +87,11 @@ Two checks keep the verdict honest about the rest (`rulecheck/scope.py`):
 * **Replies.** The ruleset is read again the way a packet of an open connection sees it (ESTABLISHED, RELATED,
   INVALID), and the two configs are compared. A difference means the verdict cannot be SAFE. For iptables and nft, a
   requirement that must be allowed is broken when its replies are dropped.
+* **A Linux file that lets no replies back.** When connections can start in the proposed iptables or nft file but their
+  replies are dropped (usually there is no `ESTABLISHED,RELATED` rule), the verdict cannot be SAFE, also when the current
+  file has the same problem. RuleCheck tries one connection of each of the first 50 allow rules.
+* **Raw and mangle drops.** A requirement is also checked against the raw and mangle tables and nft prerouting chains.
+  Reverse-path checks there (firewalld's `rpfilter`) are assumed to pass correctly routed traffic.
 
 ## Commands
 
@@ -118,14 +123,19 @@ message. Every other command works the same on Windows and macOS.
 ## Input formats
 
 * **rulecheck-v1 JSON** (below): the native, fully specified format.
-* **iptables-save**: the `filter` table's FORWARD chain. Jumps to user chains are inlined; ACCEPT is
-  allow, DROP and REJECT are deny; `-s/-d` (with `!`), `-p tcp|udp|icmp`, `--dport`, `multiport`, `--icmp-type` (type, `TYPE/CODE` or a name such as `port-unreachable`), no `-p` (every protocol); a
+* **iptables-save**: the `filter` table's FORWARD chain. Jumps to user chains (with any condition), RETURN and `-g` are
+  followed exactly; policy ACCEPT is read as a last rule that allows everything; ACCEPT is
+  allow, DROP and REJECT are deny, LOG and mark-only rules decide nothing; `-s/-d` (with `!` and comma lists), `-m iprange`,
+  `-p tcp|udp|icmp`, `--dport` (with `!`), `multiport`, `--icmp-type` (type, `TYPE/CODE` or a name such as `port-unreachable`), no `-p` (every protocol); a
   `-m comment` becomes the rule id; state/conntrack matches that include NEW are dropped (the lab
-  always accepts established traffic). Anything else becomes an unknown rule in place.
+  always accepts established traffic). A condition RuleCheck cannot read (source port, rate limit, mark, ipset) makes a
+  partly modelled rule: traffic inside its other fields is unknown, the rest is decided. Anything else becomes an unknown rule in place.
   An iptables-save file filters **IPv4 only**, so IPv6 flows against it are unknown, not allowed or denied.
 * **ip6tables-save**: the same for IPv6 (detected from the header, IPv6 addresses or `ipv6-icmp`);
   `-p ipv6-icmp --icmpv6-type`. IPv4 flows against it are unknown.
-* **nft text** (`nft list ruleset`): one forward base chain, jumps inlined, same rules as above. The table
+* **nft text** (`nft list ruleset`): one forward base chain per IP version (it can sit in any table), jumps, `goto` and `return` followed, same rules
+  as above, plus address ranges, named sets (`@web`), and verdict maps (`tcp dport vmap { 22 : accept, ... }`). A set
+  that can change while the firewall runs (`flags dynamic`, `timeout`, or a rule that adds to it) is not trusted: what depends on it is unknown. The table
   family decides what it filters: `ip` IPv4, `ip6` IPv6, `inet` both. `ip saddr`/`ip6 saddr`,
   `meta nfproto ipv4|ipv6` and `ip protocol` limit a rule to one family; `icmp|icmpv6 type` and `code` (numbers or nft's names such as `frag-needed`) are read.
 * **Aerleon YAML policy** (`pol/*.yaml`, with `def/` beside or above it): treated as intent. A
@@ -248,6 +258,25 @@ routed traffic and is what strict reverse-path filtering enforces. Spoofed or as
 differ: the kernel test in docs/evidence/FINDINGS.md F13 shows a spoofed source denied where RuleCheck predicts allow.
 Without a map, interface rules stay unknown. Example: `fixtures/datacenter/interfaces.json` makes the
 `jump-ssh` requirement known.
+
+## Docker hosts
+
+RuleCheck reads what Docker writes, in both of its modes: `sudo iptables-save` (the default) and `sudo nft list ruleset`
+(`--firewall-backend=nftables`). Two things help it answer:
+
+* **The host's own addresses.** Docker publishes a port with "is this packet addressed to me?" (`--dst-type LOCAL`,
+  `fib daddr type local`), and the rule file does not say which addresses are the host's. List them in the interfaces
+  file; without them, traffic to a published port is unknown:
+
+  ```json
+  {"format": "rulecheck-interfaces-v1", "local": ["203.0.113.10", "172.17.0.1"]}
+  ```
+
+* **Which network is behind which bridge** is read from Docker's own masquerade rules, so `docker0` and `br-...` do not
+  have to be listed.
+
+A requirement is about traffic *through* the host. Traffic to the host itself (INPUT) stays unknown. The examples
+"A server that runs Docker containers" on the web page and `fixtures/docker*` show a database published by mistake.
 
 ## Reference lab (`--verify`)
 
@@ -377,7 +406,14 @@ port is in `ports`.
 }
 ```
 
-`src` and `dst` are single IPv4 or IPv6 addresses of the same family, `protocol` is `tcp`, `udp`, `icmp` (IPv4) or `icmpv6` (IPv6) (default `tcp`), `port` is
+`src` and `dst` are each one address (`10.10.0.25`) or a whole network (`10.10.0.0/24`), IPv4 or IPv6, both of the same
+version. A requirement about a network holds only when it holds for **every** address in it: `allow` means all of them
+get through, `deny` means none does. The report names one address that breaks it. Nothing is sampled: the network is cut
+along the rules and every part is checked. If the rules cut it into more than 5,000 parts, the answer is unknown and a
+smaller network is needed. The firewall's own addresses (`"local"` in the interfaces file) are left out of a source
+network, because what the firewall sends itself is not forwarded traffic. `--verify` tests the one connection the report names.
+
+`protocol` is `tcp`, `udp`, `icmp` (IPv4) or `icmpv6` (IPv6) (default `tcp`), `port` is
 one destination port for tcp/udp, and `icmp_type` (a number or a name such as `"echo-request"`) and optional `icmp_code` (default 0)
 replace `port` for icmp and icmpv6. Reports write an ICMP flow as `icmp/8` (code 0) or `icmp/3/4` (type 3, code 4); a rule's
 `icmp/3` means every code of type 3. `expect` is optional; when set, the report checks the proposed decision against it.
@@ -386,8 +422,8 @@ replace `port` for icmp and icmpv6. Reports write an ICMP flow as `icmp/8` (code
 
 RuleCheck prefers "unknown" to a guess. It returns unknown when:
 
-* **The requirement** is outside the model: a protocol other than TCP, UDP, ICMP or ICMPv6 (ESP, GRE...), a source and destination of different IP versions, a hostname, a range instead of
-  a single IP, an invalid port, or unrecognised fields (for example a source port).
+* **The requirement** is outside the model: a protocol other than TCP, UDP, ICMP or ICMPv6 (ESP, GRE...), a source and destination of different IP versions, a hostname, a network with host bits set
+  (`10.10.0.5/24`), an invalid port, or unrecognised fields (for example a source port).
 * **The ruleset does not filter that address family**: an IPv6 flow against an iptables-save file (or an nft
   `table ip`), or an IPv4 flow against ip6tables-save. Another ruleset decides it.
 * **Evaluation reaches a rule it cannot interpret**: a protocol other than tcp, udp, icmp or any, a negated ICMP type or code match, an action other than
@@ -401,7 +437,7 @@ RuleCheck prefers "unknown" to a guess. It returns unknown when:
 * **The whole file is unusable**: invalid JSON, wrong `format`, missing `rules`, duplicate rule ids,
   unrecognised top-level keys, or a default other than deny. Every requirement is then unknown for
   that config. That includes a `nat` section that is not an object with `dnat`/`snat` lists.
-* **The NAT lookup reaches a NAT rule outside the model** (address range, `REDIRECT`, source-port translation...):
+* **The NAT lookup reaches a NAT rule outside the model** (address range, `REDIRECT`, source-port translation...) that the traffic can match:
   where the packet goes is unknown.
 
 If either config is unknown for a requirement, the change is reported as `UNKNOWN`, with the known

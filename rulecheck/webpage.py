@@ -162,8 +162,8 @@ kbd{font:12px ui-monospace,Consolas,monospace;border:1px solid var(--line);borde
  <h2 id="rqh"><span class="step">2</span>What must keep working? <span class="muted small" style="font-weight:400">optional, but it turns "needs a look" into a clear answer</span></h2>
  <div class="rb" id="rbuild">
   <div><label for="r-desc">What is it?</label><input type="text" id="r-desc" placeholder="Staff reach the mail server"></div>
-  <div><label for="r-src">From (IP address)</label><input type="text" id="r-src" placeholder="10.10.0.25"></div>
-  <div><label for="r-dst">To (IP address)</label><input type="text" id="r-dst" placeholder="10.30.0.10"></div>
+  <div><label for="r-src">From (address or network)</label><input type="text" id="r-src" placeholder="10.10.0.25 or 10.10.0.0/24"></div>
+  <div><label for="r-dst">To (address or network)</label><input type="text" id="r-dst" placeholder="10.30.0.10"></div>
   <div><label for="r-proto">Type</label><select id="r-proto"><option value="tcp">TCP</option><option value="udp">UDP</option><option value="icmp">ping</option></select></div>
   <div><label for="r-port">Port</label><input type="text" id="r-port" placeholder="443"></div>
   <div><label for="r-exp">It must be</label><select id="r-exp"><option value="allow">allowed</option><option value="deny">blocked</option></select></div>
@@ -276,8 +276,8 @@ function drawReqs() {
 }
 $("r-add").addEventListener("click", () => {
   const v = (id) => $(id).value.trim(), proto = v("r-proto"), port = v("r-port");
-  const ip = /^[0-9a-fA-F:.]+$/;
-  if (!ip.test(v("r-src")) || !ip.test(v("r-dst"))) { $("r-err").textContent = "Type the From and To as IP addresses, like 10.10.0.25."; return; }
+  const ip = /^[0-9a-fA-F:.]+(\/\d{1,3})?$/;
+  if (!ip.test(v("r-src")) || !ip.test(v("r-dst"))) { $("r-err").textContent = "Type the From and To as an address like 10.10.0.25, or a network like 10.10.0.0/24."; return; }
   if (proto !== "icmp" && !/^\d{1,5}$/.test(port)) { $("r-err").textContent = "Type the port as a number, like 443."; return; }
   const n = reqs.length + 1, r = {id: "req-" + n, description: v("r-desc") || ("Requirement " + n), src: v("r-src"), dst: v("r-dst"),
     protocol: proto, expect: v("r-exp")};
@@ -380,7 +380,7 @@ function render(d) {
   const shown = d.verdict.explanations.filter((e) => e.kind !== "expected").slice(0, 4);
   if (!shown.length) why.append(el("li", null, card.level === "safe" ? "Nothing you did not ask for changes." : card.detail));
   for (const e of shown) why.append(el("li", null, e.text + (e.cause ? " Why: " + e.cause : "")));
-  if (d.error) why.append(el("li", "err", d.error));
+  if (d.error && !shown.some((e) => (e.cause || "").includes(d.error))) why.append(el("li", "err", d.error));
   const df = d.detected_formats;
   $("fmts").textContent = "Read as: now = " + df.current.label + ", after = " + df.proposed.label + ".";
   for (const [id, side] of [["cur", "current"], ["new", "proposed"]]) { const b = $("b-" + id); b.hidden = false; b.textContent = df[side].label; }

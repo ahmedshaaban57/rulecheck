@@ -101,7 +101,7 @@ Real configs can contain passwords and keys. RuleCheck does not need them, so re
 For each important connection, fill in one row and press **+ Add**:
 
 1. **What is it?** A name for you, such as "Staff reach the mail server".
-2. **From** and **To**: one IP address each.
+2. **From** and **To**: one IP address each (10.10.0.25), or a whole network (10.10.0.0/24).
 3. **Type**: TCP, UDP or ping.
 4. **Port**: for example 443 for HTTPS. Ping has no port.
 5. **It must be**: allowed or blocked.

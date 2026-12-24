@@ -41,6 +41,7 @@ if str(ROOT) not in sys.path:
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+import gen_flow as F  # noqa: E402
 import gen_netfilter as G  # noqa: E402
 
 RESULTS = HERE / "results"
@@ -303,6 +304,17 @@ class KernelLab:
         obs = self.send(pks, wait=0.3)
         return len(pks), len(obs)
 
+    def own_addresses(self, addrs: list[str]) -> None:
+        """Give the firewall these addresses of its own (and take away the ones of the ruleset before)."""
+        if getattr(self, "own", []) == addrs:
+            return
+        fw = self.ns["fw"]
+        for a in getattr(self, "own", []):
+            sh(["ip", "addr", "del", f"{a}/32", "dev", "lo"], fw)
+        for a in addrs:
+            sh(["ip", "addr", "add", f"{a}/32", "dev", "lo"], fw)
+        self.own = list(addrs)
+
     # packets ----------------------------------------------------------------------------------
     def send(self, packets: list[G.Packet], wait: float = 0.05) -> dict[int, dict]:
         """Send each packet as a fresh flow; return {index: observation at the far side}."""
@@ -451,6 +463,8 @@ def run(n: int = 1000, seed: int = 1, packets: int = 24, nat_n: int | None = Non
         plan.append((f"{fmt}-v4-newicmp", fmt, False, 4, max(1, n // 10)))
         plan.append((f"{fmt}-v4-nat", fmt, True, 4, nat_n))
         plan.append((f"{fmt}-v6", fmt, False, 6, v6_n))
+        plan.append((f"{fmt}-v4-flow", fmt, False, 4, max(1, n // 2)))       # gen_flow.py: conditional jumps, RETURN,
+        plan.append((f"{fmt}-v4-flownat", fmt, True, 4, max(1, n // 4)))     # goto, policy ACCEPT, named sets, vmaps
     if only:   # e.g. "v6": just the classes whose name ends in -v6
         plan = [p for p in plan if p[0].endswith("-" + only)]
     try:
@@ -476,7 +490,9 @@ def run(n: int = 1000, seed: int = 1, packets: int = 24, nat_n: int | None = Non
                                          "reason": ""}
             for k in range(count):
                 rseed = _rseed(seed, cname, k)
-                rs = G.gen_ruleset(rseed, fmt, nat=nat, family=fam, new_icmp=cname.endswith("newicmp"))
+                flow = "-flow" in cname
+                rs = (F.gen_flow(rseed, fmt, nat=nat) if flow else
+                      G.gen_ruleset(rseed, fmt, nat=nat, family=fam, new_icmp=cname.endswith("newicmp")))
                 pks = G.gen_packets(rs, packets, rseed)
                 c["rulesets"] += 1
                 if fam == 6 and not ipv6:
@@ -504,6 +520,7 @@ def run(n: int = 1000, seed: int = 1, packets: int = 24, nat_n: int | None = Non
                     c["reason"] = f"lab could not forward IPv{fam}: accept-all control lost packets (setup, not RuleCheck)"
                     continue
                 counters["since_reset"] += 1
+                lab.own_addresses(F.LOCAL if flow and nat else [])
                 err = lab.load(fmt, fam, rs.text)
                 if err:
                     c["fail"] += 1
@@ -516,6 +533,8 @@ def run(n: int = 1000, seed: int = 1, packets: int = 24, nat_n: int | None = Non
                 declined = True
                 for i, pk in enumerate(pks):
                     kind, detail = judge(decs[i], pk, obs.get(i))
+                    if flow and nat and F.for_the_firewall(decs[i], pk):
+                        kind, detail = "unknown", "traffic to the firewall itself (INPUT) is not modelled"
                     if kind in ("disagree", "exception"):   # re-send alone with a long wait: rule out timing
                         o2 = lab.send([G.Packet(**{**pk.to_dict(), "sport": 0})], wait=0.25).get(0)
                         kind, detail = judge(decs[i], pk, o2)
@@ -621,7 +640,8 @@ def _reason_key(d: str) -> str:
 
 def _rseed(seed: int, cname: str, k: int) -> int:
     base = {"iptables-v4": 1, "iptables-v4-nat": 2, "iptables-v6": 3, "nft-v4": 4, "nft-v4-nat": 5, "nft-v6": 6,
-            "iptables-v4-newicmp": 7, "nft-v4-newicmp": 8}[cname]
+            "iptables-v4-newicmp": 7, "nft-v4-newicmp": 8,
+            "iptables-v4-flow": 9, "nft-v4-flow": 10, "iptables-v4-flownat": 11, "nft-v4-flownat": 12}[cname]
     return seed * 10_000_000 + base * 1_000_000 + k
 
 

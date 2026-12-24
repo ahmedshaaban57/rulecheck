@@ -9,7 +9,8 @@ Rules (never say SAFE when something is unknown):
 * **REVIEW** - no requirement is violated, but at least one of: traffic changes that no requirement explicitly
   expects (including a region only partly covered by a single-flow requirement); a requirement or region RuleCheck
   cannot decide; a rule RuleCheck cannot model that traffic actually reaches; the configs could not be compared.
-  Also REVIEW: packets of open connections (replies) are treated differently, or a line changed that RuleCheck does
+  Also REVIEW: packets of open connections (replies) are treated differently, the proposed Linux
+  ruleset allows connections whose replies it drops, or a line changed that RuleCheck does
   not evaluate, such as the INPUT chain or where an access list is applied (scope.py).
 * **SAFE** - no decision changes anywhere in the modelled space, or every change is one a requirement expects
   (and each changed region is fully pinned down by requirement flows), and nothing is unknown. When a ruleset
@@ -20,9 +21,11 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ipaddress import ip_network
+
 from .config import Config, Requirement, Rule, icmp_label
 from .engine import Comparison, Decision
-from .scope import APPLIED, FIREWALL_IN, outside_changes, state_changes
+from .scope import APPLIED, FIREWALL_IN, no_way_back, outside_changes, state_changes
 
 SAFE, REVIEW, UNSAFE = "safe", "review", "unsafe"
 
@@ -48,7 +51,7 @@ _ICMP6_NAMES = {"128": "ping (ICMPv6 echo request)", "128/0": "ping (ICMPv6 echo
 @dataclass
 class Explanation:
     """One finding, written for a non-expert. ``kind``: violation | unknown | not-covered | expected |
-    return-traffic | outside | unsupported | scope."""
+    return-traffic | no-replies | outside | unsupported | scope."""
 
     kind: str
     text: str
@@ -240,30 +243,27 @@ def plain_english_finding(f) -> str:
 # ----------------------------------------------------------------- the verdict
 
 
-def _point(box) -> bool:
-    return all(lo == hi for lo, hi in box)
-
-
 def _covers(box, req: Requirement) -> bool:
-    from .space import PROTO_OFFSET, addr_int
-    if req.unsupported:
-        return False
-    s, d, p = addr_int(req.src), addr_int(req.dst), PROTO_OFFSET[req.protocol] + req.port
-    return box[0][0] <= s <= box[0][1] and box[1][0] <= d <= box[1][1] and box[2][0] <= p <= box[2][1]
+    """Some flow of the box is one the requirement names."""
+    from .region import requirement_box
+    from .space import intersect
+    return not req.unsupported and intersect(box, requirement_box(req)) is not None
 
 
 def _expected(group, reqs: list[Requirement]) -> tuple[bool, list[str]]:
     """(every flow of the region is a requirement flow expecting the new outcome, ids of requirements in it).
 
-    A requirement names single flows; a region of many flows is only 'expected' when each of its boxes is a
-    single flow some requirement names and every requirement inside it expects the new outcome.
+    A requirement names one flow, or every flow between two networks. A region is only 'expected' when the
+    requirements together name all of it and every requirement inside it expects the new outcome.
     """
+    from .region import requirement_box
+    from .space import subtract_all
     want = "allow" if group.kind == "NOW ALLOWED" else "deny"
     hit = [r for r in reqs if any(_covers(b, r) for b in group.boxes)]
     ids = [r.id for r in hit]
     if not hit or any(r.expect != want for r in hit):
         return False, ids
-    return all(_point(b) and any(_covers(b, r) for r in hit) for b in group.boxes), ids
+    return not subtract_all(list(group.boxes), [requirement_box(r) for r in hit]), ids
 
 
 def _decision_text(d: Decision) -> str:
@@ -277,15 +277,19 @@ def _decision_text(d: Decision) -> str:
 def _req_flow(c: Comparison, cur: Config, new: Config) -> str:
     r = c.req
     cfgs = (new, cur)
-    src, dst = _where(f"{r.src}/32" if r.src.version == 4 else f"{r.src}/128", cfgs), _where(
-        f"{r.dst}/32" if r.dst.version == 4 else f"{r.dst}/128", cfgs)
+    src, dst = (_where(str(ip_network(a)), cfgs) for a in (r.src, r.dst))   # one address becomes a /32 or /128
     if src.startswith("host ") and (z := new.zones_containing(r.src)):
         src += f' (in "{z[0]}")'
     return f"{src} to {dst} on {service_label(r.protocol, r.port)}"
 
 
+def _for_example(c: Comparison) -> str:
+    """For a requirement about whole networks: the flow the finding was seen on."""
+    return f" for example from {c.flow.src} to {c.flow.dst}" if c.flow else ""
+
+
 def _req_cause(c: Comparison, cur: Config, new: Config, groups) -> str:
-    g = next((g for g in groups if g.kind != "UNKNOWN" and any(_covers(b, c.req) for b in g.boxes)), None)
+    g = next((g for g in groups if g.kind != "UNKNOWN" and any(_covers(b, c.example) for b in g.boxes)), None)
     if g is not None:
         return _cause(g, cur, new) + "."
     return (f"in the proposed config it is {_decision_text(c.proposed)}; in the current config it was "
@@ -355,18 +359,20 @@ def verdict_for_compare(cur: Config, new: Config, results: list[Comparison], gro
         if c.reply_note:
             ex.append(Explanation(
                 "violation", f"Requirement \"{c.req.id}\"{desc} is broken: {_req_flow(c, cur, new)} may still start, "
-                f"but {c.reply_note}, so the connection does not work.", None, [c.req.id]))
+                f"but{_for_example(c) + ',' if c.flow else ''} {c.reply_note}, so the connection does not work.", None, [c.req.id]))
             continue
         ex.append(Explanation(
             "violation",
             f"Requirement \"{c.req.id}\"{desc} is broken: {_req_flow(c, cur, new)} must be {want}, but the "
-            f"proposed config {now} it.", _req_cause(c, cur, new, groups), [c.req.id]))
-    for c in req_unknown:
+            f"proposed config {now} " + (f"some of it,{_for_example(c)}." if c.flow else "it."), _req_cause(c, cur, new, groups), [c.req.id]))
+    broken_file = cur.error or new.error
+    for c in [] if broken_file else req_unknown:   # one reason for all of them, given once below
         ex.append(Explanation(
             "unknown", f"Requirement \"{c.req.id}\" could not be checked: RuleCheck cannot tell what happens to "
-            f"this traffic.", c.proposed.reason or c.current.reason, [c.req.id]))
+            f"this traffic{',' + _for_example(c) if c.flow else ''}.", c.reply_note or c.proposed.reason or c.current.reason, [c.req.id]))
     if err:
-        ex.append(Explanation("unknown", "The two configs could not be compared as a whole.", err))
+        none = f" None of the {_n(len(results), 'requirement')} could be checked." if broken_file and results else ""
+        ex.append(Explanation("unknown", "The two configs could not be compared." + none, err))
     expected_n = 0
     denied = allowed = undetermined = not_covered = 0
     for g in groups:
@@ -393,6 +399,14 @@ def verdict_for_compare(cur: Config, new: Config, results: list[Comparison], gro
             ex.append(Explanation("not-covered", plain_english(g, cur, new, reqs) + note, None, ids))
     replies = _state_explanations(cur, new, groups)
     ex += replies
+    one_way = None if replies or any(c.reply_note for c in violated) else no_way_back(new)
+    if one_way:
+        flow, why = one_way
+        same = " The current file has the same problem." if no_way_back(cur) else ""
+        ex.append(Explanation(
+            "no-replies", f"The proposed file lets connections start but not work: {why} (for example {flow.src} to "
+            f"{flow.dst} on {service_label(flow.protocol, flow.port)}). A Linux firewall needs a rule that accepts "
+            "established connections, such as \"-m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\"." + same, None))
     outside = outside_changes(cur, new)
     ex += [_outside_explanation(o) for o in outside]
     outside_n = sum(o.count for o in outside)
@@ -418,6 +432,7 @@ def verdict_for_compare(cur: Config, new: Config, results: list[Comparison], gro
         "undetermined": undetermined, "expected_changes": expected_n, "unexplained_changes": not_covered,
         "unsupported_rules_reached": unsup, "unsupported_lines": len(unsup_all),
         "state_changes": len(replies), "outside_changes": outside_n,
+        "replies_blocked": 1 if one_way else 0,
     }
     reasons = []
     if not_covered:
@@ -430,6 +445,8 @@ def verdict_for_compare(cur: Config, new: Config, results: list[Comparison], gro
         reasons.append(f"{_n(unsup, 'rule')} RuleCheck cannot model {'is' if unsup == 1 else 'are'} reached by traffic")
     if replies:
         reasons.append("packets of connections that are already open are treated differently")
+    if one_way:
+        reasons.append("the proposed file has no rule that lets replies through")
     if outside_n:
         reasons.append(f"{_n(outside_n, 'changed line')} RuleCheck does not check")
     if err:

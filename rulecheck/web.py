@@ -217,6 +217,8 @@ EXAMPLES = [
     ("datacenter", "datacenter", True, "Data center servers", "iptables"),
     ("firewalld", "firewalld", True, "Linux server firewall", "nftables / firewalld"),
     ("firewalld-dnat", "firewalld-dnat", True, "Port forwarding to an inside server", "nftables NAT"),
+    ("docker", "docker", True, "A server that runs Docker containers", "iptables / Docker"),
+    ("docker-nft", "docker-nft", True, "The same Docker server, newer nftables mode", "nftables / Docker"),
     ("ufw", "ufw", True, "Ubuntu server", "ufw"),
     ("cisco", "cisco", True, "Branch router access list", "Cisco IOS"),
     ("asa", "asa", True, "Edge firewall", "Cisco ASA"),

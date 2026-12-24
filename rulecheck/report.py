@@ -22,6 +22,8 @@ def _traffic(req: Requirement, cur: Config, new: Config) -> str:
                 f"{r.get('protocol', 'tcp')}/{r.get('port')}  (as written)")
 
     def label(ip):
+        if hasattr(ip, "prefixlen"):
+            return str(ip)   # a whole network can lie in several zones
         a, b = _zones(cur, ip), _zones(new, ip)
         return f"{ip} ({a})" if a == b else f"{ip} (current: {a}; proposed: {b})"
 
@@ -65,6 +67,8 @@ def render_text(cur: Config, new: Config, results: list[Comparison]) -> str:
             title += f" - {c.req.description}"
         lines.append(title)
         lines.append(f"  traffic : {_traffic(c.req, cur, new)}")
+        if c.flow:
+            lines.append(f"  example : {_traffic(c.flow, cur, new)}  (one flow of these networks; the lines below are about it)")
         lines.append(f"  current : {_decision(c.current)}")
         lines.append(f"  proposed: {_decision(c.proposed)}")
         if c.change != "unchanged":
@@ -122,6 +126,7 @@ def render_json(cur: Config, new: Config, results: list[Comparison]) -> str:
         "results": [{
             "id": c.req.id,
             "description": c.req.description,
+            "example": None if c.flow is None else {"src": str(c.flow.src), "dst": str(c.flow.dst)},
             "change": c.change,
             "current": _decision_json(c.current),
             "proposed": _decision_json(c.proposed),
@@ -139,18 +144,14 @@ def render_json(cur: Config, new: Config, results: list[Comparison]) -> str:
 
 
 def _flow_in(group, req) -> bool:
-    if req.unsupported:
-        return False
-    from .space import PROTO_OFFSET, addr_int
-    s, d, p = addr_int(req.src), addr_int(req.dst), PROTO_OFFSET[req.protocol] + req.port
-    return any(b[0][0] <= s <= b[0][1] and b[1][0] <= d <= b[1][1] and b[2][0] <= p <= b[2][1]
-               for b in group.boxes)
+    from .verdict import _covers
+    return any(_covers(b, req) for b in group.boxes)
 
 
 def render_diff(groups, error, reqs=None, checks=None) -> str:
     """Text for the space-wide diff. ``checks`` maps group index -> list of LabCheck."""
     if error:
-        return f"Rule-set impact: unknown ({error})"
+        return "Rule-set impact: unknown (the configs could not be compared; the reason is in the verdict above)"
     if not groups:
         return "Rule-set impact: no traffic in the modelled space changes decision."
     lines = [f"Rule-set impact: {len(groups)} group(s) of traffic change decision "

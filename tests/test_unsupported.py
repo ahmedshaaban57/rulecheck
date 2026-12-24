@@ -33,7 +33,7 @@ def test_iptables_line_numbers_and_text(tmp_path):
     items = unsupported_lines(cfg, "proposed")
     assert len(items) == 1
     u = items[0]
-    assert (u.line, u.kind, u.reachable, u.side) == (4, "unknown", True, "proposed")
+    assert (u.line, u.kind, u.reachable, u.side) == (4, "partly", True, "proposed")
     assert u.text == "-A FORWARD -i eth9 -p tcp -m tcp --dport 22 -j ACCEPT"
     assert "interfaces" in u.reason and u.where().endswith("a.rules:4")
 
@@ -90,7 +90,7 @@ def test_json_and_text_output(tmp_path, capsys):
     data = json.loads(capsys.readouterr().out)
     assert data["verdict"]["level"] == "review"
     first = data["unsupported_lines"][0]
-    assert first["line"] == 4 and first["kind"] == "unknown" and first["reachable"] is True
+    assert first["line"] == 4 and first["kind"] == "partly" and first["reachable"] is True
     assert main(["diff", "--current", path, "--proposed", path, "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["unsupported_lines"][0]["line"] == 4
 

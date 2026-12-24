@@ -75,17 +75,23 @@ def effective_rules(cfg: Config) -> list[Rule]:
         out.append(Rule(position=len(out) + 1, raw={}, **kw))
 
     for d in cfg.dnat:
-        if d.unsupported:
-            add(id=f"DNAT {d.id}", unsupported=f"DNAT rule {d.id} is outside the model ({d.unsupported})")
-            return out
         m = d.match
+        if d.unsupported:
+            why = f"DNAT rule {d.id} is outside the model ({d.unsupported})"
+            if m.bounded:   # it can only match inside its own fields: the rest is decided past it
+                add(id=f"DNAT {d.id}", action="deny", unsupported=why, bounded=True, protocol=m.protocol, ports=m.ports,
+                    src=_spec(d.id, src_intervals(m)), dst=_spec(d.id, dst_intervals(m)))
+                continue
+            add(id=f"DNAT {d.id}", unsupported=why)
+            return out
         ms, md = src_intervals(m), dst_intervals(m)
         if not ms or not md:
             continue
         for r in cfg.rules:
-            if r.unsupported:
-                add(id=label_after(r.id, d.id), unsupported=r.unsupported)
-                return out
+            if r.unsupported and not r.bounded:   # unknown for whatever this DNAT rule caught, and only for that
+                add(id=label_after(r.id, d.id), action="deny", unsupported=r.unsupported, bounded=True,
+                    protocol=m.protocol, ports=m.ports, src=_spec(d.id, ms), dst=_spec(d.id, md))
+                break
             if r.dnat_only and d.no_nat:
                 continue
             if m.protocol == "any":
@@ -111,7 +117,7 @@ def effective_rules(cfg: Config) -> list[Rule]:
             if not src or not dst:
                 continue
             add(id=label_after(r.id, d.id), action=r.action, protocol=proto, ports=ports,
-                src=_spec(f"{r.id}&{d.id}", src), dst=_spec(d.id, dst))
+                unsupported=r.unsupported, bounded=r.bounded, src=_spec(f"{r.id}&{d.id}", src), dst=_spec(d.id, dst))
         add(id=label_after("default deny", d.id), action="deny", protocol=m.protocol, ports=m.ports,
             src=_spec(d.id, ms), dst=_spec(d.id, md))
     for r in cfg.rules:

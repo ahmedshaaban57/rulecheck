@@ -127,7 +127,7 @@ def test_removing_allow_falls_to_default():
 @pytest.mark.parametrize("override,fragment", [
     ({"protocol": "gre"}, "protocol 'gre'"),
     ({"src": "2001:db8::1"}, "different IP versions"),
-    ({"src": "10.10.0.0/24"}, "one specific IP"),
+    ({"src": "10.10.0.5/24"}, "host bits"),
     ({"dst": "accounting.example.com"}, "not an IP address"),
     ({"port": 70000}, "between 1 and 65535"),
     ({"port": "443"}, "between 1 and 65535"),

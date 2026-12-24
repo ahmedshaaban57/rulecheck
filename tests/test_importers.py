@@ -69,7 +69,6 @@ def test_unsupported_line_keeps_its_position():
 
 
 @pytest.mark.parametrize("text,fragment", [
-    ("*filter\n:FORWARD ACCEPT [0:0]\n-A FORWARD -s 10.0.0.0/8 -j DROP\nCOMMIT\n", "only a default deny"),
     ("*filter\n-A FORWARD -s 10.0.0.0/8 -j DROP\nCOMMIT\n", "no forward chain policy"),
 ])
 def test_iptables_policy_problems_make_config_unknown(text, fragment, tmp_path):
@@ -81,9 +80,8 @@ def test_iptables_policy_problems_make_config_unknown(text, fragment, tmp_path):
 
 @pytest.mark.parametrize("line,fragment", [
     ("-A FORWARD -p gre -j ACCEPT", "protocol gre"),
-    ("-A FORWARD -p tcp ! --dport 22 -j ACCEPT", "negated"),
     ("-A FORWARD -p tcp -j TEE --gateway 10.0.0.1", "target TEE"),
-    ("-A FORWARD -p tcp -m addrtype --dst-type LOCAL -j ACCEPT", "option -m addrtype"),
+    ("-A FORWARD -p tcp -m addrtype --dst-type LOCAL -j ACCEPT", "addresses belong to the firewall itself"),
 ])
 def test_iptables_unsupported_lines(line, fragment):
     cfg = import_iptables(f"*filter\n:FORWARD DROP [0:0]\n{line}\nCOMMIT\n")
@@ -118,10 +116,13 @@ def test_nft_import_and_unsupported():
     assert evaluate(cfg, req("10.3.0.1", "1.1.1.1", 443)).outcome == "unknown"
 
 
-def test_nft_policy_accept_rejected():
-    from rulecheck.importers import ImportProblem
-    with pytest.raises(ImportProblem, match="only a default deny"):
-        import_nft("table inet t {\n chain f {\n type filter hook forward priority 0; policy accept;\n }\n}")
+def test_policy_accept_is_a_last_rule_that_allows_the_rest():
+    a = import_nft("table inet t {\n chain f {\n type filter hook forward priority 0; policy accept;\n ip saddr 10.0.0.0/8 drop\n }\n}")
+    b = import_iptables("*filter\n:FORWARD ACCEPT [0:0]\n-A FORWARD -s 10.0.0.0/8 -j DROP\nCOMMIT\n")
+    for cfg, name, line in ((a, "f policy accept", 3), (b, "FORWARD policy ACCEPT", 2)):
+        assert evaluate(cfg, req("10.3.0.1", "1.1.1.1", 443)).outcome == "deny"
+        d = evaluate(cfg, req("11.3.0.1", "1.1.1.1", 443))
+        assert (d.outcome, d.rule.id, d.rule.line) == ("allow", name, line)
 
 
 def test_datacenter_scenario():

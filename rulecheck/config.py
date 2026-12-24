@@ -133,6 +133,12 @@ class AddressSpec:
         return None
 
 
+def label_list(items, limit: int = 8) -> str:
+    """"a,b,c", shortened for the long lists that named sets bring."""
+    names = [s.label for s in items]
+    return ",".join(names[:limit]) + (f",... ({len(names) - limit} more)" if len(names) > limit else "")
+
+
 @dataclass(frozen=True)
 class PortRange:
     low: int
@@ -179,14 +185,13 @@ class Rule:
     def summary(self) -> str:
         if self.unsupported and not self.bounded:
             return f"{self.id} (unsupported: {self.unsupported})"
-        src = ",".join(s.label for s in self.src)
-        dst = ",".join(d.label for d in self.dst)
-        plain_s = [s.label for s in self.src_except if s.kind not in ("iface", "family")]
-        plain_d = [d.label for d in self.dst_except if d.kind not in ("iface", "family")]
+        src, dst = label_list(self.src), label_list(self.dst)
+        plain_s = [s for s in self.src_except if s.kind not in ("iface", "family")]
+        plain_d = [d for d in self.dst_except if d.kind not in ("iface", "family")]
         if plain_s:
-            src += " except " + ",".join(plain_s)
+            src += " except " + label_list(plain_s)
         if plain_d:
-            dst += " except " + ",".join(plain_d)
+            dst += " except " + label_list(plain_d)
         tags = list(self.interfaces) + ([f"{self.family} only"] if self.family else []) + (
             ["DNATed only"] if self.dnat_only else [])
         if tags:
@@ -226,6 +231,8 @@ class NatRule:
         return self.match.unsupported
 
     def target(self) -> str:
+        if self.unsupported and self.match.bounded:
+            return "?"
         if self.no_nat:
             return "no translation (exempt)"
         if self.masquerade:
@@ -253,6 +260,10 @@ class Config:
     lists: tuple[str, ...] = ()  # names of the access lists / filters / vsys that were read, for formats that hold several
     outside: list = field(default_factory=list)  # scope.Outside: input lines that can matter but are not modelled
     state_views: dict = field(default_factory=dict)  # scope.py: the same rules as packets of a connection state see them
+    # chains outside the filter that can also drop forwarded traffic (raw, mangle, nft prerouting): (name, "before" or
+    # "after" destination NAT, their rules as a Config). ``compare`` checks a requirement against them (scope.py).
+    early: list = field(default_factory=list)
+    local: tuple = ()  # the firewall's own addresses (networks), when the interfaces file lists them
 
     def rule_by_id(self, rule_id: str) -> Rule | None:
         for r in self.rules:
@@ -269,8 +280,8 @@ class Requirement:
     id: str
     description: str
     raw: dict[str, Any]
-    src: ipaddress.IPv4Address | None = None
-    dst: ipaddress.IPv4Address | None = None
+    src: Any = None  # one address, or a network when the requirement is about all of its addresses (region.py)
+    dst: Any = None
     port: int | None = None
     protocol: str = "tcp"
     expect: str | None = None
@@ -284,6 +295,15 @@ class Requirement:
 
 class NotTextError(ValueError):
     """The file's bytes are not UTF-8 (or BOM-marked UTF-16) text."""
+
+
+def _looks_like(data: bytes) -> str:
+    for magic, what in ((b"%PDF", "a PDF"), (b"PK\x03\x04", "a Word, Excel or zip file"), (b"\x1f\x8b", "a .gz archive"),
+                        (b"\xd0\xcf\x11\xe0", "an old Word or Excel file"), (b"\x89PNG", "a picture"),
+                        (b"\xff\xd8\xff", "a picture")):
+        if data.startswith(magic):
+            return f" (it looks like {what})"
+    return ""
 
 
 def read_text_file(path: str | Path) -> str:
@@ -300,8 +320,9 @@ def read_text_file(path: str | Path) -> str:
     try:
         return data.decode("utf-8-sig").replace("\r\n", "\n")
     except UnicodeDecodeError as e:
-        raise NotTextError(f"{path} is not a text file (byte 0x{data[e.start]:02x} at offset {e.start} is not UTF-8). "
-                           "Save it as UTF-8 text.") from None
+        raise NotTextError(f"{path} is not a text file{_looks_like(data)}. RuleCheck reads the config as plain text: "
+                           "copy the config text into a .txt file, or save it as UTF-8 text "
+                           f"(byte 0x{data[e.start]:02x} at offset {e.start} is not UTF-8).") from None
 
 
 def _load_json(path: str | Path, err: type[Exception]) -> Any:
@@ -347,6 +368,14 @@ def parse_ip_address(text: Any) -> ipaddress.IPv4Address:
     except ValueError as e:
         raise ValueError(f"{text!r} is not an IP address (hostnames are not resolved)") from e
     return ip  # type: ignore[return-value]
+
+
+def parse_requirement_address(text: Any):
+    """One address ("10.10.0.25") or a whole network ("10.10.0.0/24"). A /32 or /128 is one address."""
+    if not isinstance(text, str) or "/" not in text:
+        return parse_ip_address(text)
+    net = parse_ip_network(text)
+    return net.network_address if net.prefixlen == net.max_prefixlen else net
 
 
 def _valid_port(p: Any) -> int:
@@ -619,8 +648,11 @@ def _parse_rule(pos, rid, raw, zones, zone_errors, interfaces=None) -> Rule:
             rule.dst_except = _parse_address_list(raw["dst_except"], zones, zone_errors)
         rule.ports = (_parse_icmp_types(raw["icmp_types"], rule.protocol) if rule.protocol.startswith("icmp")
                       else _parse_ports(raw["ports"]))
-        _apply_interfaces(rule, raw, interfaces or {})
         _apply_family(rule, raw)
+        try:
+            _apply_interfaces(rule, raw, interfaces or {})
+        except ValueError as e:   # which addresses are behind the interface is not known; the other fields still hold
+            rule.unsupported, rule.bounded = str(e), True
         if "ct_status" in raw:
             if raw["ct_status"] != "dnat":
                 raise ValueError('ct_status: only "dnat" (connections a DNAT rule translated) is modelled')
@@ -679,8 +711,8 @@ def parse_requirement(raw: Any, index: int) -> Requirement:
             if k in raw:
                 raise ValueError(f'"{k}" does not apply to protocol {proto}')
         req.protocol = proto
-        req.src = parse_ip_address(raw["src"])
-        req.dst = parse_ip_address(raw["dst"])
+        req.src = parse_requirement_address(raw["src"])
+        req.dst = parse_requirement_address(raw["dst"])
         if req.src.version != req.dst.version:
             raise ValueError(f"source {req.src} and destination {req.dst} are different IP versions")
         if proto == "icmp" and req.src.version == 6:

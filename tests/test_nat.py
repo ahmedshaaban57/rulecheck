@@ -188,7 +188,7 @@ COMMIT
 def test_iptables_nat_table_import():
     c = import_iptables(IPT)
     assert [(n.id, n.target(), n.unsupported is None) for n in c.dnat + c.snat] == [
-        ("web-vip", "10.30.0.10:8443", True), ("nat-line-5", "0.0.0.0", False),
+        ("web-vip", "10.30.0.10:8443", True), ("nat-line-5", "?", False),
         ("out", "masquerade (address of the outgoing interface)", True)]
     assert "range" in c.dnat[1].unsupported
     d = evaluate(c, flow_requirement("r", "198.51.100.7", "203.0.113.10", "tcp", 443))

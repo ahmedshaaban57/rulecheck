@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 
-from .config import Config, NatRule, Requirement, Rule, flow_port_label
+from .config import Config, NatRule, Requirement, Rule, flow_port_label, label_list
+from .region import is_network
 
 ALLOW, DENY, UNKNOWN = "allow", "deny", "unknown"
 
@@ -58,13 +59,13 @@ def _match(rule: Rule, req: Requirement) -> tuple[bool, str]:
     """Return (matched, explanation) for a supported rule."""
     src_hit = next(((s, n) for s in rule.src if (n := s.find(req.src))), None)
     if not src_hit:
-        return False, f"src {req.src} not in {','.join(s.label for s in rule.src)}"
+        return False, f"src {req.src} not in {label_list(rule.src)}"
     ex = next(((s, n) for s in rule.src_except if (n := s.find(req.src))), None)
     if ex:
         return False, _excluded("src", req.src, ex[0])
     dst_hit = next(((d, n) for d in rule.dst if (n := d.find(req.dst))), None)
     if not dst_hit:
-        return False, f"dst {req.dst} not in {','.join(d.label for d in rule.dst)}"
+        return False, f"dst {req.dst} not in {label_list(rule.dst)}"
     ex = next(((d, n) for d in rule.dst_except if (n := d.find(req.dst))), None)
     if ex:
         return False, _excluded("dst", req.dst, ex[0])
@@ -86,6 +87,8 @@ def _match(rule: Rule, req: Requirement) -> tuple[bool, str]:
 def _first_nat(rules: list[NatRule], req: Requirement) -> tuple[NatRule | None, str | None]:
     """First matching NAT rule, or (None, reason) when the lookup reaches a rule outside the model."""
     for n in rules:
+        if n.unsupported and n.match.bounded and not _match(n.match, req)[0]:
+            continue   # outside everything the rule can match
         if n.unsupported:
             return None, f"{n.kind.upper()} rule {n.id} is outside the model ({n.unsupported})"
         if _match(n.match, req)[0]:
@@ -100,6 +103,8 @@ def evaluate(config: Config, req: Requirement) -> Decision:
         return Decision(UNKNOWN, None, reason=f"configuration not usable: {config.error}")
     if req.unsupported:
         return Decision(UNKNOWN, None, reason=f"requirement outside model: {req.unsupported}")
+    if is_network(req):   # its addresses can be treated differently: compare() checks them all
+        return Decision(UNKNOWN, None, reason="this names a whole network, which has no single answer here")
     fam = f"ipv{req.src.version}"
     if fam not in config.families:
         return Decision(UNKNOWN, None, reason=(
@@ -112,6 +117,12 @@ def evaluate(config: Config, req: Requirement) -> Decision:
     seen = req
     if dn is not None and not dn.no_nat:
         seen = replace(req, dst=dn.to, port=dn.to_port if dn.to_port else req.port)
+    if any(req.src in n for n in config.local if n.version == req.src.version):
+        return Decision(UNKNOWN, None, reason=(
+            f"{req.src} is an address of the firewall itself, so the OUTPUT chain decides, which RuleCheck does not check"))
+    if any(seen.dst in n for n in config.local if n.version == seen.dst.version):
+        return Decision(UNKNOWN, None, dnat=dn, translated=seen if seen is not req else None, reason=(
+            f"{seen.dst} is an address of the firewall itself, so the INPUT chain decides, which RuleCheck does not check"))
     d = _filter(config, seen, translated=dn is not None and not dn.no_nat)
     d.dnat = dn
     d.translated = seen if seen is not req else None
@@ -166,6 +177,11 @@ class Comparison:
     expectation: str | None  # "met" | "VIOLATED" | "unknown" | None
     lab: list = field(default_factory=list)  # list[LabCheck], filled by verify()
     reply_note: str | None = None  # why an allowed connection still fails: its replies are blocked (scope.py)
+    flow: Requirement | None = None  # the one flow these decisions are about, when ``req`` names a whole network
+
+    @property
+    def example(self) -> Requirement:
+        return self.flow or self.req
 
 
 def classify(cur: Decision, new: Decision) -> str:
@@ -252,25 +268,60 @@ def _miss_reason(decision: Decision, rule_id: str) -> str:
 
 
 def compare(cur_cfg: Config, new_cfg: Config, reqs: list[Requirement]) -> list[Comparison]:
-    from .scope import replies_blocked
-    out = []
-    for req in reqs:
-        cur, new = evaluate(cur_cfg, req), evaluate(new_cfg, req)
-        change = classify(cur, new)
-        if req.expect is None:
-            exp = None
-        elif new.outcome == UNKNOWN:
+    return [_compare_network(cur_cfg, new_cfg, r) if not r.unsupported and is_network(r)
+            else _compare_flow(cur_cfg, new_cfg, r) for r in reqs]
+
+
+def _compare_network(cur_cfg: Config, new_cfg: Config, req: Requirement) -> Comparison:
+    """A requirement about whole networks holds when it holds for every address in them. The result carries the one
+    flow that says most: a broken one, else one RuleCheck cannot judge, else one whose decision changes."""
+    from .region import examples
+    from .space import TooComplex
+    try:
+        flows = examples(cur_cfg, new_cfg, req)
+    except TooComplex as e:
+        unknown = Decision(UNKNOWN, None, reason=f"this network is too much to check at once ({e}); use a smaller one")
+        return Comparison(req, unknown, unknown, "UNKNOWN", unknown.reason, "unknown" if req.expect else None)
+
+    def weight(c: Comparison) -> int:
+        order = ["VIOLATED", "unknown"].index(c.expectation) if c.expectation in ("VIOLATED", "unknown") else 2
+        return 10 * order + (["UNKNOWN", "NOW DENIED", "NOW ALLOWED"].index(c.change)
+                             if c.change in ("UNKNOWN", "NOW DENIED", "NOW ALLOWED") else 3 if c.change != "unchanged" else 4)
+    best = None
+    for f in flows:
+        c = _compare_flow(cur_cfg, new_cfg, f)
+        if best is None or weight(c) < weight(best):
+            best = c
+        if c.expectation == "VIOLATED":
+            break
+    return replace(best, req=req, flow=best.req)
+
+
+def _compare_flow(cur_cfg: Config, new_cfg: Config, req: Requirement) -> Comparison:
+    from .scope import dropped_outside, replies_blocked
+    cur, new = evaluate(cur_cfg, req), evaluate(new_cfg, req)
+    change = classify(cur, new)
+    if req.expect is None:
+        exp = None
+    elif new.outcome == UNKNOWN:
+        exp = "unknown"
+    else:
+        exp = "met" if new.outcome == req.expect else "VIOLATED"
+    text, note = explain(cur_cfg, new_cfg, cur, new, change), None
+    if req.expect == ALLOW and exp == "met" and (cur_cfg.state_views or new_cfg.state_views):
+        note = replies_blocked(new_cfg, req, new)
+        if note:   # the connection may start, but it cannot work
+            exp = "VIOLATED"
+            text += f" But {note}, so the connection does not work."
+    if exp in ("met", "VIOLATED") and new.outcome == ALLOW and (early := dropped_outside(new_cfg, req, new)):
+        outcome, why = early   # decided before or beside the filter, so the filter's "allow" is not the last word
+        if outcome == UNKNOWN:
             exp = "unknown"
         else:
-            exp = "met" if new.outcome == req.expect else "VIOLATED"
-        text, note = explain(cur_cfg, new_cfg, cur, new, change), None
-        if req.expect == ALLOW and exp == "met" and (cur_cfg.state_views or new_cfg.state_views):
-            note = replies_blocked(new_cfg, req, new)
-            if note:   # the connection may start, but it cannot work
-                exp = "VIOLATED"
-                text += f" But {note}, so the connection does not work."
-        out.append(Comparison(req, cur, new, change, text, exp, reply_note=note))
-    return out
+            exp = "met" if req.expect == DENY else "VIOLATED"
+        note = note or (why if exp != "met" else None)
+        text += f" But {why}."
+    return Comparison(req, cur, new, change, text, exp, reply_note=note)
 
 
 # --------------------------------------------------------------------------
@@ -310,7 +361,7 @@ def verify(cur_cfg: Config, new_cfg: Config, results: list[Comparison], engines=
            connect_timeout: float = 1.0) -> dict[str, str]:
     """Replay every requirement in the namespace lab for both configs. Returns compiled rulesets."""
     from .lab import run_lab
-    reqs = [c.req for c in results]
+    reqs = [c.example for c in results]   # one flow stands for a whole network
     rulesets = {}
     for side, cfg in (("current", cur_cfg), ("proposed", new_cfg)):
         for eng in engines:
@@ -320,7 +371,7 @@ def verify(cur_cfg: Config, new_cfg: Config, results: list[Comparison], engines=
                 pred = c.current if side == "current" else c.proposed
                 verdict, detail = lab_verdict(pred, lr.outcome, lr.matched_rule, lr.detail,
                                               lr.seen_src, lr.expected_src)
-                if verdict == "agrees" and lr.seen_src and lr.seen_src != str(c.req.src):
+                if verdict == "agrees" and lr.seen_src and lr.seen_src != str(c.example.src):
                     detail += f"; destination saw source {lr.seen_src} (SNAT confirmed)"
                 c.lab.append(LabCheck(side, eng, lr.outcome, lr.matched_rule, verdict, detail))
     return rulesets

@@ -50,7 +50,7 @@ RuleCheck reads the format automatically (`--input-format` overrides it).
 | RuleCheck JSON (`rulecheck-v1`) | the native format | fully specified, see [docs/REFERENCE.md](docs/REFERENCE.md) |
 | `iptables-save` | IPv4 forward rules, plus NAT | |
 | `ip6tables-save` | IPv6 forward rules | |
-| nftables (`nft list ruleset`) | forward chains, plus NAT | |
+| nftables (`nft list ruleset`) | forward chains, named sets and maps, plus NAT | Docker servers: see [Docker](docs/REFERENCE.md#docker-hosts) |
 | Aerleon YAML policy | intent (what the policy should do) | also `check-compile`: did the compiler build it? |
 | Cisco IOS / IOS-XE ACLs | access lists | |
 | Cisco ASA access lists | access lists | |
@@ -102,6 +102,9 @@ after the bug fixes (2026-12-21); the first run found 11 bugs, all fixed.
 |---|---|---|
 | Differential, 1,000 random rulesets per format, 7 formats (Cisco IOS, ASA, Junos, PAN-OS, iptables, Aerleon to Cisco and Juniper) | [Batfish](https://batfish.org) `testFilters` | 2,319,000 packet verdicts, 0 disagreements (21,000 IPv6 packets not run: Batfish filters are IPv4 only) |
 | Real Linux kernel: 1,000 iptables, 1,000 nft, 400 NAT and 200 ICMP-with-connection-state rulesets, real packets in namespaces | kernel netfilter | 2,600 of 2,600 rulesets pass: 36,345 packets agree, 0 disagree; 200 IPv6 rulesets not run (that kernel had no IPv6) |
+| Linux rulesets written as programs: conditional jumps, RETURN, goto, policy ACCEPT, named sets, maps, Docker-style NAT | kernel netfilter | 390 random rulesets, 9,360 packets: 8,608 agree, 0 disagree, 752 answered "unknown" |
+| A real Docker 29 host, three rule formats, real TCP connections | what the connection did | 39 of 39 predicted ([evidence](docs/evidence/docker-2026-12-24.md)) |
+| Requirements about a whole network | the same question asked for every address in it | 2,010 random rulesets, 8,040 requirements, 0 differences |
 | Mutation: 100 known-bad changes to realistic configs | an independent brute-force evaluator | 100 of 100 reported, with the mutated rule named |
 | Fuzzing the parsers: 2,000 hostile inputs per format, 8 formats | `iptables-restore --test`, `nft -c`, no traceback and no hang | 15,982 of 16,000 pass (3,402 failures in the first run); the 18 left are files the kernel refuses for a typo in a line RuleCheck does not need, see the report |
 | Scale: 500, 5,000 and 10,000 rules | time and peak memory | 10,000 rules: diff 105-113 s and about 300 MB; analyze 27 s and 100 MB |
@@ -125,16 +128,14 @@ Please read these before relying on a SAFE verdict.
   paths between them.
 * **Stateless model of forwarded traffic.** Connection tracking state, marks, packet length, TOS/DSCP, ipsets,
   time ranges and App-ID are "unknown", not guessed.
-* **ACCEPT chain policy is not modelled** (rulesets whose default is accept).
-* **Some common syntax is read as "unknown" for now:** address ranges and comma lists in one iptables/nft
-  match (`10.0.0.1-10.0.0.5`, `-s a,b`), CIDRs with host bits set (`10.1.2.3/24`), port 0 and nft `log`
-  statements. ICMP errors and replies under a connection-state match are "unknown" too, because whether they
+* **Some syntax is read as "unknown" for now:** source ports, ipset, nft sets that change while the firewall runs or
+  that join several fields (`ip saddr . tcp dport`), nft `$variables`, two nft forward chains for the same IP version
+  (firewalld next to Docker's own nftables mode), CIDRs with host bits set (`10.1.2.3/24`) and port 0. ICMP errors and replies under a connection-state match are "unknown" too, because whether they
   pass depends on a connection RuleCheck cannot see.
 * **Traffic to the firewall itself** (the INPUT chain) is not modelled, only forwarded traffic. RuleCheck tells you
-  when a change touches it, but not what the change does. The same is true for the raw and mangle tables, OUTPUT,
-  routes, NAT on Cisco ASA and PAN-OS, and where an access list is applied.
-* **Replies are judged only when the ruleset looks at connection state** (for example `ESTABLISHED,RELATED`). A Linux
-  ruleset with no such rule at all may block replies, and RuleCheck does not warn about that.
+  when a change touches it, but not what the change does. The same is true for OUTPUT, routes, NAT on Cisco ASA and PAN-OS, and where an access list is applied.
+* **Replies are judged for Linux rulesets only.** A Linux file that lets connections start but drops the replies is
+  never SAFE. Other vendors' firewalls track connections themselves, so RuleCheck assumes the replies pass.
 * **The Batfish check is IPv4 only**, so IPv6 is checked against the kernel instead. IPv6 kernel checks need a
   machine with IPv6.
 * **Big rule sets are slow.** Analysis of tens of thousands of rules takes minutes.
@@ -152,7 +153,7 @@ stage, so the hard tests find problems before the project grows.
 * **Several firewalls checked together as one path** (routing plus a chain of filters).
 * **An enterprise edition**: change workflow, approvals, rule recertification, rule usage from logs.
 * More vendors (FortiGate, Check Point), and reading more Aerleon targets.
-* Stateful rules, ipset and nft sets, source-port matches, time ranges, application-aware matches.
+* Stateful rules, ipset, source-port matches, time ranges, application-aware matches.
 * A service-matrix summary for one port (source range by destination range, current and proposed).
 * A one-flow lookup command (which rule decides this packet?).
 * Printing which format was detected and why, and listing candidates when it is ambiguous.

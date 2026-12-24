@@ -74,7 +74,7 @@ def card(level: str, counts: dict, headline: str, error: str | None) -> dict:
 
     Green is only ever shown for level 'safe' with every unknown-ish count at zero (checked again here)."""
     n = lambda c, one, many=None: f"{c} {one if c == 1 else (many or one + 's')}"  # noqa: E731
-    unknown = (counts["undetermined"] + counts["requirements_unknown"] + counts["unsupported_rules_reached"]
+    unknown = (counts["replies_blocked"] + counts["undetermined"] + counts["requirements_unknown"] + counts["unsupported_rules_reached"]
                + counts["unexplained_changes"] + counts["state_changes"] + counts["outside_changes"])
     if level == "safe" and (unknown or error):
         level = "review"
@@ -90,6 +90,8 @@ def card(level: str, counts: dict, headline: str, error: str | None) -> dict:
             extra.append(n(counts["requirements_unknown"], "requirement") + " RuleCheck cannot check")
         if counts["unsupported_rules_reached"]:
             extra.append(n(counts["unsupported_rules_reached"], "rule") + " RuleCheck cannot model")
+        if counts["replies_blocked"]:
+            extra.append("the new file does not let replies through")
         if counts["outside_changes"]:
             extra.append(n(counts["outside_changes"], "changed line") + " RuleCheck does not check")
         detail = ("Also: " + "; ".join(extra) + ".") if extra else ""
@@ -106,6 +108,8 @@ def card(level: str, counts: dict, headline: str, error: str | None) -> dict:
             parts.append(n(counts["unsupported_rules_reached"], "rule") + " RuleCheck cannot read that traffic reaches")
         if counts["state_changes"]:
             parts.append("replies are treated differently")
+        if counts["replies_blocked"]:
+            parts.append("the new file does not let replies through")
         if counts["outside_changes"]:
             parts.append(n(counts["outside_changes"], "changed line") + " RuleCheck does not check")
         if error and not parts:

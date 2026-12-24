@@ -185,3 +185,19 @@ proposed config moves one deny to the top and edits two rules.
 Root cause (B8): a regression from phase 2b, not the engine. The verdict's "is an unsupported rule reachable?"
 check enumerated every region of the whole config and kept them all in memory, even when the config has no
 unsupported rule. 2,000 rules: diff 2.9 s / 76 MB before phase 2b, 30.7 s / 1.4 GB after.
+
+## Addendum 2026-12-24: Docker, named sets and network requirements
+
+- `tests/hard/gen_flow.py` writes Linux rulesets as programs: conditional jumps, RETURN, `goto`, policy ACCEPT, named sets,
+  ranges, verdict maps, and a NAT chain reached the way Docker does it. `kernel_suite.py` runs them as the `-flow` and
+  `-flownat` classes. `--only flow --n 260 --seed 21` and `--only flownat --n 260 --seed 22`: 390 rulesets, 9,360 packets,
+  8,608 agree, 0 disagree, 752 unknown.
+- The whole kernel suite (`--n 130 --seed 23`): 532 of 532 rulesets that could run pass, 12,768 packets, 0 disagree;
+  26 IPv6 rulesets were not run (no IPv6 in this kernel).
+- Fuzzing nft again found lines nft refuses that RuleCheck skipped with only a note: an unknown first word, a mistyped verdict
+  or policy, an empty `{ }`, `icmp dport`, a backwards range. They now count as rules RuleCheck cannot read.
+- Requirements about a network were compared with asking about every address in it: 2,010 random rulesets, four
+  requirements each. This found one mistake (packets sent from the firewall's own address), fixed.
+- Batfish was not available for this run. The Cisco, Juniper and PAN-OS readers were not changed.
+- Fuzzing nft and iptables with seed 88 (300 inputs each) still leaves 6 files the kernel refuses and RuleCheck reads. The
+  version before this change reads the same 6. They are typos such as an unknown reject type; the kernel would not load them.
